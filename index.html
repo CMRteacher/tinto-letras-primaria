@@ -173,6 +173,107 @@
       animation: rotorPulse 0.25s linear infinite;
     }
 
+    /* =========================================================================
+       AVATARES 3D 360 GRADOS + SALUDO INTERACTIVO
+    ========================================================================= */
+    .avatar-stage-3d {
+      perspective: 700px;
+    }
+    .avatar-cube-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 12px 18px rgba(0, 229, 255, 0.38));
+    }
+    @keyframes spin360Play {
+      0% { transform: rotateY(0deg) scale(1); }
+      30% { transform: rotateY(180deg) scale(1.12) translateY(-6px); }
+      70% { transform: rotateY(360deg) scale(1.06) translateY(-3px); }
+      100% { transform: rotateY(360deg) scale(1); }
+    }
+    @keyframes idleFloat3D {
+      0%, 100% { transform: rotateY(-12deg) rotateX(4deg) translateY(0px); }
+      50% { transform: rotateY(14deg) rotateX(-3deg) translateY(-5px); }
+    }
+    .avatar-idle-3d {
+      animation: idleFloat3D 4s ease-in-out infinite;
+    }
+    .avatar-spin-360 {
+      animation: spin360Play 0.95s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    @keyframes avatarWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      55% { transform: rotate(18deg); }
+      80% { transform: rotate(-10deg); }
+    }
+    .av-hand-wave {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: avatarWave 1.4s ease-in-out infinite;
+    }
+
+    /* Rueda giratoria inferior exclusiva de La Profe PerdIA */
+    @keyframes wheelSpinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .profe-wheel-ring {
+      animation: wheelSpinSlow 14s linear infinite;
+    }
+    .profe-wheel-wrap:hover .profe-wheel-ring {
+      animation-play-state: paused;
+    }
+    .profe-wheel-inner-spin {
+      animation: wheelSpinSlow 24s linear infinite reverse;
+    }
+    .profe-wheel-wrap:hover .profe-wheel-inner-spin {
+      animation-play-state: paused;
+    }
+
+    /* Marco temático de Lengua para el logo del C.E.I.P. Muelle del Tinto */
+    .school-lang-badge {
+      position: relative;
+      box-shadow:
+        0 0 0 3px #00f59b,
+        0 0 0 6px rgba(255, 208, 0, 0.45),
+        0 10px 26px rgba(0, 245, 155, 0.42);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .school-lang-badge:hover {
+      transform: scale(1.08) rotate(2deg) translateY(-2px);
+    }
+
+    /* Animaciones de Carrera de Casillas + Sogatira de Letras */
+    @keyframes tileHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-18px) scale(1.22) rotate(-6deg); }
+      75% { transform: translateY(-4px) scale(1.06) rotate(4deg); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .avatar-hop {
+      animation: tileHop 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cheerPop {
+      0% { opacity: 0; transform: scale(0.6) translateY(16px); }
+      22% { opacity: 1; transform: scale(1.08) translateY(-4px); }
+      78% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0.96; transform: scale(1) translateY(0); }
+    }
+    .cheer-pop-anim {
+      animation: cheerPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Respeto estricto del Modo Calma para las nuevas animaciones */
+    body.calm-mode .avatar-idle-3d,
+    body.calm-mode .avatar-spin-360,
+    body.calm-mode .av-hand-wave,
+    body.calm-mode .profe-wheel-ring,
+    body.calm-mode .profe-wheel-inner-spin,
+    body.calm-mode .avatar-hop,
+    body.calm-mode .cheer-pop-anim {
+      animation: none !important;
+    }
+
     /* Modo PDI / Tablet Pantalla Grande para Duelos en el Aula */
     body.pdi-duel-mode main { max-width: 96vw !important; }
     body.pdi-duel-mode #arenaQuestionTitle {
@@ -581,41 +682,31 @@
   <canvas id="starCanvas" aria-hidden="true"></canvas>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- CABECERA HOLOGRÁFICA SUPERIOR (PROTAGONISMO LA PROFE PERDIA + INSTAGRAM) -->
-  <header class="sticky top-0 z-40 bg-[#070b14]/92 backdrop-blur-md border-b-2 border-[#00e5ff]/45 px-3 py-2 sm:px-5 shadow-[0_6px_28px_rgba(0,229,255,0.22)]">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+  <!-- CABECERA SUPERIOR: PROFE PERDIA (IZQUIERDA) • CONTROLES • COLEGIO TUNEADO DE LENGUA (DERECHA, MISMO TAMAÑO) -->
+  <header class="sticky top-0 z-40 bg-[#070b14]/94 backdrop-blur-md border-b-2 border-[#00e5ff]/45 px-3 py-2 sm:px-5 shadow-[0_6px_28px_rgba(0,229,255,0.22)]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
 
-      <!-- Logo Protagonista @profeperdIA (Instagram) + Marca + Logo C.E.I.P. Muelle del Tinto (Instagram) -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- EXTREMO IZQUIERDO: Logo Protagonista @profeperdIA (Instagram) + Título -->
+      <div class="flex items-center gap-3">
         <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer"
-          class="relative group shrink-0 block" title="Visitar Instagram de La Profe PerdIA (@profeperdIA)">
+          class="relative group shrink-0 block" title="Ir al Instagram de La Profe PerdIA (@profeperdIA)">
           <div id="headerLogoProfe" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden profe-halo-3d bg-[#0a0f1d]"></div>
-          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-black px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#ff2a85] to-[#ff6b00] text-white border border-white/70 shadow-md">
+          <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-black px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#ff2a85] to-[#ff6b00] text-white border border-white/80 shadow-md">
             📸 @profeperdIA
           </span>
         </a>
 
         <button type="button" id="btnGoHome" class="text-left group focus:outline-none">
-          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-            <span class="font-pirate text-base sm:text-xl md:text-2xl bg-gradient-to-r from-[#ffd000] via-[#ff6b00] to-[#00f59b] bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(255,107,0,0.45)]">
-              TINTO LETRAS: ¡MISIÓN PRIMARIA!
-            </span>
-            <span class="hidden sm:inline-block font-cyber text-[10px] font-black px-2 py-0.5 rounded-full bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]">
-              3D • SIGLO XXII
-            </span>
-          </div>
+          <span class="font-pirate text-base sm:text-xl md:text-2xl bg-gradient-to-r from-[#ffd000] via-[#ff6b00] to-[#00f59b] bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(255,107,0,0.45)] block leading-tight">
+            TINTO LETRAS: ¡MISIÓN PRIMARIA!
+          </span>
           <span id="headerSubtitle" class="block text-[11px] sm:text-xs font-extrabold text-[#94a3b8]">
             La Profe PerdIA • C.E.I.P. Muelle del Tinto (1º-6º Primaria)
           </span>
         </button>
-
-        <a href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer"
-          class="hidden sm:block shrink-0" title="Visitar Instagram del C.E.I.P. Muelle del Tinto">
-          <div id="headerLogoMuelle" class="w-11 h-11 rounded-full overflow-hidden medallion-glow bg-white p-0.5"></div>
-        </a>
       </div>
 
-      <!-- Controles Interactivos -->
+      <!-- CENTRO: Controles Interactivos -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button type="button" id="btnHeaderNeae" class="btn-cyber btn-arcade-3d bg-[#1e1b4b] hover:bg-[#312e81] text-[#c4b5fd] font-black text-xs px-2.5 py-1.5 rounded-xl border border-[#a78bfa]/70 flex items-center gap-1" title="Configuración de Inclusión NEAE / NEE">
           <span>🧩</span>
@@ -627,12 +718,12 @@
           <span id="calmStateLabel" class="text-[#94a3b8] font-black">OFF</span>
         </button>
 
-        <button type="button" id="btnFullscreen" class="btn-cyber btn-arcade-3d bg-[#0f172a] hover:bg-[#1e293b] text-[#ffd000] font-black text-xs px-2.5 py-1.5 rounded-xl border border-[#ffd000]/60 flex items-center gap-1" title="Abrir o salir de Pantalla Completa (ideal para PDI y tablets)">
+        <button type="button" id="btnFullscreen" class="btn-cyber btn-arcade-3d bg-[#0f172a] hover:bg-[#1e293b] text-[#ffd000] font-black text-xs px-2.5 py-1.5 rounded-xl border border-[#ffd000]/60 flex items-center gap-1" title="Abrir o salir de Pantalla Completa">
           <span id="fsIcon">⛶</span>
           <span class="hidden lg:inline" id="fsLabel">Pantalla</span>
         </button>
 
-        <button type="button" id="btnInstallApp" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#ff2a85] to-[#a855f7] text-white font-black text-xs px-2.5 py-1.5 rounded-xl border border-white/40 flex items-center gap-1" title="Instalar como App o descargar versión sin conexión">
+        <button type="button" id="btnInstallApp" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#ff2a85] to-[#a855f7] text-white font-black text-xs px-2.5 py-1.5 rounded-xl border border-white/40 flex items-center gap-1" title="Instalar como App o descargar versión offline">
           <span>📲</span>
           <span class="hidden md:inline">App</span>
         </button>
@@ -661,6 +752,19 @@
           📋
         </button>
       </div>
+
+      <!-- EXTREMO DERECHO: Logo C.E.I.P. Muelle del Tinto MISMO TAMAÑO que @profeperdIA y TUNEADO con detalles de Lengua -->
+      <a href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer"
+        class="relative group shrink-0 block" title="Visitar Instagram del C.E.I.P. Muelle del Tinto">
+        <div id="headerLogoMuelle" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden school-lang-badge bg-white p-1"></div>
+        <!-- Adornos temáticos de Lengua alrededor del logo del cole -->
+        <span class="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-gradient-to-br from-[#ffd000] to-[#ff6b00] text-[#070b14] font-pirate font-black text-xs flex items-center justify-center border-2 border-[#070b14] shadow-md" aria-hidden="true">Ñ</span>
+        <span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-gradient-to-br from-[#00e5ff] to-[#00f59b] text-[#070b14] text-xs flex items-center justify-center border-2 border-[#070b14] shadow-md" aria-hidden="true">📖</span>
+        <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-black px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#00f59b] to-[#00e5ff] text-[#070b14] border border-white/80 shadow-md">
+          ✏️ Lengua • Muelle
+        </span>
+      </a>
+
     </div>
   </header>
 
@@ -687,44 +791,24 @@
       <div class="stage-3d">
       <div id="heroCard3D" class="card-3d glass-panel glass-orange rounded-3xl p-4 sm:p-7 md:p-8 relative overflow-hidden">
 
-        <!-- Cabecera Hero 3D con protagonismo de La Profe PerdIA, C.E.I.P. Muelle del Tinto y Robot PerdIA-Bot -->
+        <!-- Cabecera Hero 3D limpia (logos ya destacados arriba + rueda giratoria @profeperdIA abajo) -->
         <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
-
-          <!-- Bloque Logos Reales con enlaces directos a Instagram -->
-          <div class="flex items-center gap-4 shrink-0">
-            <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer"
-              class="flex flex-col items-center group" title="Ir al Instagram de La Profe PerdIA (@profeperdIA)">
-              <div id="heroLogoProfe" class="rounded-full overflow-hidden profe-halo-3d bg-[#0a0f1d]" style="width:124px;height:124px;"></div>
-              <span class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#ff2a85] via-[#ff6b00] to-[#ffd000] text-[#070b14] font-black text-xs shadow-lg group-hover:scale-105 transition">
-                📸 @profeperdIA
-              </span>
-            </a>
-
-            <a href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer"
-              class="flex flex-col items-center group" title="Ir al Instagram del C.E.I.P. Muelle del Tinto">
-              <div id="heroLogoMuelle" class="rounded-full overflow-hidden medallion-glow bg-white p-1" style="width:82px;height:82px;"></div>
-              <span class="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/30 text-[#e2e8f0] font-extrabold text-[10px] group-hover:border-[#00f59b] transition">
-                🏫 Muelle del Tinto
-              </span>
-            </a>
-          </div>
-
-          <div class="text-center flex-1 title-3d-wrap">
+          <div class="text-center lg:text-left flex-1 title-3d-wrap">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00f59b]/15 border border-[#00f59b] text-[#00f59b] font-cyber text-[10px] sm:text-xs font-bold mb-2">
-              ⚡ AVENTURA 3D LOMLOE • 1º A 6º PRIMARIA + NEAE
+              ⚡ LENGUA CASTELLANA LOMLOE • 1º A 6º PRIMARIA + INCLUSIÓN NEAE
             </div>
             <h1 class="title-3d text-3xl sm:text-5xl md:text-6xl uppercase">
               TINTO LETRAS: ¡MISIÓN PRIMARIA!
             </h1>
-            <p class="mt-2 text-sm sm:text-base font-bold text-[#e2e8f0] max-w-2xl mx-auto">
-              Conquista la Gramática, Ortografía, Vocabulario, Comprensión y Velocidad Lectora con retos de tus series favoritas, sala online entre dispositivos y adaptaciones inclusivas para todo el aula.
+            <p class="mt-2 text-sm sm:text-base font-bold text-[#e2e8f0] max-w-2xl mx-auto lg:mx-0">
+              Elige tu avatar 3D interactivo, avanza casillas en la carrera de letras, reta a tus compañeros en la PDI o en la Sala Online y aprende con las curiosidades de PerdIA-Bot.
             </p>
-            <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <div class="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2">
               <button type="button" id="btnHeroInstallApp" class="btn-cyber btn-arcade-3d px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#ff2a85] to-[#a855f7] text-white font-black text-xs border border-white/40">
                 📲 Instalar como App / Descargar Offline
               </button>
               <button type="button" id="btnHeroFullscreen" class="btn-cyber btn-arcade-3d px-3.5 py-1.5 rounded-xl bg-[#0b1324] text-[#ffd000] font-black text-xs border border-[#ffd000]/70">
-                ⛶ Abrir Pantalla Completa (PDI / Tablet)
+                ⛶ Pantalla Completa (PDI / Tablet)
               </button>
             </div>
           </div>
@@ -754,21 +838,40 @@
 
         <!-- PASO 1, 2 Y 3: IDENTIDAD + CURSO + TIEMPO -->
         <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Nombre + Selector de Avatar Anime -->
-          <div class="lg:col-span-6 bg-[#0b1324]/92 p-4 sm:p-5 rounded-2xl border-2 border-[#00e5ff]/45">
-            <label for="player1NameInput" class="block font-pirate text-lg text-[#00e5ff] mb-2">
-              1. Tu Identidad y Personaje:
-            </label>
-            <div class="flex items-center gap-3">
-              <div id="selectedAvatarDisplay" class="w-16 h-16 rounded-2xl border-2 border-[#ffd000] shadow-[0_0_15px_rgba(255,208,0,0.45)] overflow-hidden shrink-0 bg-[#111c33]"></div>
-              <div class="flex-1">
-                <input id="player1NameInput" type="text" maxlength="22" placeholder="Escribe tu nombre de aventurero/a..."
-                  class="w-full px-4 py-3 rounded-xl bg-[#070b14] border-2 border-[#ff6b00] text-white font-extrabold text-base sm:text-lg focus:outline-none focus:ring-4 focus:ring-[#ff6b00]/40 placeholder-[#64748b]" />
+          <!-- Nombre + Escenario 3D 360° de Personajes Interactivos con Chistes de Lengua -->
+          <div class="lg:col-span-6 bg-[#0b1324]/92 p-4 sm:p-5 rounded-2xl border-2 border-[#00e5ff]/45 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="player1NameInput" class="font-pirate text-lg text-[#00e5ff]">
+                1. Tu Nombre y Avatar 3D 360°:
+              </label>
+              <button type="button" id="btnSpinAvatar360" class="btn-cyber text-[11px] font-black px-2.5 py-1 rounded-xl bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/60" title="Girar personaje 360 grados y escuchar otro chiste">
+                🔄 Girar 360° y Chiste
+              </button>
+            </div>
+
+            <input id="player1NameInput" type="text" maxlength="22" placeholder="Escribe tu nombre de aventurero/a..."
+              class="w-full px-4 py-2.5 rounded-xl bg-[#070b14] border-2 border-[#ff6b00] text-white font-extrabold text-base focus:outline-none focus:ring-4 focus:ring-[#ff6b00]/40 placeholder-[#64748b]" />
+
+            <!-- Escenario 3D 360° + Bocadillo de Saludo / Chiste de Lengua -->
+            <div class="flex items-center gap-3.5 bg-gradient-to-br from-[#0e1b33] to-[#1a1333] p-3 rounded-2xl border border-[#ffd000]/45">
+              <div class="avatar-stage-3d shrink-0 flex flex-col items-center">
+                <button type="button" id="selectedAvatarDisplay" class="avatar-cube-3d avatar-idle-3d w-22 h-22 sm:w-24 sm:h-24 rounded-2xl cursor-pointer focus:outline-none" style="width:88px;height:88px;" title="¡Pínchame para girar 360° y contarte un chiste de Lengua!"></button>
+                <div class="w-16 h-2 rounded-full bg-[#00e5ff]/40 blur-[2px] -mt-1"></div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span id="selectedAvatarName" class="font-pirate text-sm sm:text-base text-[#ffd000]">Lumi</span>
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#00f59b]/20 text-[#00f59b] border border-[#00f59b]/50">3D • 360°</span>
+                </div>
+                <p id="avatarJokeBubble" class="text-xs font-bold text-[#f1f5f9] leading-snug bg-[#070b14]/80 p-2.5 rounded-xl border border-white/15">
+                  ¡Pincha en un personaje para elegirlo, verlo girar 360° y escuchar un chiste de Lengua!
+                </p>
               </div>
             </div>
-            <!-- Galería de 6 Retratos Anime Cyber-Pirata -->
-            <div class="mt-3">
-              <span class="text-xs font-extrabold text-[#94a3b8] block mb-1.5">Elige tu retrato:</span>
+
+            <!-- Galería de 6 Personajes 3D Dinámicos -->
+            <div>
+              <span class="text-xs font-extrabold text-[#94a3b8] block mb-1.5">Pincha un personaje para elegirlo (saluda y cuenta chistes):</span>
               <div id="avatarPickerGrid" class="grid grid-cols-6 gap-2"></div>
             </div>
           </div>
@@ -801,9 +904,9 @@
               <div id="timeButtonsGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2">
                 <button type="button" data-time="30" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2">30s</button>
                 <button type="button" data-time="60" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2">1 MIN</button>
+                <button type="button" data-time="90" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2">1m 30s</button>
                 <button type="button" data-time="120" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2">2 MIN</button>
-                <button type="button" data-time="180" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2">3 MIN</button>
-                <button type="button" data-time="0" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2" title="Jugar sin límite de tiempo">∞ LIBRE</button>
+                <button type="button" data-time="0" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[10px] sm:text-xs font-black border-2" title="Jugar sin límite de tiempo">∞ ILIM.</button>
               </div>
             </div>
           </div>
@@ -1145,22 +1248,24 @@
               <span id="arenaBadgeGrade" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]">1º Prim</span>
               <span id="arenaBadgeNeae" class="hidden text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#a78bfa]/25 text-[#ddd6fe] border border-[#a78bfa]">NEAE</span>
             </div>
-            <div class="flex items-center gap-2.5">
-              <div id="arenaTimerText" class="font-cyber text-2xl sm:text-3xl font-black text-[#ffd000] drop-shadow-[0_0_10px_rgba(255,208,0,0.55)]">
+            <div class="flex flex-col items-center justify-center gap-1.5 w-full">
+              <div id="arenaTimerText" class="font-cyber text-2xl sm:text-3xl font-black text-[#ffd000] drop-shadow-[0_0_10px_rgba(255,208,0,0.55)] leading-none">
                 01:00
               </div>
-              <button type="button" id="btnTeacherPlus30" class="btn-cyber bg-[#ffd000] text-[#070b14] font-black text-xs px-2.5 py-1.5 rounded-xl border border-white shadow-[0_0_10px_rgba(255,208,0,0.4)]" title="Añadir 30 segundos extra">
-                +30s 👩‍🏫
-              </button>
-              <button type="button" id="btnTogglePdiMode" class="btn-cyber bg-[#00e5ff]/20 hover:bg-[#00e5ff]/35 text-[#00e5ff] font-black text-xs px-2.5 py-1.5 rounded-xl border border-[#00e5ff]" title="Activar vista gigante para Pizarra Digital (PDI) y Tablets">
-                🖥️ PDI
-              </button>
-              <button type="button" id="btnArenaFullscreen" class="btn-cyber bg-white/10 hover:bg-white/20 text-[#ffd000] font-black text-xs px-2 py-1.5 rounded-xl border border-[#ffd000]/50" title="Pantalla completa">
-                ⛶
-              </button>
-              <button type="button" id="btnFinishEarly" class="btn-cyber bg-white/10 hover:bg-white/20 text-white font-black text-xs px-2.5 py-1.5 rounded-xl border border-white/25" title="Terminar partida y ver resumen">
-                🏁 Fin
-              </button>
+              <div class="flex flex-wrap items-center justify-center gap-1.5">
+                <button type="button" id="btnTeacherPlus30" class="btn-cyber bg-[#ffd000] text-[#070b14] font-black text-[11px] px-2 py-1 rounded-lg border border-white shadow-[0_0_8px_rgba(255,208,0,0.4)]" title="Añadir 30 segundos extra">
+                  +30s 👩‍🏫
+                </button>
+                <button type="button" id="btnTogglePdiMode" class="btn-cyber bg-[#00e5ff]/20 hover:bg-[#00e5ff]/35 text-[#00e5ff] font-black text-[11px] px-2 py-1 rounded-lg border border-[#00e5ff]" title="Activar vista gigante para Pizarra Digital (PDI) y Tablets">
+                  🖥️ PDI
+                </button>
+                <button type="button" id="btnArenaFullscreen" class="btn-cyber bg-white/10 hover:bg-white/20 text-[#ffd000] font-black text-[11px] px-2 py-1 rounded-lg border border-[#ffd000]/50" title="Pantalla completa">
+                  ⛶
+                </button>
+                <button type="button" id="btnFinishEarly" class="btn-cyber bg-white/10 hover:bg-white/20 text-white font-black text-[11px] px-2 py-1 rounded-lg border border-white/25" title="Terminar partida y ver resumen">
+                  🏁 Fin
+                </button>
+              </div>
             </div>
             <!-- Barra suave de tiempo visual (TDAH) -->
             <div id="softTimerTrack" class="hidden w-full h-2 bg-white/10 rounded-full mt-2 overflow-hidden">
@@ -1187,6 +1292,49 @@
             </div>
           </div>
 
+        </div>
+      </div>
+
+      <!-- TABLERO ORIGINAL 3D: CARRERA DE CASILLAS + SOGATIRA DE LAS LETRAS -->
+      <div id="raceTugBoard" class="glass-panel rounded-3xl p-3.5 sm:p-4 border-2 border-[#ffd000]/55 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🏁</span>
+            <span id="raceBoardTitle" class="font-pirate text-base sm:text-lg text-[#ffd000]">
+              Carrera de Casillas • ¡Haz avanzar a tu Avatar 3D!
+            </span>
+          </div>
+          <span id="raceLeadPill" class="text-xs font-black px-3 py-1 rounded-full bg-[#00f59b]/20 text-[#00f59b] border border-[#00f59b]">
+            ⚡ ¡Listos en la salida!
+          </span>
+        </div>
+
+        <!-- Modo Sogatira + Casillas (Duelo / Online) -->
+        <div id="tugDuelStrip" class="hidden space-y-2">
+          <div class="flex items-center justify-between text-xs font-black px-1">
+            <span id="tugLabelP1" class="text-[#00f59b]">🟢 P1 (Casilla 0)</span>
+            <span class="text-[#ffd000] font-cyber text-[10px]">⚔️ SOGATIRA DE PALABRAS ⚔️</span>
+            <span id="tugLabelP2" class="text-[#ff6b00]">🟠 P2 (Casilla 0)</span>
+          </div>
+          <div class="relative w-full h-10 rounded-2xl bg-[#070b14] border-2 border-white/20 overflow-hidden flex items-center">
+            <div id="tugFillLeft" class="h-full bg-gradient-to-r from-[#059669] to-[#00f59b] transition-all duration-500" style="width: 50%"></div>
+            <div id="tugFillRight" class="h-full bg-gradient-to-l from-[#ea580c] to-[#ff6b00] transition-all duration-500" style="width: 50%"></div>
+            <!-- Marcador central de la cuerda con trofeo -->
+            <div id="tugCenterKnot" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500 z-10 flex items-center gap-1" style="left: 50%">
+              <div id="tugAvatarP1" class="w-8 h-8 rounded-full border-2 border-[#00f59b] bg-[#070b14] overflow-hidden shadow-lg"></div>
+              <span class="text-xl drop-shadow-[0_0_8px_#ffd000]">🏆</span>
+              <div id="tugAvatarP2" class="w-8 h-8 rounded-full border-2 border-[#ff6b00] bg-[#070b14] overflow-hidden shadow-lg"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pista visual de 10 Casillas Luminosas con Avatar Saltando -->
+        <div id="tileTrackContainer" class="grid grid-cols-10 gap-1 sm:gap-1.5 items-center pt-1"></div>
+
+        <!-- BANNER ANIMADO DE ÁNIMO (ACIERTO / FALLO) -->
+        <div id="animatedCheerBanner" class="hidden rounded-2xl px-4 py-2.5 border-2 text-center font-pirate text-base sm:text-xl flex items-center justify-center gap-2.5">
+          <span id="cheerBannerEmoji" class="text-2xl sm:text-3xl">🚀</span>
+          <span id="cheerBannerText">¡Fantástico salto!</span>
         </div>
       </div>
 
@@ -1767,9 +1915,40 @@
     </div>
   </div>
 
-  <!-- PIE DE PÁGINA INSTITUCIONAL -->
-  <footer class="border-t border-white/10 py-3 px-4 text-center text-xs text-[#94a3b8] font-bold">
-    Tinto Letras: ¡Misión Primaria! • <a href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer" class="text-[#00f59b] hover:underline">C.E.I.P. Muelle del Tinto</a> • Creado con ❤️ para el aula por <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" class="text-[#00e5ff] hover:underline">La Profe PerdIA (@profeperdIA)</a>
+  <!-- PIE DE PÁGINA CON RUEDA GIRATORIA EXCLUSIVA DE LA PROFE PERDIA -->
+  <footer class="border-t border-white/15 py-5 px-4 text-center">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-3">
+      <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer"
+        class="profe-wheel-wrap relative inline-flex items-center justify-center group" title="Seguir a La Profe PerdIA en Instagram (@profeperdIA)">
+        <!-- Rueda exterior giratoria con radios luminosos -->
+        <svg viewBox="0 0 140 140" class="profe-wheel-ring w-28 h-28 sm:w-32 sm:h-32">
+          <defs>
+            <linearGradient id="wheelGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00e5ff"/>
+              <stop offset="50%" stop-color="#ff2a85"/>
+              <stop offset="100%" stop-color="#ffd000"/>
+            </linearGradient>
+          </defs>
+          <circle cx="70" cy="70" r="64" fill="none" stroke="url(#wheelGrad)" stroke-width="5" stroke-dasharray="16 8"/>
+          <circle cx="70" cy="70" r="56" fill="none" stroke="#00f59b" stroke-width="2" opacity="0.65"/>
+          <circle cx="70" cy="6" r="5" fill="#ffd000"/>
+          <circle cx="134" cy="70" r="5" fill="#00e5ff"/>
+          <circle cx="70" cy="134" r="5" fill="#ff2a85"/>
+          <circle cx="6" cy="70" r="5" fill="#00f59b"/>
+        </svg>
+        <!-- Logo real de La Profe PerdIA en el centro de la rueda -->
+        <div id="footerWheelLogoProfe" class="profe-wheel-inner-spin absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-3 border-[#ffd000] shadow-[0_0_24px_rgba(0,229,255,0.6)] bg-[#0a0f1d]"></div>
+      </a>
+      <div class="text-xs sm:text-sm font-bold text-[#cbd5e1]">
+        <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" class="text-[#00e5ff] hover:underline font-black">
+          📸 @profeperdIA — La Profe PerdIA
+        </a>
+        <span class="mx-2 text-white/30">•</span>
+        <a href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer" class="text-[#00f59b] hover:underline">
+          C.E.I.P. Muelle del Tinto
+        </a>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -1833,71 +2012,221 @@
       "En Andalucía convivimos con una enorme riqueza expresiva: el seseo, el ceceo y el léxico andaluz forman parte del patrimonio vivo del español."
     ];
 
+    // 6 Personajes 3D Dinámicos (estilo glossy 3D con sombreado volumétrico, brillos y mano saludando)
+    const AVATAR_PROFILES = [
+      {
+        name: "Lumi (Exploradora Ñ)",
+        greeting: "¡Hola, soy Lumi!",
+        jokes: [
+          "¡Hola, soy Lumi! ¿Cuál es el colmo de una tilde? ¡Que nadie le haga caso... aunque sea muy aguda! 😄",
+          "¡Hola de nuevo! ¿Qué le dijo la letra A a la Z? ¡Qué lejos vives, amiga, casi al final del abecedario! ✨"
+        ]
+      },
+      {
+        name: "Tinto-Rex (Dino Lector)",
+        greeting: "¡Roooar-hola, soy Tinto-Rex!",
+        jokes: [
+          "¡Hola, soy Tinto-Rex! ¿Qué le dice un punto a una coma? ¡Quietos todos, que aquí paro yo! 🦖",
+          "¡Roooar! ¿Por qué los dinosaurios leían tan rápido? ¡Porque tenían unas páginas jurásicas! 📖"
+        ]
+      },
+      {
+        name: "Kiko (Astro-Gato)",
+        greeting: "¡Miau-hola, soy Kiko!",
+        jokes: [
+          "¡Miau-hola, soy Kiko! ¿Por qué la letra H nunca habla en clase? ¡Porque es muda, pero guarda el secreto del helado! 🚀",
+          "¡Miau! ¿Cuál es el animal más estudioso de la gramática? ¡El gato... porque siempre conjuga el 'miau-presente'! 🐱"
+        ]
+      },
+      {
+        name: "Zara (Maga de Tildes)",
+        greeting: "¡Saludos mágicos, soy Zara!",
+        jokes: [
+          "¡Hola, soy Zara! ¿Por qué las palabras esdrújulas siempre están tan felices? ¡Porque SIEMPRE llevan sombrero de tilde! ✨",
+          "¡Abracadabra! ¿Cuál es el colmo de un diccionario? ¡Quedarse sin palabras! 📚"
+        ]
+      },
+      {
+        name: "Bubo (Búho Sabio)",
+        greeting: "¡Uh-uh, hola, soy Bubo!",
+        jokes: [
+          "¡Uh-uh, soy Bubo! ¿Qué le dijo el verbo 'correr' al libro de Lengua? ¡No me pares, que estoy en acción! 🦉",
+          "¡Hola! ¿Cómo saludan dos palabras sinónimas? ¡Igual, igualito, idéntico! 🌟"
+        ]
+      },
+      {
+        name: "Mochi (Zorrito Veloz)",
+        greeting: "¡A toda mecha, soy Mochi!",
+        jokes: [
+          "¡Hola, soy Mochi! ¿Por qué la palabra 'murciélago' es tan presumida? ¡Porque tiene las cinco vocales de un golpe! 🦊",
+          "¡Yuju! ¿Qué le dice un antónimo a otro? ¡Tú dices blanco y yo digo negro, pero somos amigos! ⚡"
+        ]
+      }
+    ];
+
     const ANIME_PIRATE_AVATARS = [
-      `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <defs><linearGradient id="av0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6b00"/><stop offset="100%" stop-color="#3b0d06"/></linearGradient></defs>
-        <rect width="100" height="100" fill="url(#av0)"/>
-        <path d="M24 98 C28 74, 72 74, 76 98 Z" fill="#ef4444" stroke="#ffd000" stroke-width="2"/>
-        <circle cx="50" cy="56" r="22" fill="#fed7aa"/>
-        <path d="M28 50 C30 34, 70 34, 72 50" fill="#1e293b"/>
-        <ellipse cx="50" cy="34" rx="38" ry="9" fill="#ffd000" stroke="#78350f" stroke-width="2"/>
-        <path d="M30 33 C30 16, 70 16, 70 33 Z" fill="#ffd000" stroke="#78350f" stroke-width="2"/>
-        <rect x="30" y="27" width="40" height="5" fill="#ff2a85"/>
-        <circle cx="42" cy="56" r="3.2" fill="#0f172a"/><circle cx="41" cy="55" r="1.2" fill="#fff"/>
-        <circle cx="58" cy="56" r="3.2" fill="#0f172a"/><circle cx="57" cy="55" r="1.2" fill="#fff"/>
-        <path d="M40 66 Q50 74 60 66" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+      // 0: Lumi — Exploradora 3D Estelar (Cian/Oro)
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <radialGradient id="bg3d0" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="60%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
+          <radialGradient id="skin3d0" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#fff1e6"/><stop offset="70%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
+          <linearGradient id="suit3d0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f59b"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="26" fill="url(#bg3d0)"/>
+        <ellipse cx="38" cy="22" rx="28" ry="12" fill="#ffffff" opacity="0.16"/>
+        <!-- Cuerpo 3D -->
+        <path d="M26 118 C30 86, 90 86, 94 118 Z" fill="url(#suit3d0)" stroke="#ffffff" stroke-width="2.5"/>
+        <circle cx="60" cy="102" r="9" fill="#ffd000" stroke="#0f172a" stroke-width="2"/>
+        <text x="60" y="106" text-anchor="middle" fill="#0f172a" font-family="Fredoka,sans-serif" font-weight="700" font-size="11">Ñ</text>
+        <!-- Mano saludando -->
+        <g class="av-hand-wave"><circle cx="96" cy="84" r="10" fill="url(#skin3d0)" stroke="#0f172a" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="12">👋</text></g>
+        <!-- Cabello 3D voluminoso -->
+        <ellipse cx="60" cy="54" rx="34" ry="33" fill="#4c1d95"/>
+        <circle cx="30" cy="52" r="12" fill="#7c3aed"/>
+        <circle cx="90" cy="52" r="12" fill="#7c3aed"/>
+        <!-- Rostro 3D glossy -->
+        <circle cx="60" cy="58" r="26" fill="url(#skin3d0)"/>
+        <path d="M35 50 C42 28, 82 28, 86 50 C76 38, 48 38, 35 50 Z" fill="#6d28d9"/>
+        <!-- Gafas holográficas en la frente -->
+        <rect x="38" y="31" width="44" height="13" rx="6.5" fill="#0f172a" stroke="#ffd000" stroke-width="2.5"/>
+        <rect x="43" y="34" width="14" height="7" rx="3.5" fill="#00e5ff"/>
+        <rect x="63" y="34" width="14" height="7" rx="3.5" fill="#00f59b"/>
+        <!-- Ojos brillantes 3D -->
+        <ellipse cx="49" cy="59" rx="5.5" ry="6.5" fill="#1e1b4b"/><circle cx="47" cy="56.5" r="2.3" fill="#ffffff"/><circle cx="51" cy="61" r="1.2" fill="#38bdf8"/>
+        <ellipse cx="71" cy="59" rx="5.5" ry="6.5" fill="#1e1b4b"/><circle cx="69" cy="56.5" r="2.3" fill="#ffffff"/><circle cx="73" cy="61" r="1.2" fill="#38bdf8"/>
+        <ellipse cx="41" cy="66" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65"/>
+        <ellipse cx="79" cy="66" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65"/>
+        <path d="M51 70 Q60 79 69 70" stroke="#9a3412" stroke-width="3.2" fill="none" stroke-linecap="round"/>
       </svg>`,
-      `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <defs><linearGradient id="av1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f59b"/><stop offset="100%" stop-color="#064e3b"/></linearGradient></defs>
-        <rect width="100" height="100" fill="url(#av1)"/>
-        <path d="M22 86 C18 42, 30 20, 50 20 C70 20, 82 42, 78 86 Z" fill="#ff6b00"/>
-        <path d="M24 98 C28 76, 72 76, 76 98 Z" fill="#00e5ff" stroke="#fff" stroke-width="2"/>
-        <circle cx="50" cy="55" r="21" fill="#ffedd5"/>
-        <path d="M30 46 C40 34, 62 34, 70 48" fill="#ff6b00"/>
-        <circle cx="42" cy="55" r="3.2" fill="#1e293b"/><circle cx="41" cy="54" r="1.2" fill="#fff"/>
-        <circle cx="58" cy="55" r="3.2" fill="#1e293b"/><circle cx="57" cy="54" r="1.2" fill="#fff"/>
-        <path d="M43 65 Q50 71 57 65" stroke="#9a3412" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+      // 1: Tinto-Rex — Dino Lector 3D Esmeralda
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <radialGradient id="bg3d1" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#34d399"/><stop offset="60%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/></radialGradient>
+          <radialGradient id="dino3d" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></radialGradient>
+        </defs>
+        <rect width="120" height="120" rx="26" fill="url(#bg3d1)"/>
+        <ellipse cx="38" cy="20" rx="26" ry="11" fill="#ffffff" opacity="0.16"/>
+        <!-- Púas dorsales doradas -->
+        <polygon points="52,20 60,10 68,20" fill="#ffd000"/>
+        <polygon points="36,28 40,17 48,25" fill="#ff6b00"/>
+        <polygon points="72,25 80,17 84,28" fill="#ff6b00"/>
+        <!-- Capa heroica roja -->
+        <path d="M24 118 C28 84, 92 84, 96 118 Z" fill="#ef4444" stroke="#ffd000" stroke-width="2.5"/>
+        <ellipse cx="60" cy="102" rx="18" ry="14" fill="#fef3c7"/>
+        <!-- Mano dino saludando -->
+        <g class="av-hand-wave"><circle cx="96" cy="84" r="10" fill="url(#dino3d)" stroke="#064e3b" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="12">📖</text></g>
+        <!-- Cabeza Dino 3D -->
+        <rect x="28" y="26" width="64" height="58" rx="28" fill="url(#dino3d)" stroke="#d1fae5" stroke-width="2"/>
+        <!-- Gafas doradas de lectura -->
+        <circle cx="47" cy="53" r="11" fill="#ffffff" fill-opacity="0.28" stroke="#ffd000" stroke-width="3.5"/>
+        <circle cx="73" cy="53" r="11" fill="#ffffff" fill-opacity="0.28" stroke="#ffd000" stroke-width="3.5"/>
+        <line x1="58" y1="53" x2="62" y2="53" stroke="#ffd000" stroke-width="3.5"/>
+        <circle cx="47" cy="53" r="5" fill="#0f172a"/><circle cx="45.5" cy="51" r="2" fill="#ffffff"/>
+        <circle cx="73" cy="53" r="5" fill="#0f172a"/><circle cx="71.5" cy="51" r="2" fill="#ffffff"/>
+        <!-- Sonrisa simpática con dientecito -->
+        <path d="M44 68 Q60 79 76 68" stroke="#064e3b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <polygon points="52,72 56,77 60,73" fill="#ffffff"/>
       </svg>`,
-      `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <defs><linearGradient id="av2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
-        <rect width="100" height="100" fill="url(#av2)"/>
-        <path d="M22 98 C26 75, 74 75, 78 98 Z" fill="#059669" stroke="#00f59b" stroke-width="2"/>
-        <circle cx="50" cy="55" r="22" fill="#fed7aa"/>
-        <path d="M28 44 C30 24, 70 24, 72 44 Z" fill="#065f46" stroke="#00f59b" stroke-width="2"/>
-        <circle cx="42" cy="55" r="3.2" fill="#0f172a"/><circle cx="41" cy="54" r="1.2" fill="#fff"/>
-        <circle cx="58" cy="55" r="3.2" fill="#0f172a"/><circle cx="57" cy="54" r="1.2" fill="#fff"/>
-        <path d="M42 66 L58 63" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>
+
+      // 2: Kiko — Astro-Gato Espacial 3D
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <radialGradient id="bg3d2" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#818cf8"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
+          <radialGradient id="cat3d" cx="40%" cy="30%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></radialGradient>
+        </defs>
+        <rect width="120" height="120" rx="26" fill="url(#bg3d2)"/>
+        <circle cx="24" cy="24" r="3" fill="#ffd000"/><circle cx="96" cy="22" r="2.5" fill="#00e5ff"/>
+        <!-- Traje espacial -->
+        <path d="M24 118 C28 84, 92 84, 96 118 Z" fill="#f8fafc" stroke="#00e5ff" stroke-width="3"/>
+        <rect x="46" y="96" width="28" height="14" rx="5" fill="#0f172a" stroke="#00f59b" stroke-width="2"/>
+        <circle cx="55" cy="103" r="3" fill="#ff2a85"/><circle cx="65" cy="103" r="3" fill="#00f59b"/>
+        <!-- Casco burbuja 3D -->
+        <circle cx="60" cy="56" r="36" fill="#00e5ff" fill-opacity="0.18" stroke="#bae6fd" stroke-width="3.5"/>
+        <!-- Orejas gatito -->
+        <polygon points="36,44 38,22 54,34" fill="url(#cat3d)"/><polygon points="40,40 41,28 50,35" fill="#fda4af"/>
+        <polygon points="84,44 82,22 66,34" fill="url(#cat3d)"/><polygon points="80,40 79,28 70,35" fill="#fda4af"/>
+        <!-- Cara gatito 3D -->
+        <ellipse cx="60" cy="59" rx="25" ry="22" fill="url(#cat3d)"/>
+        <circle cx="50" cy="57" r="5" fill="#0f172a"/><circle cx="48.5" cy="55" r="2" fill="#ffffff"/>
+        <circle cx="70" cy="57" r="5" fill="#0f172a"/><circle cx="68.5" cy="55" r="2" fill="#ffffff"/>
+        <polygon points="57,63 63,63 60,67" fill="#fb7185"/>
+        <path d="M53 69 Q60 74 67 69" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Patita saludando -->
+        <g class="av-hand-wave"><circle cx="98" cy="84" r="10" fill="#ffffff" stroke="#00e5ff" stroke-width="2"/><text x="98" y="88" text-anchor="middle" font-size="12">🚀</text></g>
       </svg>`,
-      `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <defs><linearGradient id="av3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff2a85"/><stop offset="100%" stop-color="#311042"/></linearGradient></defs>
-        <rect width="100" height="100" fill="url(#av3)"/>
-        <path d="M24 98 C28 76, 72 76, 76 98 Z" fill="#ffd000"/>
-        <circle cx="50" cy="56" r="21" fill="#fde6d8"/>
-        <path d="M27 52 C25 24, 75 24, 73 52" fill="#4c1d95"/>
-        <polygon points="50,14 54,24 64,24 56,30 59,40 50,34 41,40 44,30 36,24 46,24" fill="#ffd000"/>
-        <circle cx="42" cy="56" r="3.2" fill="#1e1b4b"/><circle cx="41" cy="55" r="1.2" fill="#fff"/>
-        <circle cx="58" cy="56" r="3.2" fill="#1e1b4b"/><circle cx="57" cy="55" r="1.2" fill="#fff"/>
-        <path d="M43 66 Q50 72 57 66" stroke="#be185d" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+      // 3: Zara — Maga de las Tildes 3D
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <radialGradient id="bg3d3" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#a21caf"/><stop offset="100%" stop-color="#2e1065"/></radialGradient>
+          <radialGradient id="skin3d3" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#fff1e6"/><stop offset="70%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
+        </defs>
+        <rect width="120" height="120" rx="26" fill="url(#bg3d3)"/>
+        <path d="M24 118 C28 86, 92 86, 96 118 Z" fill="#581c87" stroke="#ffd000" stroke-width="2.5"/>
+        <!-- Cabeza y cabello brillante -->
+        <circle cx="60" cy="64" r="28" fill="#1e1b4b"/>
+        <circle cx="60" cy="64" r="23" fill="url(#skin3d3)"/>
+        <!-- Sombrero mágico 3D con estrella y tilde -->
+        <ellipse cx="60" cy="42" rx="38" ry="9" fill="#3b0764" stroke="#ffd000" stroke-width="2.5"/>
+        <path d="M36 42 L60 8 L84 42 Z" fill="#6b21a8" stroke="#ffd000" stroke-width="2.5"/>
+        <text x="60" y="34" text-anchor="middle" fill="#ffd000" font-size="16">★</text>
+        <!-- Ojos brillantes -->
+        <ellipse cx="50" cy="64" rx="5" ry="6" fill="#3b0764"/><circle cx="48.5" cy="62" r="2" fill="#ffffff"/>
+        <ellipse cx="70" cy="64" rx="5" ry="6" fill="#3b0764"/><circle cx="68.5" cy="62" r="2" fill="#ffffff"/>
+        <path d="M52 75 Q60 82 68 75" stroke="#9d174d" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Varita mágica saludando -->
+        <g class="av-hand-wave"><circle cx="96" cy="84" r="10" fill="#ffd000" stroke="#ffffff" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="13">✨</text></g>
       </svg>`,
-      `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <defs><linearGradient id="av4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd000"/><stop offset="100%" stop-color="#78350f"/></linearGradient></defs>
-        <rect width="100" height="100" fill="url(#av4)"/>
-        <path d="M22 98 C26 75, 74 75, 78 98 Z" fill="#1e293b" stroke="#00e5ff" stroke-width="2"/>
-        <circle cx="50" cy="55" r="22" fill="#fdba74"/>
-        <path d="M28 45 C32 25, 68 25, 72 45" fill="#111827"/>
-        <rect x="33" y="49" width="34" height="10" rx="5" fill="#00e5ff" opacity="0.85" stroke="#0f172a" stroke-width="2"/>
-        <path d="M42 67 Q50 73 58 67" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+      // 4: Bubo — Búho Sabio 3D Dorado
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <radialGradient id="bg3d4" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/></radialGradient>
+          <radialGradient id="owl3d" cx="40%" cy="28%" r="70%"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></radialGradient>
+        </defs>
+        <rect width="120" height="120" rx="26" fill="url(#bg3d4)"/>
+        <!-- Cuerpo búho 3D -->
+        <ellipse cx="60" cy="72" rx="34" ry="38" fill="url(#owl3d)" stroke="#fef3c7" stroke-width="2.5"/>
+        <ellipse cx="60" cy="88" rx="21" ry="20" fill="#fef3c7"/>
+        <!-- Plumas oreja -->
+        <polygon points="32,42 26,22 46,34" fill="#b45309"/>
+        <polygon points="88,42 94,22 74,34" fill="#b45309"/>
+        <!-- Auriculares neón -->
+        <rect x="20" y="48" width="9" height="22" rx="4.5" fill="#00e5ff" stroke="#0f172a" stroke-width="2"/>
+        <rect x="91" y="48" width="9" height="22" rx="4.5" fill="#00e5ff" stroke="#0f172a" stroke-width="2"/>
+        <!-- Ojos grandes 3D -->
+        <circle cx="47" cy="54" r="13" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
+        <circle cx="73" cy="54" r="13" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
+        <circle cx="48" cy="54" r="6.5" fill="#0f172a"/><circle cx="46" cy="51.5" r="2.5" fill="#ffffff"/>
+        <circle cx="72" cy="54" r="6.5" fill="#0f172a"/><circle cx="70" cy="51.5" r="2.5" fill="#ffffff"/>
+        <!-- Pico dorado -->
+        <polygon points="55,63 65,63 60,72" fill="#ff6b00" stroke="#78350f" stroke-width="1.5"/>
+        <g class="av-hand-wave"><circle cx="96" cy="88" r="10" fill="#00f59b" stroke="#0f172a" stroke-width="2"/><text x="96" y="92" text-anchor="middle" font-size="12">🦉</text></g>
       </svg>`,
-      `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <defs><linearGradient id="av5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f59b"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs>
-        <rect width="100" height="100" fill="url(#av5)"/>
-        <path d="M26 36 L16 20 M21 28 L12 28 M74 36 L84 20 M79 28 L88 28" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="50" cy="58" r="21" fill="#d97706"/>
-        <rect x="28" y="26" width="44" height="22" rx="10" fill="#ff2a85" stroke="#fff" stroke-width="2"/>
-        <circle cx="42" cy="56" r="3.2" fill="#0f172a"/><circle cx="41" cy="55" r="1.2" fill="#fff"/>
-        <circle cx="58" cy="56" r="3.2" fill="#0f172a"/><circle cx="57" cy="55" r="1.2" fill="#fff"/>
-        <ellipse cx="50" cy="63" rx="4" ry="3" fill="#00e5ff"/>
-        <path d="M43 70 Q50 75 57 70" stroke="#451a03" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+      // 5: Mochi — Zorrito Veloz 3D Plasma
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <radialGradient id="bg3d5" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#fb923c"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/></radialGradient>
+          <radialGradient id="fox3d" cx="38%" cy="30%" r="70%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="55%" stop-color="#ff6b00"/><stop offset="100%" stop-color="#9a3412"/></radialGradient>
+        </defs>
+        <rect width="120" height="120" rx="26" fill="url(#bg3d5)"/>
+        <!-- Bufanda esmeralda -->
+        <path d="M26 118 C30 86, 90 86, 94 118 Z" fill="#0f172a" stroke="#00f59b" stroke-width="2.5"/>
+        <rect x="34" y="82" width="52" height="14" rx="7" fill="#00f59b" stroke="#064e3b" stroke-width="2"/>
+        <!-- Orejas zorrito -->
+        <polygon points="30,52 26,18 54,36" fill="url(#fox3d)"/><polygon points="33,44 31,26 48,37" fill="#fef3c7"/>
+        <polygon points="90,52 94,18 66,36" fill="url(#fox3d)"/><polygon points="87,44 89,26 72,37" fill="#fef3c7"/>
+        <!-- Cabeza zorrito 3D -->
+        <ellipse cx="60" cy="58" rx="29" ry="25" fill="url(#fox3d)"/>
+        <path d="M32 62 Q46 58 60 76 Q74 58 88 62 Q82 82 60 84 Q38 82 32 62 Z" fill="#fffbeb"/>
+        <!-- Ojos brillantes -->
+        <ellipse cx="48" cy="55" rx="5.2" ry="6" fill="#0f172a"/><circle cx="46.5" cy="53" r="2.2" fill="#ffffff"/>
+        <ellipse cx="72" cy="55" rx="5.2" ry="6" fill="#0f172a"/><circle cx="70.5" cy="53" r="2.2" fill="#ffffff"/>
+        <ellipse cx="60" cy="66" rx="4.5" ry="3.2" fill="#0f172a"/>
+        <path d="M52 72 Q60 77 68 72" stroke="#7c2d12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <g class="av-hand-wave"><circle cx="96" cy="84" r="10" fill="#ffd000" stroke="#7c2d12" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="12">⚡</text></g>
       </svg>`
     ];
 
@@ -2967,8 +3296,8 @@
       tdahStepInBatch: 0,
       tdahBatchesDone: 0,
       timers: { clock: null, flash: null, flashTick: null, autoNext: null },
-      p1: { name: 'Pirata 1', avatar: 0, score: 0, streak: 0, wc: { call: true, fifty: true, double: true, smoke: true }, smoked: false },
-      p2: { name: 'Pirata 2', avatar: 1, score: 0, streak: 0, wc: { call: true, fifty: true, double: true, smoke: true }, smoked: false }
+      p1: { name: 'Pirata 1', avatar: 0, score: 0, steps: 0, streak: 0, wc: { call: true, fifty: true, double: true, smoke: true }, smoked: false },
+      p2: { name: 'Pirata 2', avatar: 1, score: 0, steps: 0, streak: 0, wc: { call: true, fifty: true, double: true, smoke: true }, smoked: false }
     };
 
     function fisherYates(arr) {
@@ -3663,6 +3992,8 @@
             showToast(`⚔️ ¡Reto Online iniciado contra ${state.p2.name}!`, 'gold');
           } else if (msg.type === 'score_sync') {
             state.p2.score = msg.score || 0;
+            if (typeof msg.steps === 'number') state.p2.steps = msg.steps;
+            renderRaceAndTugBoard(2);
             refreshArenaHUD();
           } else if (msg.type === 'smoke_attack') {
             document.getElementById('smokeScreenOverlay').classList.remove('hidden');
@@ -3894,10 +4225,10 @@
       state.tdahBatchesDone = 0;
       prepareDeck();
 
-      state.p1.score = 0; state.p1.streak = 0; state.p1.smoked = false;
+      state.p1.score = 0; state.p1.steps = 0; state.p1.streak = 0; state.p1.smoked = false;
       state.p1.wc = { call: true, fifty: true, double: true, smoke: true };
 
-      state.p2.score = 0; state.p2.streak = 0; state.p2.smoked = false;
+      state.p2.score = 0; state.p2.steps = 0; state.p2.streak = 0; state.p2.smoked = false;
       state.p2.wc = { call: true, fifty: true, double: true, smoke: true };
 
       document.getElementById('tdahMilestoneOverlay').classList.add('hidden');
@@ -3919,6 +4250,8 @@
       }
 
       applyNeaeVisuals();
+      document.getElementById('animatedCheerBanner').classList.add('hidden');
+      renderRaceAndTugBoard(0);
       refreshArenaHUD();
       refreshTurnUI();
       switchView('viewArena');
@@ -3964,6 +4297,109 @@
         el.classList.add('text-[#ff2a85]', 'animate-pulse');
       } else {
         el.classList.remove('text-[#ff2a85]', 'animate-pulse');
+      }
+    }
+
+    const CHEER_OK_MESSAGES = [
+      { e: '🚀', t: '¡BRUTAL! ¡Tu avatar avanza una casilla a toda velocidad!' },
+      { e: '🌟', t: '¡SUPERACIERTO! ¡Menudo dominio de la Lengua!' },
+      { e: '🔥', t: '¡IMPARABLE! ¡Salto directo hacia la meta!' },
+      { e: '🏆', t: '¡DIANA PERFECTA! ¡Sigue tirando fuerte de la cuerda!' }
+    ];
+    const CHEER_FAIL_MESSAGES = [
+      { e: '💪', t: '¡Casi casi! ¡El próximo salto de casilla es tuyo!' },
+      { e: '🌈', t: '¡Buen intento! Equivocarse entrena a nuestro cerebro.' },
+      { e: '✨', t: '¡Ánimo, campeón/a! Tu avatar sigue listo para avanzar.' },
+      { e: '🧭', t: '¡No te rindas! Ahora ya conoces este truco de Lengua.' }
+    ];
+
+    function showAnimatedCheer(isOk, playerName) {
+      const banner = document.getElementById('animatedCheerBanner');
+      const emojiEl = document.getElementById('cheerBannerEmoji');
+      const textEl = document.getElementById('cheerBannerText');
+      if (!banner || !emojiEl || !textEl) return;
+      const literal = neaeConfig.profile === 'tea' || neaeConfig.profile === 'tea_nv';
+      banner.classList.remove('hidden', 'cheer-pop-anim', 'bg-[#00f59b]/20', 'border-[#00f59b]', 'text-[#00f59b]', 'bg-[#ff6b00]/20', 'border-[#ffd000]', 'text-[#ffd000]');
+      void banner.offsetWidth;
+      if (isOk) {
+        const pick = literal
+          ? { e: '✅', t: `¡Muy bien, ${playerName}! Avanzas una casilla.` }
+          : CHEER_OK_MESSAGES[Math.floor(Math.random() * CHEER_OK_MESSAGES.length)];
+        emojiEl.textContent = pick.e;
+        textEl.textContent = pick.t;
+        banner.classList.add('bg-[#00f59b]/20', 'border-[#00f59b]', 'text-[#00f59b]');
+      } else {
+        const pick = literal
+          ? { e: 'ℹ️', t: `Buen intento, ${playerName}. Sigue en la siguiente pregunta.` }
+          : CHEER_FAIL_MESSAGES[Math.floor(Math.random() * CHEER_FAIL_MESSAGES.length)];
+        emojiEl.textContent = pick.e;
+        textEl.textContent = pick.t;
+        banner.classList.add('bg-[#ff6b00]/20', 'border-[#ffd000]', 'text-[#ffd000]');
+      }
+      if (!neaeConfig.calmMode) banner.classList.add('cheer-pop-anim');
+    }
+
+    function renderRaceAndTugBoard(hopPlayerNum = 0) {
+      const container = document.getElementById('tileTrackContainer');
+      const tugStrip = document.getElementById('tugDuelStrip');
+      const titleEl = document.getElementById('raceBoardTitle');
+      const leadEl = document.getElementById('raceLeadPill');
+      if (!container) return;
+
+      const isDuel = state.mode !== 'solo';
+      const p1Pos = Math.min(9, state.p1.steps);
+      const p2Pos = Math.min(9, state.p2.steps);
+
+      if (isDuel) {
+        tugStrip.classList.remove('hidden');
+        titleEl.textContent = '⚔️ Sogatira y Carrera de Casillas (Duelo)';
+        const diff = state.p1.steps - state.p2.steps;
+        const leftPct = Math.max(12, Math.min(88, 50 + diff * 8));
+        document.getElementById('tugFillLeft').style.width = `${leftPct}%`;
+        document.getElementById('tugFillRight').style.width = `${100 - leftPct}%`;
+        document.getElementById('tugCenterKnot').style.left = `${leftPct}%`;
+        document.getElementById('tugLabelP1').textContent = `🟢 ${state.p1.name} (Casilla ${state.p1.steps})`;
+        document.getElementById('tugLabelP2').textContent = `🟠 ${state.p2.name} (Casilla ${state.p2.steps})`;
+        document.getElementById('tugAvatarP1').innerHTML = ANIME_PIRATE_AVATARS[state.p1.avatar % ANIME_PIRATE_AVATARS.length];
+        document.getElementById('tugAvatarP2').innerHTML = ANIME_PIRATE_AVATARS[state.p2.avatar % ANIME_PIRATE_AVATARS.length];
+        if (diff > 0) leadEl.textContent = `🟢 ¡${state.p1.name} tira con ventaja (+${diff})!`;
+        else if (diff < 0) leadEl.textContent = `🟠 ¡${state.p2.name} tira con ventaja (+${-diff})!`;
+        else leadEl.textContent = '⚡ ¡Cuerda empatada en el centro!';
+      } else {
+        tugStrip.classList.add('hidden');
+        titleEl.textContent = '🏁 Carrera de Casillas • ¡Haz avanzar a tu Avatar 3D!';
+        leadEl.textContent = state.p1.steps >= 9
+          ? '👑 ¡HAS CONQUISTADO LA META DE LAS LETRAS!'
+          : `🚀 Casilla ${state.p1.steps + 1} de 10`;
+      }
+
+      container.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const isGoal = i === 9;
+        const hasP1 = p1Pos === i;
+        const hasP2 = isDuel && p2Pos === i;
+        const passed = i < p1Pos;
+        const tile = document.createElement('div');
+        tile.className = `relative h-12 sm:h-14 rounded-xl border-2 flex flex-col items-center justify-center transition-all ${
+          isGoal
+            ? 'bg-gradient-to-br from-[#ffd000]/30 to-[#ff6b00]/30 border-[#ffd000]'
+            : (hasP1 || hasP2)
+              ? 'bg-[#00e5ff]/20 border-[#00f59b] shadow-[0_0_12px_rgba(0,245,155,0.4)]'
+              : passed
+                ? 'bg-[#00f59b]/15 border-[#00f59b]/50'
+                : 'bg-[#070b14]/80 border-white/15'
+        }`;
+        let tokens = '';
+        if (hasP1) {
+          tokens += `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-[#00f59b] shadow-lg ${hopPlayerNum === 1 ? 'avatar-hop' : ''}">${ANIME_PIRATE_AVATARS[state.p1.avatar % ANIME_PIRATE_AVATARS.length]}</div>`;
+        }
+        if (hasP2) {
+          tokens += `<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-[#ff6b00] shadow-lg ${hasP1 ? '-ml-3' : ''} ${hopPlayerNum === 2 ? 'avatar-hop' : ''}">${ANIME_PIRATE_AVATARS[state.p2.avatar % ANIME_PIRATE_AVATARS.length]}</div>`;
+        }
+        tile.innerHTML = tokens
+          ? `<div class="flex items-center justify-center">${tokens}</div>`
+          : `<span class="font-cyber text-[10px] sm:text-xs font-black ${isGoal ? 'text-[#ffd000] text-base' : 'text-[#94a3b8]'}">${isGoal ? '🏆' : i + 1}</span>`;
+        container.appendChild(tile);
       }
     }
 
@@ -4214,8 +4650,11 @@
 
       if (ok) {
         activeP.streak++;
+        activeP.steps++;
         const pts = (150 + activeP.streak * 25) * (state.doubleActive ? 2 : 1);
         activeP.score += pts;
+        renderRaceAndTugBoard(state.turn);
+        showAnimatedCheer(true, activeP.name);
         recordGameResultToTeacher(activeP.name, state.grade, state.category, true, pts);
         SoundFX.playTone('correct');
         launchConfetti();
@@ -4238,6 +4677,8 @@
         }
       } else {
         activeP.streak = 0;
+        renderRaceAndTugBoard(0);
+        showAnimatedCheer(false, activeP.name);
         recordGameResultToTeacher(activeP.name, state.grade, state.category, false, 0);
         SoundFX.playTone('wrong');
         if (neaeConfig.profile === 'auditiva') flashVisualAlert('warn');
@@ -4263,7 +4704,7 @@
       document.getElementById('funFactText').textContent = q.funFact;
 
       if (state.mode === 'online_p2p') {
-        PeerRoom.send({ type: 'score_sync', score: state.p1.score });
+        PeerRoom.send({ type: 'score_sync', score: state.p1.score, steps: state.p1.steps });
       }
       refreshArenaHUD();
       renderNeaeArenaBars();
@@ -4415,11 +4856,11 @@
       loadNeaeConfig();
       initStarfield();
 
-      // Inyectar logos oficiales y artes embebidos
+      // Inyectar logos oficiales (arriba ambos igualados + abajo solo rueda giratoria @profeperdIA)
       document.getElementById('headerLogoMuelle').innerHTML = SVG_LOGO_MUELLE;
-      document.getElementById('heroLogoMuelle').innerHTML = SVG_LOGO_MUELLE;
       document.getElementById('headerLogoProfe').innerHTML = SVG_LOGO_PROFE;
-      document.getElementById('heroLogoProfe').innerHTML = SVG_LOGO_PROFE;
+      const fwLogo = document.getElementById('footerWheelLogoProfe');
+      if (fwLogo) fwLogo.innerHTML = SVG_LOGO_PROFE;
       document.getElementById('heroRobotSvgSlot').innerHTML = SVG_PERDIA_BOT;
       document.getElementById('arenaRobotSvgSlot').innerHTML = SVG_PERDIA_BOT;
       document.getElementById('installLogoProfe').innerHTML = SVG_LOGO_PROFE;
@@ -4580,28 +5021,54 @@
       // Aplicar perfil NEAE y Modo Calma guardados
       applyNeaeVisuals();
 
-      // Selector de 6 avatares
+      // Selector de 6 Avatares 3D 360° que saludan y cuentan chistes de Lengua al pinchar
       const picker = document.getElementById('avatarPickerGrid');
-      const updateSelectedAvatar = () => {
-        document.getElementById('selectedAvatarDisplay').innerHTML = ANIME_PIRATE_AVATARS[state.p1.avatar];
+      const avatarJokeCount = [0, 0, 0, 0, 0, 0];
+      const triggerAvatar360Joke = (idx, speakIt = true) => {
+        const display = document.getElementById('selectedAvatarDisplay');
+        const profile = AVATAR_PROFILES[idx % AVATAR_PROFILES.length];
+        const joke = profile.jokes[avatarJokeCount[idx] % profile.jokes.length];
+        avatarJokeCount[idx]++;
+        display.innerHTML = ANIME_PIRATE_AVATARS[idx];
+        document.getElementById('selectedAvatarName').textContent = profile.name;
+        document.getElementById('avatarJokeBubble').textContent = joke;
+        if (!neaeConfig.calmMode) {
+          display.classList.remove('avatar-spin-360');
+          void display.offsetWidth;
+          display.classList.add('avatar-spin-360');
+          setTimeout(() => display.classList.remove('avatar-spin-360'), 980);
+        }
+        if (speakIt) SoundFX.speak(joke);
+      };
+      const updateSelectedAvatar = (speakJoke = false) => {
+        triggerAvatar360Joke(state.p1.avatar, speakJoke);
         picker.querySelectorAll('button').forEach((b, idx) => {
           b.className = idx === state.p1.avatar
-            ? 'rounded-xl overflow-hidden border-2 border-[#ffd000] scale-105 shadow-[0_0_12px_#ffd000] transition'
-            : 'rounded-xl overflow-hidden border border-white/25 opacity-70 hover:opacity-100 transition';
+            ? 'btn-cyber rounded-2xl overflow-hidden border-2 border-[#ffd000] scale-108 shadow-[0_0_16px_#ffd000] bg-[#172544] p-0.5 transition'
+            : 'btn-cyber rounded-2xl overflow-hidden border border-white/25 opacity-80 hover:opacity-100 hover:scale-105 bg-[#070b14] p-0.5 transition';
         });
       };
       ANIME_PIRATE_AVATARS.forEach((svg, idx) => {
         const b = document.createElement('button');
         b.type = 'button';
+        b.title = `${AVATAR_PROFILES[idx].name} — ¡Pínchame!`;
         b.innerHTML = svg;
         b.addEventListener('click', () => {
           state.p1.avatar = idx;
-          updateSelectedAvatar();
+          updateSelectedAvatar(true);
           SoundFX.playTone('tick');
         });
         picker.appendChild(b);
       });
-      updateSelectedAvatar();
+      document.getElementById('selectedAvatarDisplay').addEventListener('click', () => {
+        triggerAvatar360Joke(state.p1.avatar, true);
+        SoundFX.playTone('tick');
+      });
+      document.getElementById('btnSpinAvatar360').addEventListener('click', () => {
+        triggerAvatar360Joke(state.p1.avatar, true);
+        SoundFX.playTone('tick');
+      });
+      updateSelectedAvatar(false);
 
       // Botones de Curso (1º a 6º)
       const updateGradeUI = () => {
@@ -4613,7 +5080,7 @@
             btn.className = 'grade-choice btn-cyber py-2.5 rounded-xl font-pirate text-lg border-2 border-white/20 bg-[#070b14] text-white hover:border-[#ff6b00]';
           }
         });
-        document.getElementById('headerSubtitle').textContent = `C.E.I.P. Muelle del Tinto • ${state.grade}º de Primaria (LOMLOE)`;
+        document.getElementById('headerSubtitle').textContent = `La Profe PerdIA • C.E.I.P. Muelle del Tinto • ${state.grade}º de Primaria`;
         const preview = document.getElementById('gradeSeriesPreview');
         if (preview) preview.textContent = GRADE_SERIES_INFO[state.grade];
       };

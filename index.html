@@ -38,13 +38,13 @@
 
   <style>
     :root {
-      --neon-orange: #ff6b00;
-      --neon-emerald: #00f59b;
-      --neon-cyan: #00e5ff;
-      --neon-gold: #ffd000;
-      --neon-magenta: #ff2a85;
-      --space-bg: #070b14;
-      --panel-bg: rgba(13, 22, 39, 0.84);
+      --neon-orange: #ff6f61;
+      --neon-emerald: #2dd4bf;
+      --neon-cyan: #38bdf8;
+      --neon-gold: #fbbf24;
+      --neon-magenta: #f472b6;
+      --space-bg: #111638;
+      --panel-bg: rgba(23, 29, 68, 0.86);
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
     }
@@ -61,16 +61,17 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Fondo nebulosa siglo XXII */
+    /* Fondo Aurora 3D luminoso y armónico (más alegre y escolar) */
     .cyber-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(circle at 12% 18%, rgba(255, 107, 0, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 88% 22%, rgba(0, 229, 255, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(0, 245, 155, 0.20) 0%, transparent 48%),
-        linear-gradient(160deg, #060911 0%, #0d1526 50%, #071218 100%);
+        radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 86% 20%, rgba(244, 114, 182, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(45, 212, 191, 0.26) 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, rgba(251, 191, 36, 0.16) 0%, transparent 40%),
+        linear-gradient(155deg, #0f1333 0%, #1a2152 48%, #102a4c 100%);
       transition: opacity 0.35s ease, filter 0.35s ease;
     }
 
@@ -272,6 +273,156 @@
     body.calm-mode .avatar-hop,
     body.calm-mode .cheer-pop-anim {
       animation: none !important;
+    }
+
+    /* =========================================================================
+       LETRAS MOLONAS ANIMADAS (VICTORIA, RANGO, PUNTUACIONES Y +PUNTOS)
+    ========================================================================= */
+    @keyframes victoryBounceGlow {
+      0%, 100% { transform: translateY(0px) scale(1) rotate(-0.8deg); filter: drop-shadow(0 5px 0 #7c2d12) drop-shadow(0 0 18px rgba(251, 191, 36, 0.75)); }
+      50% { transform: translateY(-7px) scale(1.045) rotate(0.8deg); filter: drop-shadow(0 9px 0 #7c2d12) drop-shadow(0 0 32px rgba(56, 189, 248, 0.9)); }
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .victory-kinetic {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(90deg, #fde047, #ff6f61, #f472b6, #38bdf8, #2dd4bf, #fde047);
+      background-size: 280% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: victoryBounceGlow 2.4s ease-in-out infinite, gradientFlow 4.5s linear infinite;
+    }
+
+    @keyframes rankFloatShine {
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 6px 0 rgba(124,45,18,0.6), 0 0 18px rgba(251,191,36,0.45); }
+      50% { transform: translateY(-4px) scale(1.04); box-shadow: 0 10px 0 rgba(124,45,18,0.5), 0 0 28px rgba(45,212,191,0.7); }
+    }
+    .rank-kinetic {
+      animation: rankFloatShine 2.6s ease-in-out infinite;
+    }
+
+    @keyframes scorePopAnim {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.38) rotate(-4deg); color: #fde047; }
+      70% { transform: scale(0.95) rotate(2deg); }
+      100% { transform: scale(1); }
+    }
+    .score-pop {
+      display: inline-block;
+      animation: scorePopAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes floatPointsUp {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.6); }
+      20% { opacity: 1; transform: translate(-50%, -14px) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+    }
+    .floating-pts {
+      position: absolute;
+      pointer-events: none;
+      z-index: 30;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #fde047;
+      text-shadow: 0 3px 0 #7c2d12, 0 0 14px rgba(251, 191, 36, 0.9);
+      animation: floatPointsUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* =========================================================================
+       TABLERO 3D ISOMÉTRICO REAL + AVATARES 3D EN MOVIMIENTO
+    ========================================================================= */
+    .board-3d-scene {
+      perspective: 850px;
+      padding: 10px 4px 6px;
+    }
+    .board-3d-deck {
+      position: relative;
+      transform: rotateX(22deg);
+      transform-style: preserve-3d;
+      background: linear-gradient(180deg, rgba(30, 41, 96, 0.92) 0%, rgba(16, 36, 74, 0.96) 100%);
+      border-radius: 22px;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      box-shadow:
+        0 12px 0 rgba(9, 14, 38, 0.9),
+        0 18px 34px rgba(0, 0, 0, 0.55),
+        inset 0 0 28px rgba(56, 189, 248, 0.16);
+      padding: 18px 14px 16px;
+    }
+    .board-pad-3d {
+      position: relative;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 0 rgba(7, 11, 28, 0.85), inset 0 2px 4px rgba(255,255,255,0.28);
+    }
+    .board-pad-3d.pad-passed {
+      background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%);
+      border: 2px solid #99f6e4;
+      box-shadow: 0 6px 0 #115e59, 0 0 14px rgba(45, 212, 191, 0.55);
+    }
+    .board-pad-3d.pad-goal {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border: 2px solid #fef9c3;
+      box-shadow: 0 6px 0 #92400e, 0 0 22px rgba(251, 191, 36, 0.75);
+    }
+    .board-pad-3d.pad-idle {
+      background: linear-gradient(180deg, #29356b 0%, #1a224a 100%);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+    }
+
+    /* Peón / Figura 3D Viva deslizándose sobre el tablero */
+    .pawn-3d-runner {
+      position: absolute;
+      top: -16px;
+      transform: translateX(-50%);
+      transition: left 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 20;
+      pointer-events: none;
+    }
+    @keyframes pawnBreath {
+      0%, 100% { transform: translateY(0px) scaleY(1) scaleX(1); }
+      50% { transform: translateY(-5px) scaleY(1.04) scaleX(0.97); }
+    }
+    @keyframes pawnLeap3D {
+      0% { transform: translateY(0px) scale(1) rotateY(0deg); }
+      35% { transform: translateY(-28px) scale(1.26) rotateY(180deg); }
+      75% { transform: translateY(-6px) scale(1.08) rotateY(360deg); }
+      100% { transform: translateY(0px) scale(1) rotateY(360deg); }
+    }
+    .pawn-body-3d {
+      animation: pawnBreath 1.9s ease-in-out infinite;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.65));
+    }
+    .pawn-body-3d.pawn-leaping {
+      animation: pawnLeap3D 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    @keyframes energyRopePulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.22); }
+    }
+    .rope-energy-bar {
+      animation: energyRopePulse 1.8s ease-in-out infinite;
+    }
+
+    /* Respeto Modo Calma para todas las nuevas animaciones v4 */
+    body.calm-mode .victory-kinetic,
+    body.calm-mode .rank-kinetic,
+    body.calm-mode .score-pop,
+    body.calm-mode .pawn-body-3d,
+    body.calm-mode .rope-energy-bar {
+      animation: none !important;
+    }
+    body.calm-mode .board-3d-deck {
+      transform: none !important;
     }
 
     /* Modo PDI / Tablet Pantalla Grande para Duelos en el Aula */
@@ -682,89 +833,73 @@
   <canvas id="starCanvas" aria-hidden="true"></canvas>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- CABECERA SUPERIOR: PROFE PERDIA (IZQUIERDA) • CONTROLES • COLEGIO TUNEADO DE LENGUA (DERECHA, MISMO TAMAÑO) -->
-  <header class="sticky top-0 z-40 bg-[#070b14]/94 backdrop-blur-md border-b-2 border-[#00e5ff]/45 px-3 py-2 sm:px-5 shadow-[0_6px_28px_rgba(0,229,255,0.22)]">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+  <!-- CABECERA 100% EQUILIBRADA: FILA 1 SIMÉTRICA (PROFE IZQ • TÍTULO CENTRO • COLE DER) + FILA 2 CONTROLES -->
+  <header class="sticky top-0 z-40 bg-[#101538]/94 backdrop-blur-md border-b-2 border-[#38bdf8]/45 px-3 py-2 sm:px-5 shadow-[0_8px_30px_rgba(15,23,60,0.65)]">
+    <div class="max-w-7xl mx-auto space-y-2">
 
-      <!-- EXTREMO IZQUIERDO: Logo Protagonista @profeperdIA (Instagram) + Título -->
-      <div class="flex items-center gap-3">
+      <!-- FILA 1: ALINEACIÓN PERFECTA DE LOS DOS LOGOS EN LOS EXTREMOS -->
+      <div class="grid grid-cols-[auto_1fr_auto] items-center gap-3 sm:gap-5">
+        <!-- EXTREMO IZQUIERDO: @profeperdIA (Instagram) -->
         <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer"
           class="relative group shrink-0 block" title="Ir al Instagram de La Profe PerdIA (@profeperdIA)">
           <div id="headerLogoProfe" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden profe-halo-3d bg-[#0a0f1d]"></div>
-          <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-black px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#ff2a85] to-[#ff6b00] text-white border border-white/80 shadow-md">
+          <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-[#f472b6] via-[#ff6f61] to-[#fbbf24] text-[#0f1333] border border-white/85 shadow-md">
             📸 @profeperdIA
           </span>
         </a>
 
-        <button type="button" id="btnGoHome" class="text-left group focus:outline-none">
-          <span class="font-pirate text-base sm:text-xl md:text-2xl bg-gradient-to-r from-[#ffd000] via-[#ff6b00] to-[#00f59b] bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(255,107,0,0.45)] block leading-tight">
+        <!-- CENTRO: Título Principal -->
+        <button type="button" id="btnGoHome" class="text-center group focus:outline-none px-1">
+          <span class="font-pirate text-lg sm:text-2xl md:text-3xl bg-gradient-to-r from-[#fde047] via-[#ff6f61] to-[#2dd4bf] bg-clip-text text-transparent drop-shadow-[0_3px_10px_rgba(255,111,97,0.45)] block leading-tight">
             TINTO LETRAS: ¡MISIÓN PRIMARIA!
           </span>
-          <span id="headerSubtitle" class="block text-[11px] sm:text-xs font-extrabold text-[#94a3b8]">
-            La Profe PerdIA • C.E.I.P. Muelle del Tinto (1º-6º Primaria)
+          <span id="headerSubtitle" class="block text-[11px] sm:text-xs font-extrabold text-[#cbd5e1] mt-0.5">
+            La Profe PerdIA • C.E.I.P. Muelle del Tinto • 1º de Primaria
           </span>
         </button>
+
+        <!-- EXTREMO DERECHO: C.E.I.P. Muelle del Tinto (EXACTO MISMO TAMAÑO Y ALINEADO + TUNEADO DE LENGUA) -->
+        <a href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer"
+          class="relative group shrink-0 block" title="Visitar Instagram del C.E.I.P. Muelle del Tinto">
+          <div id="headerLogoMuelle" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden school-lang-badge bg-white p-1"></div>
+          <span class="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-gradient-to-br from-[#fde047] to-[#ff6f61] text-[#0f1333] font-pirate font-black text-xs flex items-center justify-center border-2 border-[#101538] shadow-md" aria-hidden="true">Ñ</span>
+          <span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-gradient-to-br from-[#38bdf8] to-[#2dd4bf] text-[#0f1333] text-xs flex items-center justify-center border-2 border-[#101538] shadow-md" aria-hidden="true">📖</span>
+          <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8] text-[#0f1333] border border-white/85 shadow-md">
+            ✏️ Lengua • Muelle
+          </span>
+        </a>
       </div>
 
-      <!-- CENTRO: Controles Interactivos -->
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button type="button" id="btnHeaderNeae" class="btn-cyber btn-arcade-3d bg-[#1e1b4b] hover:bg-[#312e81] text-[#c4b5fd] font-black text-xs px-2.5 py-1.5 rounded-xl border border-[#a78bfa]/70 flex items-center gap-1" title="Configuración de Inclusión NEAE / NEE">
-          <span>🧩</span>
-          <span id="headerNeaeLabel">NEAE: Estándar</span>
+      <!-- FILA 2: BARRA DE HERRAMIENTAS COMPACTA Y CENTRADA -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 border-t border-white/10">
+        <button type="button" id="btnHeaderNeae" class="btn-cyber bg-[#252459] hover:bg-[#34327a] text-[#ddd6fe] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-[#a78bfa]/70 flex items-center gap-1" title="Configuración de Inclusión NEAE / NEE">
+          <span>🧩</span><span id="headerNeaeLabel">NEAE: Estándar</span>
         </button>
-
-        <button type="button" id="btnToggleCalm" class="btn-cyber btn-arcade-3d bg-[#0f172a] hover:bg-[#1e293b] text-white font-extrabold text-xs px-2.5 py-1.5 rounded-xl border border-[#38bdf8]/50 flex items-center gap-1" title="Modo Calma / Bajo Estímulo">
-          <span id="calmIcon">🌿</span>
-          <span id="calmStateLabel" class="text-[#94a3b8] font-black">OFF</span>
+        <button type="button" id="btnToggleCalm" class="btn-cyber bg-[#161e47] hover:bg-[#1f2a60] text-white font-extrabold text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-[#38bdf8]/50 flex items-center gap-1" title="Modo Calma / Bajo Estímulo">
+          <span id="calmIcon">🌿</span><span class="hidden sm:inline">Calma:</span><span id="calmStateLabel" class="text-[#94a3b8] font-black">OFF</span>
         </button>
-
-        <button type="button" id="btnFullscreen" class="btn-cyber btn-arcade-3d bg-[#0f172a] hover:bg-[#1e293b] text-[#ffd000] font-black text-xs px-2.5 py-1.5 rounded-xl border border-[#ffd000]/60 flex items-center gap-1" title="Abrir o salir de Pantalla Completa">
-          <span id="fsIcon">⛶</span>
-          <span class="hidden lg:inline" id="fsLabel">Pantalla</span>
+        <button type="button" id="btnFullscreen" class="btn-cyber bg-[#161e47] hover:bg-[#1f2a60] text-[#fde047] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-[#fbbf24]/60 flex items-center gap-1" title="Pantalla Completa">
+          <span id="fsIcon">⛶</span><span id="fsLabel">Pantalla</span>
         </button>
-
-        <button type="button" id="btnInstallApp" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#ff2a85] to-[#a855f7] text-white font-black text-xs px-2.5 py-1.5 rounded-xl border border-white/40 flex items-center gap-1" title="Instalar como App o descargar versión offline">
-          <span>📲</span>
-          <span class="hidden md:inline">App</span>
+        <button type="button" id="btnInstallApp" class="btn-cyber bg-gradient-to-r from-[#f472b6] to-[#a855f7] text-white font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/35 flex items-center gap-1" title="Instalar como App">
+          <span>📲</span><span>App</span>
         </button>
-
-        <button type="button" id="btnOpenTeacher" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#00f59b] to-[#00e5ff] text-[#070b14] font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 rounded-xl border border-white/50 flex items-center gap-1">
-          <span>📊</span>
-          <span class="hidden md:inline">Docente</span>
+        <button type="button" id="btnOpenTeacher" class="btn-cyber bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8] text-[#0f1333] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/45 flex items-center gap-1">
+          <span>📊</span><span>Docente</span>
         </button>
-
-        <button type="button" id="btnOpenWheel" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#ffd000] to-[#ff9e00] text-[#070b14] font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 rounded-xl border border-white/40 flex items-center gap-1">
-          <span>🎡</span>
-          <span class="hidden lg:inline">Ruleta</span>
+        <button type="button" id="btnOpenWheel" class="btn-cyber bg-gradient-to-r from-[#fde047] to-[#fb923c] text-[#0f1333] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/40 flex items-center gap-1">
+          <span>🎡</span><span>Ruleta</span>
         </button>
-
-        <button type="button" id="btnToggleMusic" class="btn-cyber bg-[#0f172a] hover:bg-[#1e293b] text-white font-extrabold text-xs px-2 py-1.5 rounded-xl border border-[#00e5ff]/50 flex items-center gap-1" title="Música">
-          <span id="musicIcon">🔇</span>
-          <span id="musicStateLabel" class="text-[#ff2a85] font-black">OFF</span>
+        <button type="button" id="btnToggleMusic" class="btn-cyber bg-[#161e47] hover:bg-[#1f2a60] text-white font-extrabold text-[11px] px-2 py-1 rounded-xl border border-[#38bdf8]/40 flex items-center gap-1" title="Música">
+          <span id="musicIcon">🔇</span><span id="musicStateLabel" class="text-[#f472b6] font-black">OFF</span>
         </button>
-
-        <button type="button" id="btnToggleVoice" class="btn-cyber bg-[#0f172a] hover:bg-[#1e293b] text-white font-extrabold text-xs px-2 py-1.5 rounded-xl border border-[#00f59b]/50 flex items-center gap-1" title="Voz">
-          <span id="voiceIcon">🗣️</span>
-          <span id="voiceStateLabel" class="text-[#00f59b] font-black">ON</span>
+        <button type="button" id="btnToggleVoice" class="btn-cyber bg-[#161e47] hover:bg-[#1f2a60] text-white font-extrabold text-[11px] px-2 py-1 rounded-xl border border-[#2dd4bf]/40 flex items-center gap-1" title="Voz">
+          <span id="voiceIcon">🗣️</span><span id="voiceStateLabel" class="text-[#2dd4bf] font-black">ON</span>
         </button>
-
-        <button type="button" id="btnCopyCode" class="btn-cyber bg-[#00e5ff]/20 hover:bg-[#00e5ff]/30 text-[#00e5ff] font-black text-xs px-2 py-1.5 rounded-xl border border-[#00e5ff]" title="Copiar código HTML completo">
+        <button type="button" id="btnCopyCode" class="btn-cyber bg-[#38bdf8]/20 hover:bg-[#38bdf8]/30 text-[#38bdf8] font-black text-[11px] px-2 py-1 rounded-xl border border-[#38bdf8]/60" title="Copiar HTML">
           📋
         </button>
       </div>
-
-      <!-- EXTREMO DERECHO: Logo C.E.I.P. Muelle del Tinto MISMO TAMAÑO que @profeperdIA y TUNEADO con detalles de Lengua -->
-      <a href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer"
-        class="relative group shrink-0 block" title="Visitar Instagram del C.E.I.P. Muelle del Tinto">
-        <div id="headerLogoMuelle" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden school-lang-badge bg-white p-1"></div>
-        <!-- Adornos temáticos de Lengua alrededor del logo del cole -->
-        <span class="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-gradient-to-br from-[#ffd000] to-[#ff6b00] text-[#070b14] font-pirate font-black text-xs flex items-center justify-center border-2 border-[#070b14] shadow-md" aria-hidden="true">Ñ</span>
-        <span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-gradient-to-br from-[#00e5ff] to-[#00f59b] text-[#070b14] text-xs flex items-center justify-center border-2 border-[#070b14] shadow-md" aria-hidden="true">📖</span>
-        <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-black px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#00f59b] to-[#00e5ff] text-[#070b14] border border-white/80 shadow-md">
-          ✏️ Lengua • Muelle
-        </span>
-      </a>
-
     </div>
   </header>
 
@@ -787,120 +922,109 @@
     <!-- =======================================================================
          PANTALLA 1: PORTADA Y CONFIGURACIÓN HOLOGRÁFICA
     ======================================================================== -->
-    <section id="viewHome" class="space-y-6 view-animate">
+    <section id="viewHome" class="space-y-5 view-animate">
       <div class="stage-3d">
-      <div id="heroCard3D" class="card-3d glass-panel glass-orange rounded-3xl p-4 sm:p-7 md:p-8 relative overflow-hidden">
+      <div id="heroCard3D" class="card-3d glass-panel rounded-3xl p-4 sm:p-6 md:p-7 relative overflow-hidden border-[#38bdf8]/55">
 
-        <!-- Cabecera Hero 3D limpia (logos ya destacados arriba + rueda giratoria @profeperdIA abajo) -->
-        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+        <!-- CABECERA PORTADA LIMPIA + ROBOT PERDIA-BOT -->
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-5 pb-5 border-b border-white/10">
           <div class="text-center lg:text-left flex-1 title-3d-wrap">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00f59b]/15 border border-[#00f59b] text-[#00f59b] font-cyber text-[10px] sm:text-xs font-bold mb-2">
-              ⚡ LENGUA CASTELLANA LOMLOE • 1º A 6º PRIMARIA + INCLUSIÓN NEAE
-            </div>
-            <h1 class="title-3d text-3xl sm:text-5xl md:text-6xl uppercase">
-              TINTO LETRAS: ¡MISIÓN PRIMARIA!
+            <h1 class="title-3d text-3xl sm:text-5xl uppercase">
+              ¡A JUGAR CON LA LENGUA!
             </h1>
-            <p class="mt-2 text-sm sm:text-base font-bold text-[#e2e8f0] max-w-2xl mx-auto lg:mx-0">
-              Elige tu avatar 3D interactivo, avanza casillas en la carrera de letras, reta a tus compañeros en la PDI o en la Sala Online y aprende con las curiosidades de PerdIA-Bot.
+            <p class="mt-1.5 text-sm sm:text-base font-bold text-[#cbd5e1] max-w-xl mx-auto lg:mx-0">
+              Elige tu personaje 3D, tu curso de 1º a 6º y ¡lanza la misión en solitario, en duelo en la pizarra o en la Sala Online!
             </p>
-            <div class="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <button type="button" id="btnHeroInstallApp" class="btn-cyber btn-arcade-3d px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#ff2a85] to-[#a855f7] text-white font-black text-xs border border-white/40">
-                📲 Instalar como App / Descargar Offline
-              </button>
-              <button type="button" id="btnHeroFullscreen" class="btn-cyber btn-arcade-3d px-3.5 py-1.5 rounded-xl bg-[#0b1324] text-[#ffd000] font-black text-xs border border-[#ffd000]/70">
-                ⛶ Pantalla Completa (PDI / Tablet)
-              </button>
-            </div>
           </div>
 
-          <!-- Robot Animado 3D de La Profe PerdIA contando curiosidades de la lengua -->
-          <div id="heroRobotWidget" class="w-full lg:w-64 shrink-0 bg-gradient-to-br from-[#0e1e38]/95 to-[#1c1338]/95 rounded-2xl border-2 border-[#00e5ff]/70 p-3.5 shadow-[0_10px_28px_rgba(0,229,255,0.22)]">
-            <div class="flex items-center gap-2.5">
-              <div id="heroRobotSvgSlot" class="w-16 h-16 shrink-0 perdia-bot-float cursor-pointer" title="¡Pulsa a PerdIA-Bot para otra curiosidad!"></div>
-              <div class="min-w-0">
-                <span class="font-cyber text-[10px] font-black px-2 py-0.5 rounded-full bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]">🤖 PERDIA-BOT</span>
-                <p class="text-[11px] font-extrabold text-[#ffd000] mt-0.5 leading-tight">Curiosidad de la Lengua:</p>
+          <!-- Robot Animado 3D PerdIA-Bot compacto y simpático -->
+          <div id="heroRobotWidget" class="w-full lg:w-80 shrink-0 bg-[#121942]/92 rounded-2xl border-2 border-[#38bdf8]/60 p-3 flex items-center gap-3 shadow-[0_8px_22px_rgba(56,189,248,0.2)]">
+            <div id="heroRobotSvgSlot" class="w-16 h-16 shrink-0 perdia-bot-float cursor-pointer" title="¡Pulsa a PerdIA-Bot para otra curiosidad!"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="font-cyber text-[10px] font-black text-[#38bdf8]">🤖 PERDIA-BOT</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" id="btnNextRobotFact" class="btn-cyber bg-[#38bdf8]/20 text-[#38bdf8] font-black text-[10px] px-2 py-0.5 rounded-lg border border-[#38bdf8]/50">🔄 Otra</button>
+                  <button type="button" id="btnSpeakRobotFact" class="btn-cyber bg-[#2dd4bf]/20 text-[#2dd4bf] font-black text-[10px] px-1.5 py-0.5 rounded-lg border border-[#2dd4bf]/50" title="Escuchar">🔊</button>
+                </div>
               </div>
-            </div>
-            <p id="heroRobotFactText" class="mt-2 text-xs font-bold text-[#f1f5f9] leading-snug bg-[#070b14]/70 p-2.5 rounded-xl border border-white/10">
-              Cargando curiosidad lingüística...
-            </p>
-            <div class="mt-2 flex items-center justify-between gap-2">
-              <button type="button" id="btnNextRobotFact" class="btn-cyber flex-1 bg-[#00e5ff]/20 hover:bg-[#00e5ff]/35 text-[#00e5ff] font-black text-[11px] py-1.5 px-2 rounded-xl border border-[#00e5ff]/60">
-                🔄 Otra curiosidad
-              </button>
-              <button type="button" id="btnSpeakRobotFact" class="btn-cyber bg-[#00f59b]/20 hover:bg-[#00f59b]/35 text-[#00f59b] font-black text-[11px] py-1.5 px-2.5 rounded-xl border border-[#00f59b]/60" title="Escuchar a PerdIA-Bot">
-                🔊
-              </button>
+              <p id="heroRobotFactText" class="text-[11px] sm:text-xs font-bold text-[#f1f5f9] leading-snug">
+                Cargando curiosidad...
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- PASO 1, 2 Y 3: IDENTIDAD + CURSO + TIEMPO -->
-        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Nombre + Escenario 3D 360° de Personajes Interactivos con Chistes de Lengua -->
-          <div class="lg:col-span-6 bg-[#0b1324]/92 p-4 sm:p-5 rounded-2xl border-2 border-[#00e5ff]/45 space-y-3">
+        <!-- BLOQUE PRINCIPAL EQUILIBRADO EN 2 COLUMNAS CLARAS -->
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- IZQUIERDA: PASO 1 — NOMBRE Y AVATAR 3D 360° -->
+          <div class="lg:col-span-5 bg-[#121942]/88 p-4 rounded-2xl border-2 border-[#38bdf8]/40 flex flex-col justify-between space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <label for="player1NameInput" class="font-pirate text-lg text-[#00e5ff]">
-                1. Tu Nombre y Avatar 3D 360°:
+              <label for="player1NameInput" class="font-pirate text-lg text-[#38bdf8]">
+                1. Tu Nombre y Avatar 3D:
               </label>
-              <button type="button" id="btnSpinAvatar360" class="btn-cyber text-[11px] font-black px-2.5 py-1 rounded-xl bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/60" title="Girar personaje 360 grados y escuchar otro chiste">
-                🔄 Girar 360° y Chiste
+              <button type="button" id="btnSpinAvatar360" class="btn-cyber text-[11px] font-black px-2.5 py-1 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/50">
+                🔄 360° y Chiste
               </button>
             </div>
 
-            <input id="player1NameInput" type="text" maxlength="22" placeholder="Escribe tu nombre de aventurero/a..."
-              class="w-full px-4 py-2.5 rounded-xl bg-[#070b14] border-2 border-[#ff6b00] text-white font-extrabold text-base focus:outline-none focus:ring-4 focus:ring-[#ff6b00]/40 placeholder-[#64748b]" />
+            <input id="player1NameInput" type="text" maxlength="22" placeholder="Escribe tu nombre aquí..."
+              class="w-full px-4 py-2.5 rounded-xl bg-[#0d1230] border-2 border-[#ff6f61] text-white font-extrabold text-base focus:outline-none focus:ring-4 focus:ring-[#ff6f61]/35 placeholder-[#94a3b8]" />
 
-            <!-- Escenario 3D 360° + Bocadillo de Saludo / Chiste de Lengua -->
-            <div class="flex items-center gap-3.5 bg-gradient-to-br from-[#0e1b33] to-[#1a1333] p-3 rounded-2xl border border-[#ffd000]/45">
+            <div class="flex items-center gap-3 bg-[#1a2254]/90 p-3 rounded-2xl border border-[#fbbf24]/45">
               <div class="avatar-stage-3d shrink-0 flex flex-col items-center">
-                <button type="button" id="selectedAvatarDisplay" class="avatar-cube-3d avatar-idle-3d w-22 h-22 sm:w-24 sm:h-24 rounded-2xl cursor-pointer focus:outline-none" style="width:88px;height:88px;" title="¡Pínchame para girar 360° y contarte un chiste de Lengua!"></button>
-                <div class="w-16 h-2 rounded-full bg-[#00e5ff]/40 blur-[2px] -mt-1"></div>
+                <button type="button" id="selectedAvatarDisplay" class="avatar-cube-3d avatar-idle-3d rounded-2xl cursor-pointer focus:outline-none" style="width:84px;height:84px;" title="¡Pínchame para girar 360° y escuchar un chiste!"></button>
+                <div class="w-14 h-2 rounded-full bg-[#38bdf8]/45 blur-[2px] -mt-1"></div>
               </div>
               <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span id="selectedAvatarName" class="font-pirate text-sm sm:text-base text-[#ffd000]">Lumi</span>
-                  <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#00f59b]/20 text-[#00f59b] border border-[#00f59b]/50">3D • 360°</span>
-                </div>
-                <p id="avatarJokeBubble" class="text-xs font-bold text-[#f1f5f9] leading-snug bg-[#070b14]/80 p-2.5 rounded-xl border border-white/15">
-                  ¡Pincha en un personaje para elegirlo, verlo girar 360° y escuchar un chiste de Lengua!
+                <span id="selectedAvatarName" class="font-pirate text-sm text-[#fde047] block mb-0.5">Lumi</span>
+                <p id="avatarJokeBubble" class="text-xs font-bold text-[#f1f5f9] leading-snug bg-[#0d1230]/80 p-2 rounded-xl border border-white/10">
+                  ¡Pincha un personaje para verlo girar 360° y escuchar un chiste!
                 </p>
               </div>
             </div>
 
-            <!-- Galería de 6 Personajes 3D Dinámicos -->
-            <div>
-              <span class="text-xs font-extrabold text-[#94a3b8] block mb-1.5">Pincha un personaje para elegirlo (saluda y cuenta chistes):</span>
-              <div id="avatarPickerGrid" class="grid grid-cols-6 gap-2"></div>
-            </div>
+            <div id="avatarPickerGrid" class="grid grid-cols-6 gap-2"></div>
           </div>
 
-          <!-- Curso (1º a 6º) y Tiempo de Combate -->
-          <div class="lg:col-span-6 bg-[#0b1324]/92 p-4 sm:p-5 rounded-2xl border-2 border-[#00f59b]/45 flex flex-col justify-between space-y-4">
+          <!-- DERECHA: PASO 2 — CURSO, SABER BÁSICO Y TIEMPO -->
+          <div class="lg:col-span-7 bg-[#121942]/88 p-4 rounded-2xl border-2 border-[#2dd4bf]/40 flex flex-col justify-between space-y-4">
+            <!-- Curso -->
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <label class="font-pirate text-lg text-[#00f59b]">
-                  2. Selecciona tu Curso de Primaria:
-                </label>
-                <span id="gradeSeriesPreview" class="text-[11px] font-extrabold text-[#ffd000] bg-[#ffd000]/10 border border-[#ffd000]/40 px-2.5 py-0.5 rounded-full">
-                  Bluey, Patrulla Canina, Doraemon...
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-pirate text-lg text-[#2dd4bf]">2. Curso (1º a 6º Primaria):</span>
+                <span id="gradeSeriesPreview" class="text-[11px] font-extrabold text-[#fde047] bg-[#fbbf24]/15 border border-[#fbbf24]/40 px-2.5 py-0.5 rounded-full">
+                  Bluey, Patrulla Canina...
                 </span>
               </div>
-              <div id="gradeButtonsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                <button type="button" data-grade="1" class="grade-choice btn-cyber py-2.5 rounded-xl font-pirate text-lg border-2">1º</button>
-                <button type="button" data-grade="2" class="grade-choice btn-cyber py-2.5 rounded-xl font-pirate text-lg border-2">2º</button>
-                <button type="button" data-grade="3" class="grade-choice btn-cyber py-2.5 rounded-xl font-pirate text-lg border-2">3º</button>
-                <button type="button" data-grade="4" class="grade-choice btn-cyber py-2.5 rounded-xl font-pirate text-lg border-2">4º</button>
-                <button type="button" data-grade="5" class="grade-choice btn-cyber py-2.5 rounded-xl font-pirate text-lg border-2">5º</button>
-                <button type="button" data-grade="6" class="grade-choice btn-cyber py-2.5 rounded-xl font-pirate text-lg border-2">6º</button>
+              <div id="gradeButtonsGrid" class="grid grid-cols-6 gap-2">
+                <button type="button" data-grade="1" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">1º</button>
+                <button type="button" data-grade="2" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">2º</button>
+                <button type="button" data-grade="3" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">3º</button>
+                <button type="button" data-grade="4" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">4º</button>
+                <button type="button" data-grade="5" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">5º</button>
+                <button type="button" data-grade="6" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">6º</button>
               </div>
             </div>
 
+            <!-- Categoría compacta -->
             <div>
-              <label class="block font-pirate text-lg text-[#ffd000] mb-2">
-                3. Tiempo de Aventura:
-              </label>
+              <span class="font-pirate text-lg text-[#ff6f61] block mb-2">3. Isla de Lengua:</span>
+              <div id="categoryButtonsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-cat="global" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">🌍</span><span class="font-pirate text-sm">Globalizado</span></button>
+                <button type="button" data-cat="gramatica" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">⚙️</span><span class="font-pirate text-sm">Gramática</span></button>
+                <button type="button" data-cat="ortografia" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">✍️</span><span class="font-pirate text-sm">Ortografía</span></button>
+                <button type="button" data-cat="vocabulario" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">💎</span><span class="font-pirate text-sm">Vocabulario</span></button>
+                <button type="button" data-cat="comprension" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">📜</span><span class="font-pirate text-sm">Comprensión</span></button>
+                <button type="button" data-cat="velocidad" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">⚡</span><span class="font-pirate text-sm">Vel. 5,5s</span></button>
+                <button type="button" data-cat="neae" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5 sm:col-span-2"><span class="text-lg">🧩</span><span class="font-pirate text-sm">NEAE / Inclusión</span></button>
+              </div>
+            </div>
+
+            <!-- Tiempo exacto -->
+            <div>
+              <span class="font-pirate text-lg text-[#fde047] block mb-2">4. Tiempo (+30s disponible dentro):</span>
               <div id="timeButtonsGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2">
                 <button type="button" data-time="30" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2">30s</button>
                 <button type="button" data-time="60" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2">1 MIN</button>
@@ -912,202 +1036,101 @@
           </div>
         </div>
 
-        <!-- SECCIÓN INCLUSIVA TRANSVERSAL: NEAE / INCLUSIÓN (ACCESIBILIDAD Y ADAPTACIONES) -->
-        <div id="neaeHomeSection" class="mt-5 bg-gradient-to-br from-[#131836]/95 to-[#0b1324]/95 p-4 sm:p-5 rounded-2xl border-2 border-[#a78bfa]/65 shadow-[0_0_22px_rgba(167,139,250,0.16)]">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-cyber font-black uppercase px-2.5 py-0.5 rounded-full bg-[#a78bfa]/20 text-[#ddd6fe] border border-[#a78bfa]">
-                🧩 ACCESIBILIDAD UNIVERSAL • APLICABLE DE 1º A 6º
-              </span>
-              <h2 class="font-pirate text-lg sm:text-xl text-white mt-1">
-                NEAE / Inclusión — Perfil de Adaptación Real (se guarda en este dispositivo)
-              </h2>
+        <!-- BARRA COMPACTA E INTUITIVA DE INCLUSIÓN NEAE / NEE -->
+        <div id="neaeHomeSection" class="mt-4 bg-[#171d4d]/90 px-4 py-3 rounded-2xl border border-[#a78bfa]/55">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-pirate text-base text-[#ddd6fe] flex items-center gap-1.5">
+              <span>🧩</span><span>Adaptación Inclusiva NEAE / NEE:</span>
+            </span>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#e0f2fe]">
+                <input type="checkbox" id="chkCalmHome" class="w-4 h-4 accent-[#2dd4bf]" />
+                <span>🌿 Modo Calma</span>
+              </label>
+              <button type="button" id="btnToggleNeaeAdvanced" class="text-[11px] font-black text-[#a78bfa] hover:underline">
+                ⚙️ Ajustes finos ▾
+              </button>
             </div>
-            <label class="inline-flex items-center gap-2 cursor-pointer bg-[#070b14]/80 px-3 py-1.5 rounded-xl border border-[#38bdf8]/50">
-              <input type="checkbox" id="chkCalmHome" class="w-4 h-4 accent-[#00f59b]" />
-              <span class="text-xs font-extrabold text-[#e0f2fe]">🌿 Modo Calma / Bajo Estímulo</span>
-            </label>
           </div>
 
-          <div id="neaeProfileGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-            <button type="button" data-neae="none" class="neae-choice btn-cyber p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-1">
-              <div class="flex items-center justify-between"><span class="text-2xl">✨</span><span class="text-[10px] font-cyber font-black opacity-75">BASE</span></div>
-              <div>
-                <span class="font-pirate text-sm sm:text-base block leading-tight">Estándar</span>
-                <span class="text-[10px] font-bold opacity-80 block mt-0.5">Interfaz Siglo XXII completa</span>
-              </div>
-            </button>
-            <button type="button" data-neae="auditiva" class="neae-choice btn-cyber p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-1">
-              <div class="flex items-center justify-between"><span class="text-2xl">👂</span><span class="text-[10px] font-cyber font-black text-[#ffd000]">VISUAL</span></div>
-              <div>
-                <span class="font-pirate text-sm sm:text-base block leading-tight">Discapacidad Auditiva</span>
-                <span class="text-[10px] font-bold opacity-80 block mt-0.5">Subtítulos XL, alertas y pictos</span>
-              </div>
-            </button>
-            <button type="button" data-neae="tea" class="neae-choice btn-cyber p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-1">
-              <div class="flex items-center justify-between"><span class="text-2xl">🧩</span><span class="text-[10px] font-cyber font-black text-[#00f59b]">CALMA</span></div>
-              <div>
-                <span class="font-pirate text-sm sm:text-base block leading-tight">TEA</span>
-                <span class="text-[10px] font-bold opacity-80 block mt-0.5">Pasos claros, literal, sin prisa</span>
-              </div>
-            </button>
-            <button type="button" data-neae="tea_nv" class="neae-choice btn-cyber p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-1">
-              <div class="flex items-center justify-between"><span class="text-2xl">🗣️</span><span class="text-[10px] font-cyber font-black text-[#38bdf8]">CAA</span></div>
-              <div>
-                <span class="font-pirate text-sm sm:text-base block leading-tight">TEA No Verbal</span>
-                <span class="text-[10px] font-bold opacity-80 block mt-0.5">Pictos XL, Sí/No/Ayuda y voz</span>
-              </div>
-            </button>
-            <button type="button" data-neae="tdah" class="neae-choice btn-cyber p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-1">
-              <div class="flex items-center justify-between"><span class="text-2xl">⚡</span><span class="text-[10px] font-cyber font-black text-[#ff6b00]">FOCO</span></div>
-              <div>
-                <span class="font-pirate text-sm sm:text-base block leading-tight">TDAH</span>
-                <span class="text-[10px] font-bold opacity-80 block mt-0.5">Claves color, tandas de 5</span>
-              </div>
-            </button>
-            <button type="button" data-neae="dislexia" class="neae-choice btn-cyber p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-1">
-              <div class="flex items-center justify-between"><span class="text-2xl">📖</span><span class="text-[10px] font-cyber font-black text-[#fde68a]">LECTURA</span></div>
-              <div>
-                <span class="font-pirate text-sm sm:text-base block leading-tight">Dislexia</span>
-                <span class="text-[10px] font-bold opacity-80 block mt-0.5">Lexend, crema y lectura total</span>
-              </div>
-            </button>
+          <div id="neaeProfileGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            <button type="button" data-neae="none" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">✨</span><span class="font-pirate text-xs sm:text-sm">Estándar</span></button>
+            <button type="button" data-neae="auditiva" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">👂</span><span class="font-pirate text-xs sm:text-sm">Auditiva</span></button>
+            <button type="button" data-neae="tea" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">🧩</span><span class="font-pirate text-xs sm:text-sm">TEA</span></button>
+            <button type="button" data-neae="tea_nv" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">🗣️</span><span class="font-pirate text-xs sm:text-sm">TEA No Verbal</span></button>
+            <button type="button" data-neae="tdah" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">⚡</span><span class="font-pirate text-xs sm:text-sm">TDAH</span></button>
+            <button type="button" data-neae="dislexia" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">📖</span><span class="font-pirate text-xs sm:text-sm">Dislexia</span></button>
           </div>
 
-          <!-- Opciones finas del perfil NEAE activo -->
-          <div id="neaeOptionsBar" class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-            <p id="neaeActiveSummary" class="font-bold text-[#ddd6fe]">
-              Modo Estándar activo. Selecciona cualquier perfil NEAE para adaptar la interfaz y las preguntas al instante.
-            </p>
+          <!-- Detalles finos desplegables (mantiene la portada despejada) -->
+          <div id="neaeOptionsBar" class="hidden mt-2.5 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <p id="neaeActiveSummary" class="font-bold text-[#ddd6fe]">Modo Estándar activo.</p>
             <div class="flex flex-wrap items-center gap-3">
               <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
-                <input type="checkbox" id="chkNoTimerPressure" class="w-4 h-4 accent-[#00f59b]" />
+                <input type="checkbox" id="chkNoTimerPressure" class="w-4 h-4 accent-[#2dd4bf]" />
                 <span>⏱️ Sin presión de reloj</span>
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
-                <input type="checkbox" id="chkCleanBg" class="w-4 h-4 accent-[#ff6b00]" />
-                <span>🎯 Quitar distracciones fondo</span>
+                <input type="checkbox" id="chkCleanBg" class="w-4 h-4 accent-[#ff6f61]" />
+                <span>🎯 Fondo limpio</span>
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
-                <input type="checkbox" id="chkCreamBg" class="w-4 h-4 accent-[#ffd000]" />
-                <span>📄 Fondo crema suave</span>
+                <input type="checkbox" id="chkCreamBg" class="w-4 h-4 accent-[#fbbf24]" />
+                <span>📄 Fondo crema</span>
               </label>
             </div>
           </div>
         </div>
 
-        <!-- PASO 4: SABERES BÁSICOS DE LENGUA CASTELLANA + CATEGORÍA NEAE/INCLUSIÓN -->
-        <div class="mt-5 bg-[#0b1324]/92 p-4 sm:p-5 rounded-2xl border-2 border-[#ff6b00]/45">
-          <label class="block font-pirate text-lg text-[#ff6b00] mb-3">
-            4. Elige la Isla de Saberes Básicos (Lengua Castellana):
-          </label>
-          <div id="categoryButtonsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-            <button type="button" data-cat="global" class="cat-choice btn-cyber p-3 rounded-2xl border-2 text-center flex flex-col items-center gap-1">
-              <span class="text-2xl">🌍</span>
-              <span class="font-pirate text-sm sm:text-base">Globalizado</span>
-              <span class="text-[10px] font-bold opacity-80">Todos los saberes</span>
-            </button>
-            <button type="button" data-cat="gramatica" class="cat-choice btn-cyber p-3 rounded-2xl border-2 text-center flex flex-col items-center gap-1">
-              <span class="text-2xl">⚙️</span>
-              <span class="font-pirate text-sm sm:text-base">Gramática</span>
-              <span class="text-[10px] font-bold opacity-80">Clases y análisis</span>
-            </button>
-            <button type="button" data-cat="ortografia" class="cat-choice btn-cyber p-3 rounded-2xl border-2 text-center flex flex-col items-center gap-1">
-              <span class="text-2xl">✍️</span>
-              <span class="font-pirate text-sm sm:text-base">Ortografía</span>
-              <span class="text-[10px] font-bold opacity-80">Letras y tildes</span>
-            </button>
-            <button type="button" data-cat="vocabulario" class="cat-choice btn-cyber p-3 rounded-2xl border-2 text-center flex flex-col items-center gap-1">
-              <span class="text-2xl">💎</span>
-              <span class="font-pirate text-sm sm:text-base">Vocabulario</span>
-              <span class="text-[10px] font-bold opacity-80">Léxico y sentido</span>
-            </button>
-            <button type="button" data-cat="comprension" class="cat-choice btn-cyber p-3 rounded-2xl border-2 text-center flex flex-col items-center gap-1">
-              <span class="text-2xl">📜</span>
-              <span class="font-pirate text-sm sm:text-base">Comprensión</span>
-              <span class="text-[10px] font-bold opacity-80">Textos e ideas</span>
-            </button>
-            <button type="button" data-cat="velocidad" class="cat-choice btn-cyber p-3 rounded-2xl border-2 text-center flex flex-col items-center gap-1">
-              <span class="text-2xl">⚡</span>
-              <span class="font-pirate text-sm sm:text-base">Vel. Lectora</span>
-              <span class="text-[10px] font-bold opacity-80">Flash 5,5 seg</span>
-            </button>
-            <button type="button" data-cat="neae" class="cat-choice btn-cyber p-3 rounded-2xl border-2 text-center flex flex-col items-center gap-1">
-              <span class="text-2xl">🧩</span>
-              <span class="font-pirate text-sm sm:text-base">NEAE / Inclusión</span>
-              <span class="text-[10px] font-bold opacity-80">Retos adaptados</span>
-            </button>
-          </div>
+        <!-- BOTONES DE JUEGO GRANDES Y CLAROS -->
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <button type="button" id="btnStartSolo" class="btn-cyber btn-arcade-3d text-left bg-gradient-to-br from-[#2a1f52] to-[#3d1e3e] p-4 rounded-2xl border-2 border-[#ff6f61] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-pirate text-xl text-white">🧭 Travesía Solitaria</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#ff6f61]/25 text-[#fda4af] border border-[#ff6f61]">1 JUGADOR</span>
+            </div>
+            <p class="text-xs text-[#cbd5e1] mt-1 font-semibold">Avanza por las islas 3D y desbloquea curiosidades.</p>
+            <div class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-[#ff6f61] to-[#fbbf24] text-[#0f1333] font-pirate text-base text-center font-bold">
+              ¡EMPEZAR MISIÓN! 🚀
+            </div>
+          </button>
+
+          <button type="button" id="btnStartLocalBattle" class="btn-cyber btn-arcade-3d text-left bg-gradient-to-br from-[#123842] to-[#1a2757] p-4 rounded-2xl border-2 border-[#2dd4bf] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-pirate text-xl text-white">⚔️ Duelo PDI / Clase</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#2dd4bf]/25 text-[#99f6e4] border border-[#2dd4bf]">2 JUGADORES</span>
+            </div>
+            <p class="text-xs text-[#cbd5e1] mt-1 font-semibold">Sogatira 3D por turnos, comodines y Ruleta de clase.</p>
+            <div class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8] text-[#0f1333] font-pirate text-base text-center font-bold">
+              ¡DUELO EN CLASE! ⚡
+            </div>
+          </button>
+
+          <button type="button" id="btnOpenOnlineLobby" class="btn-cyber btn-arcade-3d text-left bg-gradient-to-br from-[#162d59] to-[#2e1b5c] p-4 rounded-2xl border-2 border-[#38bdf8] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-pirate text-xl text-white">📡 Sala Online</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#38bdf8]/25 text-[#bae6fd] border border-[#38bdf8]">EN VIVO</span>
+            </div>
+            <p class="text-xs text-[#cbd5e1] mt-1 font-semibold">Crea un código de sala y reta a tu clase desde otra tablet.</p>
+            <div class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#fde047] text-[#0f1333] font-pirate text-base text-center font-bold">
+              ENTRAR A LA SALA 🌐
+            </div>
+          </button>
         </div>
 
-        <!-- PASO 5: MODALIDAD DE COMBATE -->
-        <div class="mt-6">
-          <h2 class="font-pirate text-xl text-center text-white mb-3">
-            5. Elige tu Modalidad de Aventura y ¡Zarpa!
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-            <!-- MODO 1: INDIVIDUAL -->
-            <button type="button" id="btnStartSolo" class="btn-cyber text-left bg-gradient-to-br from-[#132238] to-[#1e1b18] p-5 rounded-3xl border-2 border-[#ff6b00] shadow-[0_0_22px_rgba(255,107,0,0.24)] flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#ff6b00]/20 text-[#ff6b00] font-black text-xs border border-[#ff6b00]">1 JUGADOR</span>
-                  <span class="text-2xl">🧭</span>
-                </div>
-                <h3 class="font-pirate text-2xl text-white">Travesía Solitaria</h3>
-                <p class="text-xs sm:text-sm text-[#cbd5e1] mt-1 font-semibold">
-                  Preguntas de tus series favoritas, tarjetas «¿Sabías que...?», aplausos y adaptaciones NEAE.
-                </p>
-              </div>
-              <div class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff9e00] text-[#070b14] font-pirate text-lg text-center font-bold">
-                ¡ZARPAR AHORA! 🚀
-              </div>
-            </button>
-
-            <!-- MODO 2: DUELO EN CUBIERTA (CLASE) -->
-            <button type="button" id="btnStartLocalBattle" class="btn-cyber text-left bg-gradient-to-br from-[#0e2926] to-[#111c33] p-5 rounded-3xl border-2 border-[#00f59b] shadow-[0_0_22px_rgba(0,245,155,0.24)] flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#00f59b]/20 text-[#00f59b] font-black text-xs border border-[#00f59b]">CLASE • 2 AVENTUREROS</span>
-                  <span class="text-2xl">⚔️</span>
-                </div>
-                <h3 class="font-pirate text-2xl text-white">Duelo en Cubierta</h3>
-                <p class="text-xs sm:text-sm text-[#cbd5e1] mt-1 font-semibold">
-                  Combate por turnos en pizarra digital o tablet. ¡Usa la Ruleta por voz o texto!
-                </p>
-              </div>
-              <div class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#00f59b] to-[#00e5ff] text-[#070b14] font-pirate text-lg text-center font-bold">
-                ¡DUELO EN CLASE! ⚡
-              </div>
-            </button>
-
-            <!-- MODO 3: LOBBY ONLINE POR CURSO (SIN CÓDIGOS) -->
-            <button type="button" id="btnOpenOnlineLobby" class="btn-cyber text-left bg-gradient-to-br from-[#0e2238] to-[#1e1633] p-5 rounded-3xl border-2 border-[#00e5ff] shadow-[0_0_22px_rgba(0,229,255,0.24)] flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#00e5ff]/20 text-[#00e5ff] font-black text-xs border border-[#00e5ff]">SIN CÓDIGOS • EN VIVO</span>
-                  <span class="text-2xl">📡</span>
-                </div>
-                <h3 class="font-pirate text-2xl text-white">Lobby Alta Mar Online</h3>
-                <p class="text-xs sm:text-sm text-[#cbd5e1] mt-1 font-semibold">
-                  Mira quién de tu curso está conectado y rétalo con un solo clic o entrena contra la IA.
-                </p>
-              </div>
-              <div class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#ffd000] text-[#070b14] font-pirate text-lg text-center font-bold">
-                ENTRAR AL LOBBY 🌐
-              </div>
-            </button>
-
-          </div>
-
-          <!-- Acceso destacado al Cuaderno Docente en Portada -->
-          <div class="mt-4 flex justify-center">
-            <button type="button" id="btnHomeOpenTeacher" class="btn-cyber w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#0b1324] border-2 border-[#00f59b] text-[#00f59b] font-pirate text-base sm:text-lg flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,245,155,0.24)]">
-              <span>📊</span>
-              <span>Abrir Cuaderno Docente / Evaluación LOMLOE (Datos Locales)</span>
-            </button>
-          </div>
+        <!-- ACCESOS RÁPIDOS INFERIORES -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" id="btnHomeOpenTeacher" class="btn-cyber px-4 py-2 rounded-xl bg-[#121942] border border-[#2dd4bf]/70 text-[#2dd4bf] font-pirate text-sm flex items-center gap-1.5">
+            <span>📊</span><span>Cuaderno Docente (Séneca / LOMLOE)</span>
+          </button>
+          <button type="button" id="btnHeroInstallApp" class="btn-cyber px-4 py-2 rounded-xl bg-[#121942] border border-[#f472b6]/70 text-[#f9a8d4] font-pirate text-sm flex items-center gap-1.5">
+            <span>📲</span><span>Instalar como App / Offline</span>
+          </button>
+          <button type="button" id="btnHeroFullscreen" class="btn-cyber px-4 py-2 rounded-xl bg-[#121942] border border-[#fbbf24]/70 text-[#fde047] font-pirate text-sm flex items-center gap-1.5">
+            <span>⛶</span><span>Pantalla Completa</span>
+          </button>
         </div>
+
       </div>
       </div>
     </section>
@@ -1295,41 +1318,56 @@
         </div>
       </div>
 
-      <!-- TABLERO ORIGINAL 3D: CARRERA DE CASILLAS + SOGATIRA DE LAS LETRAS -->
-      <div id="raceTugBoard" class="glass-panel rounded-3xl p-3.5 sm:p-4 border-2 border-[#ffd000]/55 space-y-2.5">
+      <!-- TABLERO DE JUEGO 3D ISOMÉTRICO: CARRERA DE ISLAS + SOGATIRA ENERGÉTICA -->
+      <div id="raceTugBoard" class="glass-panel rounded-3xl p-3.5 sm:p-5 border-2 border-[#fbbf24]/60 space-y-3 overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xl">🏁</span>
-            <span id="raceBoardTitle" class="font-pirate text-base sm:text-lg text-[#ffd000]">
-              Carrera de Casillas • ¡Haz avanzar a tu Avatar 3D!
+            <span class="text-xl">🏝️</span>
+            <span id="raceBoardTitle" class="font-pirate text-base sm:text-xl text-[#fde047]">
+              Isla-Aventura 3D • ¡Lleva tu Avatar al Castillo de las Letras!
             </span>
           </div>
-          <span id="raceLeadPill" class="text-xs font-black px-3 py-1 rounded-full bg-[#00f59b]/20 text-[#00f59b] border border-[#00f59b]">
-            ⚡ ¡Listos en la salida!
+          <span id="raceLeadPill" class="text-xs font-black px-3 py-1 rounded-full bg-[#2dd4bf]/20 text-[#99f6e4] border border-[#2dd4bf]">
+            ⚡ ¡En la línea de salida!
           </span>
         </div>
 
-        <!-- Modo Sogatira + Casillas (Duelo / Online) -->
-        <div id="tugDuelStrip" class="hidden space-y-2">
+        <!-- Cuerda Sogatira Energética 3D (Duelo / Online) -->
+        <div id="tugDuelStrip" class="hidden space-y-1.5">
           <div class="flex items-center justify-between text-xs font-black px-1">
-            <span id="tugLabelP1" class="text-[#00f59b]">🟢 P1 (Casilla 0)</span>
-            <span class="text-[#ffd000] font-cyber text-[10px]">⚔️ SOGATIRA DE PALABRAS ⚔️</span>
-            <span id="tugLabelP2" class="text-[#ff6b00]">🟠 P2 (Casilla 0)</span>
+            <span id="tugLabelP1" class="text-[#2dd4bf]">🟢 P1</span>
+            <span class="text-[#fde047] font-cyber text-[10px] tracking-wider">⚡ SOGATIRA DE PALABRAS ⚡</span>
+            <span id="tugLabelP2" class="text-[#ff6f61]">🟠 P2</span>
           </div>
-          <div class="relative w-full h-10 rounded-2xl bg-[#070b14] border-2 border-white/20 overflow-hidden flex items-center">
-            <div id="tugFillLeft" class="h-full bg-gradient-to-r from-[#059669] to-[#00f59b] transition-all duration-500" style="width: 50%"></div>
-            <div id="tugFillRight" class="h-full bg-gradient-to-l from-[#ea580c] to-[#ff6b00] transition-all duration-500" style="width: 50%"></div>
-            <!-- Marcador central de la cuerda con trofeo -->
+          <div class="relative w-full h-11 rounded-2xl bg-[#0d1230] border-2 border-white/20 overflow-hidden flex items-center shadow-inner">
+            <div id="tugFillLeft" class="rope-energy-bar h-full bg-gradient-to-r from-[#0d9488] via-[#2dd4bf] to-[#38bdf8] transition-all duration-500" style="width: 50%"></div>
+            <div id="tugFillRight" class="rope-energy-bar h-full bg-gradient-to-l from-[#e11d48] via-[#ff6f61] to-[#fbbf24] transition-all duration-500" style="width: 50%"></div>
             <div id="tugCenterKnot" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500 z-10 flex items-center gap-1" style="left: 50%">
-              <div id="tugAvatarP1" class="w-8 h-8 rounded-full border-2 border-[#00f59b] bg-[#070b14] overflow-hidden shadow-lg"></div>
-              <span class="text-xl drop-shadow-[0_0_8px_#ffd000]">🏆</span>
-              <div id="tugAvatarP2" class="w-8 h-8 rounded-full border-2 border-[#ff6b00] bg-[#070b14] overflow-hidden shadow-lg"></div>
+              <div id="tugAvatarP1" class="w-9 h-9 rounded-full border-2 border-[#2dd4bf] bg-[#0f1333] overflow-hidden shadow-lg"></div>
+              <span class="text-2xl drop-shadow-[0_0_10px_#fde047]">👑</span>
+              <div id="tugAvatarP2" class="w-9 h-9 rounded-full border-2 border-[#ff6f61] bg-[#0f1333] overflow-hidden shadow-lg"></div>
             </div>
           </div>
         </div>
 
-        <!-- Pista visual de 10 Casillas Luminosas con Avatar Saltando -->
-        <div id="tileTrackContainer" class="grid grid-cols-10 gap-1 sm:gap-1.5 items-center pt-1"></div>
+        <!-- ESCENARIO 3D ISOMÉTRICO CON PLATAFORMAS EN RELIEVE Y PEONES 3D ANIMADOS -->
+        <div class="board-3d-scene">
+          <div class="board-3d-deck">
+            <!-- Peón 3D Jugador 1 (desliza y salta en 3D con suavidad) -->
+            <div id="pawnRunnerP1" class="pawn-3d-runner" style="left: 5%;">
+              <div id="pawnBodyP1" class="pawn-body-3d w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border-2 border-[#2dd4bf] shadow-[0_0_16px_rgba(45,212,191,0.8)] bg-[#101538]"></div>
+              <div class="w-10 h-2 mx-auto rounded-full bg-[#2dd4bf]/60 blur-[2px] -mt-1"></div>
+            </div>
+            <!-- Peón 3D Jugador 2 (visible en Duelo / Sala Online) -->
+            <div id="pawnRunnerP2" class="pawn-3d-runner hidden" style="left: 5%; top: 2px;">
+              <div id="pawnBodyP2" class="pawn-body-3d w-11 h-11 sm:w-13 sm:h-13 rounded-2xl overflow-hidden border-2 border-[#ff6f61] shadow-[0_0_16px_rgba(255,111,97,0.8)] bg-[#101538]"></div>
+              <div class="w-9 h-2 mx-auto rounded-full bg-[#ff6f61]/60 blur-[2px] -mt-1"></div>
+            </div>
+
+            <!-- 10 Plataformas 3D en relieve -->
+            <div id="tileTrackContainer" class="grid grid-cols-10 gap-1.5 sm:gap-2 items-end pt-5"></div>
+          </div>
+        </div>
 
         <!-- BANNER ANIMADO DE ÁNIMO (ACIERTO / FALLO) -->
         <div id="animatedCheerBanner" class="hidden rounded-2xl px-4 py-2.5 border-2 text-center font-pirate text-base sm:text-xl flex items-center justify-center gap-2.5">
@@ -1610,12 +1648,14 @@
           <div id="summaryChestArt" class="w-24 h-24 hidden sm:block"></div>
         </div>
 
-        <h3 id="summaryHeadline" class="font-pirate text-2xl sm:text-4xl text-[#00f59b] mt-4">
+        <h3 id="summaryHeadline" class="victory-kinetic text-3xl sm:text-5xl mt-4 uppercase tracking-wide">
           ¡VICTORIA LEGENDARIA!
         </h3>
-        <p id="summaryRankBadge" class="inline-block mt-2 px-4 py-1 rounded-full bg-[#ff6b00]/25 border border-[#ff6b00] text-[#ffd000] font-pirate text-base sm:text-lg">
-          Rango: Capitán/a del Nuevo Mundo
-        </p>
+        <div class="mt-3">
+          <p id="summaryRankBadge" class="rank-kinetic inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#ff6f61] via-[#fbbf24] to-[#2dd4bf] text-[#0f1333] font-pirate text-base sm:text-xl font-bold border-2 border-white/80">
+            👑 Rango: Capitán/a de las Palabras
+          </p>
+        </div>
 
         <div id="summaryCardsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left"></div>
 
@@ -3222,15 +3262,17 @@
       const sumEl = document.getElementById('neaeActiveSummary');
       if (sumEl) sumEl.textContent = meta.desc;
 
-      // Estilo de tarjetas NEAE en portada
+      // Estilo compacto de pastillas NEAE en portada
       document.querySelectorAll('.neae-choice').forEach(btn => {
         const key = btn.dataset.neae;
         if (key === neaeConfig.profile) {
-          btn.className = 'neae-choice btn-cyber p-3 rounded-2xl border-2 border-[#ffd000] bg-gradient-to-br from-[#a78bfa]/35 to-[#00e5ff]/20 text-white text-left flex flex-col justify-between gap-1 shadow-[0_0_16px_rgba(167,139,250,0.45)]';
+          btn.className = 'neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 border-[#fde047] bg-gradient-to-r from-[#a78bfa]/40 to-[#38bdf8]/30 text-white text-center flex items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(167,139,250,0.5)]';
         } else {
-          btn.className = 'neae-choice btn-cyber p-3 rounded-2xl border-2 border-white/15 bg-[#070b14]/90 text-[#cbd5e1] text-left flex flex-col justify-between gap-1 hover:border-[#a78bfa]';
+          btn.className = 'neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 border-white/15 bg-[#0f1435]/90 text-[#cbd5e1] text-center flex items-center justify-center gap-1.5 hover:border-[#a78bfa]';
         }
       });
+      const neaeOptBar = document.getElementById('neaeOptionsBar');
+      if (neaeOptBar && neaeConfig.profile !== 'none') neaeOptBar.classList.remove('hidden');
 
       // Botón de fondo crema en Arena (Dislexia)
       const btnCreamArena = document.getElementById('btnToggleCreamArena');
@@ -4301,17 +4343,39 @@
     }
 
     const CHEER_OK_MESSAGES = [
-      { e: '🚀', t: '¡BRUTAL! ¡Tu avatar avanza una casilla a toda velocidad!' },
+      { e: '🚀', t: '¡BRUTAL! ¡Tu avatar 3D salta a la siguiente isla!' },
       { e: '🌟', t: '¡SUPERACIERTO! ¡Menudo dominio de la Lengua!' },
-      { e: '🔥', t: '¡IMPARABLE! ¡Salto directo hacia la meta!' },
+      { e: '🔥', t: '¡IMPARABLE! ¡Salto directo hacia el Castillo!' },
       { e: '🏆', t: '¡DIANA PERFECTA! ¡Sigue tirando fuerte de la cuerda!' }
     ];
     const CHEER_FAIL_MESSAGES = [
-      { e: '💪', t: '¡Casi casi! ¡El próximo salto de casilla es tuyo!' },
+      { e: '💪', t: '¡Casi casi! ¡El próximo salto de isla es tuyo!' },
       { e: '🌈', t: '¡Buen intento! Equivocarse entrena a nuestro cerebro.' },
-      { e: '✨', t: '¡Ánimo, campeón/a! Tu avatar sigue listo para avanzar.' },
+      { e: '✨', t: '¡Ánimo, campeón/a! Tu avatar 3D sigue listo para avanzar.' },
       { e: '🧭', t: '¡No te rindas! Ahora ya conoces este truco de Lengua.' }
     ];
+    const BOARD_ISLANDS = ['⛵', '🌴', '🦀', '🧭', '🌋', '💎', '🌈', '⭐', '🚀', '🏰'];
+
+    function spawnFloatingPoints(playerNum, pts) {
+      if (neaeConfig.calmMode) return;
+      const card = document.getElementById(playerNum === 1 ? 'hudCardP1' : 'hudCardP2');
+      const scoreEl = document.getElementById(playerNum === 1 ? 'arenaScoreP1' : 'arenaScoreP2');
+      if (scoreEl) {
+        scoreEl.classList.remove('score-pop');
+        void scoreEl.offsetWidth;
+        scoreEl.classList.add('score-pop');
+      }
+      if (card) {
+        card.style.position = 'relative';
+        const pop = document.createElement('span');
+        pop.className = 'floating-pts text-2xl sm:text-3xl';
+        pop.style.left = '55%';
+        pop.style.top = '18px';
+        pop.textContent = `+${pts} B!`;
+        card.appendChild(pop);
+        setTimeout(() => pop.remove(), 1200);
+      }
+    }
 
     function showAnimatedCheer(isOk, playerName) {
       const banner = document.getElementById('animatedCheerBanner');
@@ -4323,7 +4387,7 @@
       void banner.offsetWidth;
       if (isOk) {
         const pick = literal
-          ? { e: '✅', t: `¡Muy bien, ${playerName}! Avanzas una casilla.` }
+          ? { e: '✅', t: `¡Muy bien, ${playerName}! Avanzas a la siguiente isla.` }
           : CHEER_OK_MESSAGES[Math.floor(Math.random() * CHEER_OK_MESSAGES.length)];
         emojiEl.textContent = pick.e;
         textEl.textContent = pick.t;
@@ -4344,62 +4408,70 @@
       const tugStrip = document.getElementById('tugDuelStrip');
       const titleEl = document.getElementById('raceBoardTitle');
       const leadEl = document.getElementById('raceLeadPill');
-      if (!container) return;
+      const runnerP1 = document.getElementById('pawnRunnerP1');
+      const runnerP2 = document.getElementById('pawnRunnerP2');
+      const bodyP1 = document.getElementById('pawnBodyP1');
+      const bodyP2 = document.getElementById('pawnBodyP2');
+      if (!container || !runnerP1 || !bodyP1) return;
 
       const isDuel = state.mode !== 'solo';
-      const p1Pos = Math.min(9, state.p1.steps);
-      const p2Pos = Math.min(9, state.p2.steps);
+      const p1Idx = Math.min(9, state.p1.steps);
+      const p2Idx = Math.min(9, state.p2.steps);
 
-      if (isDuel) {
+      bodyP1.innerHTML = ANIME_PIRATE_AVATARS[state.p1.avatar % ANIME_PIRATE_AVATARS.length];
+      runnerP1.style.left = `${5 + p1Idx * 10}%`;
+      if (hopPlayerNum === 1 && !neaeConfig.calmMode) {
+        bodyP1.classList.remove('pawn-leaping');
+        void bodyP1.offsetWidth;
+        bodyP1.classList.add('pawn-leaping');
+        setTimeout(() => bodyP1.classList.remove('pawn-leaping'), 780);
+      }
+
+      if (isDuel && runnerP2 && bodyP2) {
+        runnerP2.classList.remove('hidden');
+        bodyP2.innerHTML = ANIME_PIRATE_AVATARS[state.p2.avatar % ANIME_PIRATE_AVATARS.length];
+        runnerP2.style.left = `${5 + p2Idx * 10}%`;
+        if (hopPlayerNum === 2 && !neaeConfig.calmMode) {
+          bodyP2.classList.remove('pawn-leaping');
+          void bodyP2.offsetWidth;
+          bodyP2.classList.add('pawn-leaping');
+          setTimeout(() => bodyP2.classList.remove('pawn-leaping'), 780);
+        }
+
         tugStrip.classList.remove('hidden');
-        titleEl.textContent = '⚔️ Sogatira y Carrera de Casillas (Duelo)';
+        titleEl.textContent = '⚔️ Isla-Aventura 3D y Sogatira de Palabras';
         const diff = state.p1.steps - state.p2.steps;
         const leftPct = Math.max(12, Math.min(88, 50 + diff * 8));
         document.getElementById('tugFillLeft').style.width = `${leftPct}%`;
         document.getElementById('tugFillRight').style.width = `${100 - leftPct}%`;
         document.getElementById('tugCenterKnot').style.left = `${leftPct}%`;
-        document.getElementById('tugLabelP1').textContent = `🟢 ${state.p1.name} (Casilla ${state.p1.steps})`;
-        document.getElementById('tugLabelP2').textContent = `🟠 ${state.p2.name} (Casilla ${state.p2.steps})`;
+        document.getElementById('tugLabelP1').textContent = `🟢 ${state.p1.name} (Isla ${state.p1.steps + 1})`;
+        document.getElementById('tugLabelP2').textContent = `🟠 ${state.p2.name} (Isla ${state.p2.steps + 1})`;
         document.getElementById('tugAvatarP1').innerHTML = ANIME_PIRATE_AVATARS[state.p1.avatar % ANIME_PIRATE_AVATARS.length];
         document.getElementById('tugAvatarP2').innerHTML = ANIME_PIRATE_AVATARS[state.p2.avatar % ANIME_PIRATE_AVATARS.length];
-        if (diff > 0) leadEl.textContent = `🟢 ¡${state.p1.name} tira con ventaja (+${diff})!`;
-        else if (diff < 0) leadEl.textContent = `🟠 ¡${state.p2.name} tira con ventaja (+${-diff})!`;
+        if (diff > 0) leadEl.textContent = `🟢 ¡${state.p1.name} domina la sogatira (+${diff})!`;
+        else if (diff < 0) leadEl.textContent = `🟠 ¡${state.p2.name} domina la sogatira (+${-diff})!`;
         else leadEl.textContent = '⚡ ¡Cuerda empatada en el centro!';
       } else {
+        if (runnerP2) runnerP2.classList.add('hidden');
         tugStrip.classList.add('hidden');
-        titleEl.textContent = '🏁 Carrera de Casillas • ¡Haz avanzar a tu Avatar 3D!';
+        titleEl.textContent = '🏝️ Isla-Aventura 3D • ¡Lleva tu Avatar al Castillo de las Letras!';
         leadEl.textContent = state.p1.steps >= 9
-          ? '👑 ¡HAS CONQUISTADO LA META DE LAS LETRAS!'
-          : `🚀 Casilla ${state.p1.steps + 1} de 10`;
+          ? '👑 ¡HAS CONQUISTADO EL CASTILLO DE LAS LETRAS!'
+          : `🚀 Isla ${state.p1.steps + 1} de 10`;
       }
 
       container.innerHTML = '';
       for (let i = 0; i < 10; i++) {
         const isGoal = i === 9;
-        const hasP1 = p1Pos === i;
-        const hasP2 = isDuel && p2Pos === i;
-        const passed = i < p1Pos;
-        const tile = document.createElement('div');
-        tile.className = `relative h-12 sm:h-14 rounded-xl border-2 flex flex-col items-center justify-center transition-all ${
-          isGoal
-            ? 'bg-gradient-to-br from-[#ffd000]/30 to-[#ff6b00]/30 border-[#ffd000]'
-            : (hasP1 || hasP2)
-              ? 'bg-[#00e5ff]/20 border-[#00f59b] shadow-[0_0_12px_rgba(0,245,155,0.4)]'
-              : passed
-                ? 'bg-[#00f59b]/15 border-[#00f59b]/50'
-                : 'bg-[#070b14]/80 border-white/15'
-        }`;
-        let tokens = '';
-        if (hasP1) {
-          tokens += `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-[#00f59b] shadow-lg ${hopPlayerNum === 1 ? 'avatar-hop' : ''}">${ANIME_PIRATE_AVATARS[state.p1.avatar % ANIME_PIRATE_AVATARS.length]}</div>`;
-        }
-        if (hasP2) {
-          tokens += `<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-[#ff6b00] shadow-lg ${hasP1 ? '-ml-3' : ''} ${hopPlayerNum === 2 ? 'avatar-hop' : ''}">${ANIME_PIRATE_AVATARS[state.p2.avatar % ANIME_PIRATE_AVATARS.length]}</div>`;
-        }
-        tile.innerHTML = tokens
-          ? `<div class="flex items-center justify-center">${tokens}</div>`
-          : `<span class="font-cyber text-[10px] sm:text-xs font-black ${isGoal ? 'text-[#ffd000] text-base' : 'text-[#94a3b8]'}">${isGoal ? '🏆' : i + 1}</span>`;
-        container.appendChild(tile);
+        const passed = i <= p1Idx || (isDuel && i <= p2Idx);
+        const pad = document.createElement('div');
+        pad.className = `board-pad-3d ${isGoal ? 'pad-goal' : (passed ? 'pad-passed' : 'pad-idle')}`;
+        pad.innerHTML = `
+          <span class="text-base sm:text-lg leading-none">${BOARD_ISLANDS[i]}</span>
+          <span class="font-cyber text-[9px] font-black mt-0.5 ${isGoal ? 'text-[#451a03]' : 'text-white/90'}">${isGoal ? 'META' : i + 1}</span>
+        `;
+        container.appendChild(pad);
       }
     }
 
@@ -4464,7 +4536,7 @@
       const flashSecTxt = document.getElementById('flashSecondsText');
       const btnReplay = document.getElementById('btnReplayFlash');
 
-      const durationMs = 5500; // 5,5 segundos garantizados
+      const durationMs = 5500;
       const t0 = Date.now();
       scrollBox.classList.remove('hidden');
       flashPill.classList.remove('hidden');
@@ -4497,7 +4569,6 @@
       if (state.timers.flashTick) clearInterval(state.timers.flashTick);
       if (state.timers.autoNext) clearTimeout(state.timers.autoNext);
 
-      // Comprobar fin de tanda en TEA (8 pasos) si es modo sin tiempo
       if ((neaeConfig.profile === 'tea' || neaeConfig.profile === 'tea_nv') && state.questionIndex >= state.teaTotalSteps && (state.duration === 0 || neaeConfig.noTimerPressure)) {
         finishBattle();
         return;
@@ -4524,9 +4595,7 @@
       renderNeaeArenaBars();
 
       const themePill = document.getElementById('arenaThemePill');
-      if (themePill) {
-        themePill.textContent = `${qObj.themeIcon || '🎬'} ${qObj.theme || 'Lengua Castellana'}`;
-      }
+      if (themePill) themePill.textContent = `${qObj.themeIcon || '🎬'} ${qObj.theme || 'Lengua Castellana'}`;
 
       const scrollBox = document.getElementById('textScrollBox');
       const scrollLabel = document.getElementById('textScrollLabel');
@@ -4563,8 +4632,7 @@
         btn.dataset.idx = i;
 
         if (isTeaNv) {
-          // Tarjetas CAA con pictogramas visuales muy grandes + texto corto + botón voz
-          btn.className = 'opt-choice btn-cyber bg-[#0b1324] hover:bg-[#172544] text-left p-4 rounded-2xl border-2 border-[#38bdf8]/75 flex items-center justify-between gap-3';
+          btn.className = 'opt-choice btn-cyber bg-[#121942] hover:bg-[#1e2966] text-left p-4 rounded-2xl border-2 border-[#38bdf8]/75 flex items-center justify-between gap-3';
           btn.innerHTML = `
             <div class="flex items-center gap-3.5 min-w-0">
               <div class="w-16 h-16 shrink-0">${getOptionPictogramSVG(opt, i, qObj.cat)}</div>
@@ -4573,10 +4641,10 @@
             <span class="opt-speak-btn shrink-0 w-11 h-11 rounded-xl bg-[#38bdf8]/20 hover:bg-[#38bdf8]/40 border border-[#38bdf8] text-xl flex items-center justify-center" title="Escuchar esta opción" role="button" tabindex="0">🔊</span>
           `;
         } else {
-          btn.className = 'opt-choice btn-cyber bg-[#0b1324] hover:bg-[#172544] text-left p-3.5 sm:p-4 rounded-2xl border-2 border-[#00e5ff]/45 flex items-center justify-between gap-3';
+          btn.className = 'opt-choice btn-cyber bg-[#121942] hover:bg-[#1e2966] text-left p-3.5 sm:p-4 rounded-2xl border-2 border-[#38bdf8]/45 flex items-center justify-between gap-3';
           const badgeHtml = showPicto
             ? `<div class="w-12 h-12 shrink-0">${getOptionPictogramSVG(opt, i, qObj.cat)}</div>`
-            : `<span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff6b00] to-[#ffd000] text-[#070b14] font-cyber font-black text-base flex items-center justify-center shrink-0">${letters[i]}</span>`;
+            : `<span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff6f61] to-[#fde047] text-[#0f1333] font-cyber font-black text-base flex items-center justify-center shrink-0">${letters[i]}</span>`;
           const speakBtnHtml = showOptSpeak
             ? `<span class="opt-speak-btn shrink-0 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/25 border border-white/25 text-base flex items-center justify-center" title="Escuchar opción" role="button" tabindex="0">🔊</span>`
             : '';
@@ -4626,11 +4694,11 @@
         const i = Number(btn.dataset.idx);
         btn.disabled = true;
         if (i === q.ans) {
-          btn.classList.remove('bg-[#0b1324]', 'border-[#00e5ff]/45', 'border-[#38bdf8]/75');
-          btn.classList.add('bg-[#00f59b]/25', 'border-[#00f59b]', 'opt-is-correct');
+          btn.classList.remove('bg-[#121942]', 'border-[#38bdf8]/45', 'border-[#38bdf8]/75');
+          btn.classList.add('bg-[#2dd4bf]/25', 'border-[#2dd4bf]', 'opt-is-correct');
         } else if (i === chosenIdx && !ok) {
-          btn.classList.remove('bg-[#0b1324]', 'border-[#00e5ff]/45', 'border-[#38bdf8]/75');
-          btn.classList.add('bg-[#ff2a85]/25', 'border-[#ff2a85]', 'opt-is-wrong');
+          btn.classList.remove('bg-[#121942]', 'border-[#38bdf8]/45', 'border-[#38bdf8]/75');
+          btn.classList.add('bg-[#f472b6]/25', 'border-[#f472b6]', 'opt-is-wrong');
           if (!neaeConfig.calmMode) btn.classList.add('shake-hit');
         } else {
           btn.classList.add('opacity-40');
@@ -4653,11 +4721,12 @@
         activeP.steps++;
         const pts = (150 + activeP.streak * 25) * (state.doubleActive ? 2 : 1);
         activeP.score += pts;
-        renderRaceAndTugBoard(state.turn);
-        showAnimatedCheer(true, activeP.name);
         recordGameResultToTeacher(activeP.name, state.grade, state.category, true, pts);
         SoundFX.playTone('correct');
         launchConfetti();
+        renderRaceAndTugBoard(state.turn);
+        spawnFloatingPoints(state.turn, pts);
+        showAnimatedCheer(true, activeP.name);
         if (neaeConfig.profile === 'auditiva') flashVisualAlert('ok');
 
         fbBox.classList.add('bg-[#00f59b]/15', 'border-[#00f59b]');
@@ -4665,7 +4734,7 @@
         fbHead.textContent = literalMode
           ? `Respuesta correcta: ${chosenText}. +${pts} puntos.`
           : `¡BRAVO! +${pts} Berries`;
-        fbHead.className = 'font-pirate text-lg sm:text-xl text-[#00f59b]';
+        fbHead.className = 'font-pirate text-lg sm:text-xl text-[#2dd4bf]';
         fbDet.textContent = q.exp;
 
         if (neaeConfig.profile === 'tea_nv') {
@@ -4689,7 +4758,7 @@
         fbBox.classList.add('bg-[#ff6b00]/15', 'border-[#ff6b00]');
         fbEmoji.textContent = literalMode ? 'ℹ️' : '🧭';
         fbHead.textContent = cheer;
-        fbHead.className = 'font-pirate text-base sm:text-lg text-[#ffd000]';
+        fbHead.className = 'font-pirate text-base sm:text-lg text-[#fde047]';
         fbDet.textContent = q.exp;
 
         if (neaeConfig.profile === 'tea_nv') {
@@ -4699,7 +4768,6 @@
         }
       }
 
-      // Mostrar tarjeta "¿Sabías que...?" tras cada pregunta
       document.getElementById('funFactTag').textContent = `${q.themeIcon || '💡'} ${q.theme || 'Lengua Española'}`;
       document.getElementById('funFactText').textContent = q.funFact;
 
@@ -4709,7 +4777,6 @@
       refreshArenaHUD();
       renderNeaeArenaBars();
 
-      // Comprobar micro-reto TDAH de 5 preguntas
       if (neaeConfig.profile === 'tdah' && state.tdahStepInBatch >= 5) {
         btnManual.classList.remove('hidden');
         btnManual.textContent = '🏆 Ver premio del micro-reto →';
@@ -4717,7 +4784,6 @@
         return;
       }
 
-      // Avance: manual en Duelo o perfiles TEA / TEA No Verbal / Dislexia; automático + botón rápido en Solo estándar
       const manualPreferred = state.mode === 'local_battle' || ['tea', 'tea_nv', 'dislexia'].includes(neaeConfig.profile);
       if (manualPreferred) {
         btnManual.classList.remove('hidden');
@@ -4808,14 +4874,29 @@
       const head = document.getElementById('summaryHeadline');
       const grid = document.getElementById('summaryCardsGrid');
 
+      const animateCount = (el, target) => {
+        if (!el || neaeConfig.calmMode) { if (el) el.textContent = target; return; }
+        let cur = 0;
+        const step = Math.max(15, Math.ceil(target / 24));
+        const iv = setInterval(() => {
+          cur = Math.min(target, cur + step);
+          el.textContent = cur;
+          if (cur >= target) {
+            clearInterval(iv);
+            el.classList.add('score-pop');
+          }
+        }, 30);
+      };
+
       if (state.mode === 'solo') {
-        head.textContent = `¡AVENTURA COMPLETADA, ${state.p1.name.toUpperCase()}!`;
+        head.textContent = `¡MISIÓN SUPERADA, ${state.p1.name.toUpperCase()}!`;
         grid.innerHTML = `
-          <div class="sm:col-span-2 bg-[#0b1324] p-5 rounded-2xl border-2 border-[#00f59b] text-center">
-            <span class="text-xs font-cyber font-black text-[#00f59b] uppercase">Recompensa Total</span>
-            <p class="font-cyber text-4xl font-black text-white mt-1">${state.p1.score} BERRIES</p>
-            <p class="text-xs font-bold text-[#94a3b8] mt-1">Curso: ${state.grade}º de Primaria • ${CAT_LABELS[state.category]}</p>
+          <div class="sm:col-span-2 bg-[#141c4a] p-5 rounded-2xl border-2 border-[#2dd4bf] text-center shadow-[0_10px_28px_rgba(45,212,191,0.28)]">
+            <span class="text-xs font-cyber font-black text-[#2dd4bf] uppercase">Recompensa Total</span>
+            <p class="victory-kinetic font-cyber text-4xl sm:text-5xl font-black mt-1"><span id="sumScoreP1">0</span> BERRIES</p>
+            <p class="text-xs font-bold text-[#cbd5e1] mt-1">Curso: ${state.grade}º de Primaria • ${CAT_LABELS[state.category]}</p>
           </div>`;
+        animateCount(document.getElementById('sumScoreP1'), state.p1.score);
       } else {
         topScore = Math.max(state.p1.score, state.p2.score);
         if (state.p1.score > state.p2.score) {
@@ -4828,24 +4909,26 @@
           head.textContent = '¡EMPATE LEGENDARIO!';
         }
         grid.innerHTML = `
-          <div class="bg-[#0b1324] p-4 rounded-2xl border-2 border-[#00f59b]">
-            <span class="text-xs font-black text-[#00f59b]">EQUIPO ESMERALDA</span>
+          <div class="bg-[#141c4a] p-4 rounded-2xl border-2 border-[#2dd4bf] shadow-[0_8px_22px_rgba(45,212,191,0.22)]">
+            <span class="text-xs font-black text-[#2dd4bf]">EQUIPO TURQUESA</span>
             <h4 class="font-pirate text-xl text-white">${escapeHtml(state.p1.name)}</h4>
-            <p class="font-cyber text-2xl font-black text-[#00f59b] mt-1">${state.p1.score} B</p>
+            <p class="victory-kinetic font-cyber text-3xl font-black mt-1"><span id="sumScoreP1">0</span> B</p>
           </div>
-          <div class="bg-[#0b1324] p-4 rounded-2xl border-2 border-[#ff6b00]">
-            <span class="text-xs font-black text-[#ff6b00]">EQUIPO PLASMA</span>
+          <div class="bg-[#141c4a] p-4 rounded-2xl border-2 border-[#ff6f61] shadow-[0_8px_22px_rgba(255,111,97,0.22)]">
+            <span class="text-xs font-black text-[#ff6f61]">EQUIPO CORAL</span>
             <h4 class="font-pirate text-xl text-white">${escapeHtml(state.p2.name)}</h4>
-            <p class="font-cyber text-2xl font-black text-[#ff6b00] mt-1">${state.p2.score} B</p>
+            <p class="victory-kinetic font-cyber text-3xl font-black mt-1"><span id="sumScoreP2">0</span> B</p>
           </div>`;
+        animateCount(document.getElementById('sumScoreP1'), state.p1.score);
+        animateCount(document.getElementById('sumScoreP2'), state.p2.score);
       }
 
       document.getElementById('summaryWinnerAvatar').innerHTML = ANIME_PIRATE_AVATARS[winnerAvatar % ANIME_PIRATE_AVATARS.length];
       let rank = 'Explorador/a Estelar';
-      if (topScore >= 1500) rank = 'Rey / Reina de las Letras (Siglo XXII)';
+      if (topScore >= 1500) rank = 'Rey / Reina de las Letras';
       else if (topScore >= 900) rank = 'Capitán/a de las Palabras';
-      else if (topScore >= 450) rank = 'Navegante Cuántico/a';
-      document.getElementById('summaryRankBadge').textContent = `Rango: ${rank}`;
+      else if (topScore >= 450) rank = 'Navegante de la Lengua';
+      document.getElementById('summaryRankBadge').textContent = `👑 Rango: ${rank}`;
       SoundFX.speak(`${head.textContent}. Rango alcanzado: ${rank}.`);
     }
 
@@ -5130,6 +5213,12 @@
       document.getElementById('btnToggleCalm').addEventListener('click', () => toggleCalmMode());
       document.getElementById('chkCalmHome').addEventListener('change', (e) => toggleCalmMode(e.target.checked));
 
+      const btnNeaeAdv = document.getElementById('btnToggleNeaeAdvanced');
+      if (btnNeaeAdv) {
+        btnNeaeAdv.addEventListener('click', () => {
+          document.getElementById('neaeOptionsBar').classList.toggle('hidden');
+        });
+      }
       document.getElementById('chkNoTimerPressure').addEventListener('change', (e) => {
         neaeConfig.noTimerPressure = e.target.checked;
         saveNeaeConfig();
@@ -5156,10 +5245,11 @@
       const updateCatUI = () => {
         document.querySelectorAll('.cat-choice').forEach(btn => {
           const c = btn.dataset.cat;
+          const span2 = c === 'neae' ? ' sm:col-span-2' : '';
           if (c === state.category) {
-            btn.className = 'cat-choice btn-cyber p-3 rounded-2xl border-2 border-[#ffd000] bg-gradient-to-br from-[#ff6b00]/35 to-[#00e5ff]/25 text-white text-center flex flex-col items-center gap-1 shadow-[0_0_16px_rgba(255,208,0,0.4)]';
+            btn.className = 'cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 border-[#fde047] bg-gradient-to-r from-[#ff6f61]/40 to-[#38bdf8]/30 text-white text-center flex items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(251,191,36,0.4)]' + span2;
           } else {
-            btn.className = 'cat-choice btn-cyber p-3 rounded-2xl border-2 border-white/15 bg-[#070b14]/90 text-[#cbd5e1] text-center flex flex-col items-center gap-1 hover:border-[#00e5ff]';
+            btn.className = 'cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 border-white/15 bg-[#0f1435]/90 text-[#cbd5e1] text-center flex items-center justify-center gap-1.5 hover:border-[#38bdf8]' + span2;
           }
         });
       };

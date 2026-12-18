@@ -2599,8 +2599,23 @@
       musicOn: false,
       voiceOn: true,
       musicTimer: null,
+      musicMaster: null,
+      reverbNode: null,
       beat: 0,
       voiceObj: null,
+      esVoices: [],
+      speakDelayTimer: null,
+      duckTimer: null,
+
+      // Perfiles vocales naturales y muy nítidos (variación sutil sin distorsionar la dicción)
+      avatarVoiceProfiles: [
+        { gender: 'f', pitch: 1.04, rate: 0.96, voiceIdx: 0 }, // 0: Lumi
+        { gender: 'm', pitch: 0.96, rate: 0.94, voiceIdx: 0 }, // 1: Tinto-Rex
+        { gender: 'm', pitch: 1.05, rate: 0.98, voiceIdx: 1 }, // 2: Kiko
+        { gender: 'f', pitch: 1.00, rate: 0.95, voiceIdx: 1 }, // 3: Zara
+        { gender: 'm', pitch: 0.94, rate: 0.92, voiceIdx: 2 }, // 4: Bubo
+        { gender: 'f', pitch: 1.06, rate: 0.98, voiceIdx: 2 }  // 5: Mochi
+      ],
 
       ensureCtx() {
         if (!this.ctx) {
@@ -2608,31 +2623,240 @@
           if (AC) this.ctx = new AC();
         }
         if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        if (this.ctx && !this.musicMaster) {
+          // Bus sinfónico cálido: filtro paso-bajo suave + compresor + reverberación de sala
+          const comp = this.ctx.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.ratio.value = 3;
+
+          const master = this.ctx.createGain();
+          master.gain.value = 0.52;
+
+          const dry = this.ctx.createGain();
+          dry.gain.value = 0.78;
+
+          const wet = this.ctx.createGain();
+          wet.gain.value = 0.28;
+
+          // Impulso de sala de conciertos sintético (1.5s decaimiento exponencial limpio)
+          const sr = this.ctx.sampleRate;
+          const irLen = Math.floor(sr * 1.5);
+          const irBuf = this.ctx.createBuffer(2, irLen, sr);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = irBuf.getChannelData(ch);
+            for (let i = 0; i < irLen; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 2.8);
+            }
+          }
+          const conv = this.ctx.createConvolver();
+          conv.buffer = irBuf;
+
+          const hallFilter = this.ctx.createBiquadFilter();
+          hallFilter.type = 'lowpass';
+          hallFilter.frequency.value = 2200;
+
+          master.connect(dry);
+          master.connect(conv);
+          conv.connect(hallFilter);
+          hallFilter.connect(wet);
+          dry.connect(comp);
+          wet.connect(comp);
+          comp.connect(this.ctx.destination);
+
+          this.musicMaster = master;
+          this.reverbNode = conv;
+        }
       },
 
+      duckMusic(isSpeaking) {
+        if (!this.ctx || !this.musicMaster) return;
+        const now = this.ctx.currentTime;
+        const target = isSpeaking ? 0.13 : 0.52;
+        try {
+          this.musicMaster.gain.cancelScheduledValues(now);
+          this.musicMaster.gain.setTargetAtTime(target, now, 0.12);
+        } catch (e) {}
+      },
+
+      // Instrumento 1: Trompa / Metal heroico cálido (estilo banda sonora épica)
+      playHorn(freq, startTime, dur, vol = 0.13) {
+        if (!this.ctx || !this.musicMaster || !freq) return;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const flt = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, startTime);
+        osc2.frequency.setValueAtTime(freq * 1.003, startTime); // ligera calidez de sección
+
+        flt.type = 'lowpass';
+        flt.Q.value = 1.2;
+        flt.frequency.setValueAtTime(480, startTime);
+        flt.frequency.linearRampToValueAtTime(1650, startTime + Math.min(0.09, dur * 0.35));
+        flt.frequency.exponentialRampToValueAtTime(720, startTime + dur);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(vol, startTime + 0.045);
+        gain.gain.setValueAtTime(vol * 0.85, startTime + Math.max(0.06, dur - 0.09));
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.06);
+
+        osc1.connect(flt);
+        osc2.connect(flt);
+        flt.connect(gain);
+        gain.connect(this.musicMaster);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + dur + 0.08);
+        osc2.stop(startTime + dur + 0.08);
+      },
+
+      // Instrumento 2: Cuerdas sinfónicas suaves (acorde cálido)
+      playStringChord(freqs, startTime, dur, vol = 0.055) {
+        if (!this.ctx || !this.musicMaster) return;
+        const flt = this.ctx.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.frequency.value = 1150;
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(vol, startTime + 0.16);
+        gain.gain.setValueAtTime(vol * 0.85, startTime + Math.max(0.2, dur - 0.18));
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.12);
+        flt.connect(gain);
+        gain.connect(this.musicMaster);
+
+        freqs.forEach(f => {
+          const o = this.ctx.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(f, startTime);
+          o.connect(flt);
+          o.start(startTime);
+          o.stop(startTime + dur + 0.15);
+        });
+      },
+
+      // Instrumento 3: Timbal orquestal rítmico
+      playTimpani(freq, startTime, vol = 0.22) {
+        if (!this.ctx || !this.musicMaster) return;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq * 1.18, startTime);
+        o.frequency.exponentialRampToValueAtTime(freq, startTime + 0.09);
+        g.gain.setValueAtTime(0.001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.42);
+        o.connect(g);
+        g.connect(this.musicMaster);
+        o.start(startTime);
+        o.stop(startTime + 0.45);
+      },
+
+      // Instrumento 4: Redoble suave de caja de marcha + Arpa clásica
+      playMarchPulse(startTime, vol = 0.032) {
+        if (!this.ctx || !this.musicMaster) return;
+        const len = Math.floor(this.ctx.sampleRate * 0.055);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const flt = this.ctx.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.value = 1450;
+        flt.Q.value = 1.4;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(vol, startTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.05);
+        src.connect(flt);
+        flt.connect(g);
+        g.connect(this.musicMaster);
+        src.start(startTime);
+      },
+
+      playHarp(freq, startTime, vol = 0.065) {
+        if (!this.ctx || !this.musicMaster) return;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, startTime);
+        g.gain.setValueAtTime(0.001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.55);
+        o.connect(g);
+        g.connect(this.musicMaster);
+        o.start(startTime);
+        o.stop(startTime + 0.58);
+      },
+
+      // Banda sonora orquestal heroica (116 BPM • Fanfarria clásica con cuerdas, trompas, timbales y arpa)
       startMusic() {
         this.ensureCtx();
         if (this.musicTimer) clearInterval(this.musicTimer);
-        const notes = [293.66, 349.23, 440, 440, 493.88, 440, 392, 349.23, 329.63, 293.66, 329.63, 349.23, 440, 523.25, 587.33, 587.33, 523.25, 440, 392, 329.63, 293.66, 0];
         this.beat = 0;
-        this.musicTimer = setInterval(() => {
+        const stepMs = 258; // corchea viva a ~116 BPM (marcha épica limpia)
+        const sec = stepMs / 1000;
+
+        // 8 compases (64 corcheas): progresión clásica épica C → G → F → C → Am → F → Dm → G
+        const chords = [
+          { bass: 130.81, notes: [261.63, 329.63, 392.00], harp: [523.25, 659.25, 783.99, 1046.5] }, // C
+          { bass: 98.00,  notes: [246.94, 293.66, 392.00], harp: [493.88, 587.33, 783.99, 987.77] }, // G
+          { bass: 87.31,  notes: [261.63, 349.23, 440.00], harp: [523.25, 698.46, 880.00, 1046.5] }, // F
+          { bass: 130.81, notes: [261.63, 329.63, 392.00], harp: [523.25, 659.25, 783.99, 1046.5] }, // C
+          { bass: 110.00, notes: [220.00, 261.63, 329.63], harp: [440.00, 523.25, 659.25, 880.00] }, // Am
+          { bass: 87.31,  notes: [261.63, 349.23, 440.00], harp: [523.25, 698.46, 880.00, 1046.5] }, // F
+          { bass: 146.83, notes: [293.66, 349.23, 440.00], harp: [587.33, 698.46, 880.00, 1174.6] }, // Dm
+          { bass: 98.00,  notes: [246.94, 293.66, 392.00], harp: [493.88, 587.33, 783.99, 987.77] }  // G7
+        ];
+
+        // Melodía original de fanfarria heroica (saltos de quinta limpios estilo banda sonora espacial clásica)
+        const melody = {
+          0:  [261.63, 2], 2: [392.00, 3], 5: [349.23, 1], 6: [329.63, 1], 7: [293.66, 1],
+          8:  [523.25, 3], 11: [392.00, 2], 13: [349.23, 1], 14: [329.63, 1], 15: [293.66, 1],
+          16: [440.00, 3], 19: [523.25, 1], 20: [587.33, 2], 22: [523.25, 2],
+          24: [392.00, 4], 28: [329.63, 2], 30: [392.00, 2],
+          32: [440.00, 3], 35: [523.25, 1], 36: [659.25, 2], 38: [587.33, 2],
+          40: [523.25, 3], 43: [440.00, 1], 44: [392.00, 2], 46: [349.23, 2],
+          48: [440.00, 2], 50: [587.33, 3], 53: [523.25, 1], 54: [493.88, 2],
+          56: [392.00, 4], 60: [392.00, 1], 61: [392.00, 1], 62: [392.00, 2]
+        };
+
+        const tick = () => {
           if (!this.musicOn || !this.ctx) return;
-          const freq = notes[this.beat % notes.length];
-          if (freq > 0) {
-            const now = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.04, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.21);
+          const now = this.ctx.currentTime + 0.02;
+          const step = this.beat % 64;
+          const barIdx = Math.floor(step / 8);
+          const sub = step % 8;
+          const ch = chords[barIdx];
+
+          // Cuerdas orquestales al principio de cada compás
+          if (sub === 0) {
+            this.playStringChord(ch.notes, now, sec * 7.8, 0.055);
+            this.playTimpani(ch.bass, now, 0.22);
+          }
+          // Pulso rítmico de marcha (timbal en tiempo 3, caja suave en contratiempos)
+          if (sub === 4) {
+            this.playTimpani(ch.bass * 1.5, now, 0.14);
+          }
+          if (sub === 2 || sub === 6 || (barIdx === 7 && sub >= 5)) {
+            this.playMarchPulse(now, 0.026);
+          }
+          // Destellos suaves de arpa clásica
+          if (sub % 2 === 0) {
+            this.playHarp(ch.harp[(sub / 2) % ch.harp.length], now, 0.045);
+          }
+          // Melodía de trompa heroica
+          if (melody[step]) {
+            const [freq, lenSteps] = melody[step];
+            this.playHorn(freq, now, sec * lenSteps * 0.92, 0.125);
           }
           this.beat++;
-        }, 230);
+        };
+
+        tick();
+        this.musicTimer = setInterval(tick, stepMs);
       },
 
       stopMusic() {
@@ -2648,37 +2872,30 @@
           this.ensureCtx();
           if (!this.ctx) return;
           const now = this.ctx.currentTime;
+          // Fanfarria orquestal limpia
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-            const o = this.ctx.createOscillator();
-            const g = this.ctx.createGain();
-            o.type = 'triangle';
-            o.frequency.setValueAtTime(f, now + i * 0.08);
-            g.gain.setValueAtTime(0.12, now + i * 0.08);
-            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.32);
-            o.connect(g);
-            g.connect(this.ctx.destination);
-            o.start(now + i * 0.08);
-            o.stop(now + i * 0.08 + 0.34);
+            this.playHorn(f, now + i * 0.08, 0.28, 0.14);
           });
-          const bufLen = Math.floor(this.ctx.sampleRate * 0.07);
+          // Palmadas suaves
+          const bufLen = Math.floor(this.ctx.sampleRate * 0.065);
           const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
           const ch = buf.getChannelData(0);
           for (let i = 0; i < bufLen; i++) ch[i] = Math.random() * 2 - 1;
-          for (let c = 0; c < 10; c++) {
+          for (let c = 0; c < 9; c++) {
             const t = now + 0.06 + c * 0.075;
             const src = this.ctx.createBufferSource();
             src.buffer = buf;
             const flt = this.ctx.createBiquadFilter();
             flt.type = 'bandpass';
-            flt.frequency.value = 1200 + Math.random() * 600;
+            flt.frequency.value = 1200 + Math.random() * 500;
             const g = this.ctx.createGain();
-            g.gain.setValueAtTime(0.12, t);
-            g.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+            g.gain.setValueAtTime(0.09, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
             src.connect(flt);
             flt.connect(g);
             g.connect(this.ctx.destination);
             src.start(t);
-            src.stop(t + 0.07);
+            src.stop(t + 0.065);
           }
         } catch (e) {}
       },
@@ -2695,53 +2912,43 @@
           g.connect(this.ctx.destination);
           if (type === 'wrong') {
             o.type = 'sine';
-            o.frequency.setValueAtTime(340, now);
-            o.frequency.linearRampToValueAtTime(260, now + 0.22);
-            g.gain.setValueAtTime(0.09, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-            o.start(now); o.stop(now + 0.26);
+            o.frequency.setValueAtTime(330, now);
+            o.frequency.linearRampToValueAtTime(247, now + 0.24);
+            g.gain.setValueAtTime(0.085, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            o.start(now); o.stop(now + 0.28);
           } else {
             o.type = 'sine';
-            o.frequency.setValueAtTime(760, now);
-            g.gain.setValueAtTime(0.045, now);
+            o.frequency.setValueAtTime(740, now);
+            g.gain.setValueAtTime(0.04, now);
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
             o.start(now); o.stop(now + 0.055);
           }
         } catch (e) {}
       },
 
-      esVoices: [],
-      avatarVoiceProfiles: [
-        // 0: Lumi (voz femenina natural luminosa)
-        { gender: 'f', pitch: 1.12, rate: 1.02, voiceIdx: 0 },
-        // 1: Tinto-Rex (voz masculina natural cálida)
-        { gender: 'm', pitch: 0.92, rate: 0.97, voiceIdx: 0 },
-        // 2: Kiko (voz juvenil vivaz y amigable)
-        { gender: 'm', pitch: 1.16, rate: 1.05, voiceIdx: 1 },
-        // 3: Zara (voz femenina natural suave y expresiva)
-        { gender: 'f', pitch: 1.03, rate: 0.99, voiceIdx: 1 },
-        // 4: Bubo (voz masculina pausada y sabia)
-        { gender: 'm', pitch: 0.88, rate: 0.94, voiceIdx: 2 },
-        // 5: Mochi (voz entusiasta y ágil)
-        { gender: 'f', pitch: 1.18, rate: 1.06, voiceIdx: 2 }
-      ],
+      // Bloqueo estricto de voces antiguas/robóticas (Eloquence macOS: Reed, Eddy, Sandy, Shelley, Flo, Rocko, Grandma, Grandpa...)
+      BAD_VOICE_RX: /reed|eddy|sandy|shelley|flo|rocko|grandma|grandpa|compact|espeak|zarvox|trinoids|albert|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|whisper|wobble|bahh|fred|junior|kathy|princess|ralph|agnes|bruce|victoria/i,
 
       initSpeech() {
         if (!('speechSynthesis' in window)) return;
         const scoreVoice = (v) => {
           const n = `${v.name} ${v.voiceURI || ''}`.toLowerCase();
+          const lang = (v.lang || '').toLowerCase();
           let s = 0;
-          if (/natural|neural|online|premium|enhanced|siri|google/.test(n)) s += 40;
-          if (/es-es|es_es/.test(v.lang.toLowerCase())) s += 15;
-          if (/m[oó]nica|luc[ií]a|helena|laura|marisol|elena|paulina|jorge|diego|carlos|[aá]lvaro|pablo|enrique/.test(n)) s += 20;
-          if (/compact|espeak|robot|novelty|zarvox|trinoids|albert|bad news|bells|boing|bubbles|cellos|whisper/.test(n)) s -= 60;
+          if (/natural|neural|online|premium|enhanced|siri/.test(n)) s += 60;
+          if (/google/.test(n)) s += 45;
+          if (lang === 'es-es' || lang === 'es_es') s += 35;
+          else if (lang.startsWith('es')) s += 10;
+          if (/m[oó]nica|luc[ií]a|marisol|helena|laura|elena|elvira|conchita|jorge|[aá]lvaro|diego|carlos|enrique|pablo|paulina/.test(n)) s += 30;
+          if (v.localService === false) s += 12; // voces cloud de alta calidad
           return s;
         };
         const pick = () => {
           const all = window.speechSynthesis.getVoices();
           const es = all
             .filter(v => v.lang && v.lang.toLowerCase().startsWith('es'))
-            .filter(v => !/zarvox|trinoids|albert|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|whisper|wobble/i.test(v.name))
+            .filter(v => !this.BAD_VOICE_RX.test(v.name))
             .sort((a, b) => scoreVoice(b) - scoreVoice(a));
           this.esVoices = es;
           this.voiceObj = es[0] || null;
@@ -2753,40 +2960,61 @@
       getVoiceForAvatar(avatarIdx) {
         if (!this.esVoices || !this.esVoices.length) return this.voiceObj;
         const prof = this.avatarVoiceProfiles[avatarIdx % this.avatarVoiceProfiles.length];
-        const maleRx = /jorge|diego|carlos|[aá]lvaro|pablo|enrique|mateo|raul|sergio|juan|miguel|david|antonio|tomas|man|male|reed|eddy|sandy/i;
-        const femRx = /m[oó]nica|luc[ií]a|helena|laura|marisol|elena|paulina|sabina|sof[ií]a|carmen|paloma|jimena|isabela|catalina|valentina|woman|female|shelley|flo/i;
+        const maleRx = /jorge|diego|carlos|[aá]lvaro|pablo|enrique|mateo|raul|sergio|juan|miguel|david|antonio|tomas|male/i;
+        const femRx = /m[oó]nica|luc[ií]a|helena|laura|marisol|elena|elvira|paulina|sabina|sof[ií]a|carmen|paloma|conchita|isabela|catalina|valentina|female/i;
         const males = this.esVoices.filter(v => maleRx.test(v.name));
         const females = this.esVoices.filter(v => femRx.test(v.name));
         if (prof.gender === 'm' && males.length) return males[prof.voiceIdx % males.length];
         if (prof.gender === 'f' && females.length) return females[prof.voiceIdx % females.length];
-        return this.esVoices[avatarIdx % this.esVoices.length];
+        // Si solo hay 1 o 2 voces limpias instaladas, priorizar siempre la más clara antes que una voz mala
+        return this.esVoices[avatarIdx % Math.min(this.esVoices.length, 3)];
+      },
+
+      cleanSpeechText(raw) {
+        return String(raw || '')
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ')
+          .replace(/[_*#|•—–]/g, ', ')
+          .replace(/\s+/g, ' ')
+          .trim();
       },
 
       speak(text, forceSpeak = false, avatarIdx = null) {
-        const clean = String(text || '').replace(/[_*#]/g, ' ').trim();
+        const clean = this.cleanSpeechText(text);
         if (!clean) return;
         if (neaeConfig.profile === 'auditiva') {
           updateVisualSubtitle(clean, '💬');
         }
         if ((!this.voiceOn && !forceSpeak) || !('speechSynthesis' in window)) return;
         try {
+          if (this.speakDelayTimer) clearTimeout(this.speakDelayTimer);
           window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(clean);
-          const slowProfile = neaeConfig.profile === 'dislexia' || neaeConfig.profile === 'tea_nv' || neaeConfig.profile === 'tea';
-          if (typeof avatarIdx === 'number') {
-            const prof = this.avatarVoiceProfiles[avatarIdx % this.avatarVoiceProfiles.length];
-            const chosenVoice = this.getVoiceForAvatar(avatarIdx);
-            if (chosenVoice) { u.voice = chosenVoice; u.lang = chosenVoice.lang; }
-            else u.lang = 'es-ES';
-            u.pitch = prof.pitch;
-            u.rate = slowProfile ? Math.min(0.94, prof.rate) : prof.rate;
-          } else {
-            u.lang = (this.voiceObj && this.voiceObj.lang) ? this.voiceObj.lang : 'es-ES';
-            if (this.voiceObj) u.voice = this.voiceObj;
-            u.pitch = slowProfile ? 1.02 : 1.06;
-            u.rate = slowProfile ? 0.92 : 1.02;
-          }
-          window.speechSynthesis.speak(u);
+          // Pequeña pausa de 55ms tras cancel() para evitar cortes o distorsión al principio en Safari/Chrome
+          this.speakDelayTimer = setTimeout(() => {
+            try {
+              const u = new SpeechSynthesisUtterance(clean);
+              const slowProfile = neaeConfig.profile === 'dislexia' || neaeConfig.profile === 'tea_nv' || neaeConfig.profile === 'tea';
+              if (typeof avatarIdx === 'number') {
+                const prof = this.avatarVoiceProfiles[avatarIdx % this.avatarVoiceProfiles.length];
+                const chosenVoice = this.getVoiceForAvatar(avatarIdx);
+                if (chosenVoice) { u.voice = chosenVoice; u.lang = chosenVoice.lang; }
+                else u.lang = 'es-ES';
+                u.pitch = prof.pitch;
+                u.rate = slowProfile ? 0.88 : prof.rate;
+              } else {
+                u.lang = (this.voiceObj && this.voiceObj.lang) ? this.voiceObj.lang : 'es-ES';
+                if (this.voiceObj) u.voice = this.voiceObj;
+                u.pitch = 1.0;
+                u.rate = slowProfile ? 0.88 : 0.96;
+              }
+              u.volume = 1.0;
+              u.onstart = () => this.duckMusic(true);
+              u.onend = () => this.duckMusic(false);
+              u.onerror = () => this.duckMusic(false);
+              window.speechSynthesis.speak(u);
+            } catch (err) {
+              this.duckMusic(false);
+            }
+          }, 55);
         } catch (e) {}
       }
     };
@@ -5881,7 +6109,7 @@
           icon.textContent = '🎵';
           lbl.textContent = 'ON';
           lbl.className = 'text-[#00f59b] font-black';
-          showToast('🎵 Música activada', 'emerald');
+          showToast('🎻 Banda sonora orquestal activada', 'emerald');
         } else {
           SoundFX.stopMusic();
           icon.textContent = '🔇';

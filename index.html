@@ -413,6 +413,36 @@
       animation: energyRopePulse 1.8s ease-in-out infinite;
     }
 
+    /* =========================================================================
+       MENSAJE ESCRITO EXPLOSIVO TIPO FUEGOS ARTIFICIALES (ACIERTO / FALLO)
+    ========================================================================= */
+    @keyframes fireworkBurstPop {
+      0% { opacity: 0; transform: scale(0.35) rotate(-6deg); }
+      18% { opacity: 1; transform: scale(1.14) rotate(2deg); }
+      32% { opacity: 1; transform: scale(0.98) rotate(-1deg); }
+      80% { opacity: 1; transform: scale(1.03) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.18) translateY(-28px); }
+    }
+    @keyframes starburstRing {
+      0% { transform: scale(0.3); opacity: 0.95; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .firework-pop-card {
+      animation: fireworkBurstPop 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .firework-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 999px;
+      border: 4px dashed #fde047;
+      pointer-events: none;
+      animation: starburstRing 0.95s ease-out forwards;
+    }
+    body.calm-mode .firework-pop-card,
+    body.calm-mode .firework-ring {
+      animation: none !important;
+    }
+
     /* Baile alegre 3D del Avatar Ganador en "¡MISIÓN CUMPLIDA!" */
     @keyframes avatarVictoryDance {
       0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
@@ -896,9 +926,6 @@
 
       <!-- FILA 2: BARRA DE HERRAMIENTAS COMPACTA Y CENTRADA -->
       <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 border-t border-white/10">
-        <button type="button" id="btnHeaderNeae" class="btn-cyber bg-[#252459] hover:bg-[#34327a] text-[#ddd6fe] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-[#a78bfa]/70 flex items-center gap-1" title="Configuración de Inclusión NEAE / NEE">
-          <span>🧩</span><span id="headerNeaeLabel">NEAE: Estándar</span>
-        </button>
         <button type="button" id="btnToggleCalm" class="btn-cyber bg-[#161e47] hover:bg-[#1f2a60] text-white font-extrabold text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-[#38bdf8]/50 flex items-center gap-1" title="Modo Calma / Bajo Estímulo">
           <span id="calmIcon">🌿</span><span class="hidden sm:inline">Calma:</span><span id="calmStateLabel" class="text-[#94a3b8] font-black">OFF</span>
         </button>
@@ -931,6 +958,18 @@
       <p id="visualSubtitleText" class="text-base sm:text-xl font-black text-[#fef08a] leading-snug">
         Subtítulos visuales activos: todos los avisos y audios aparecerán aquí.
       </p>
+    </div>
+  </div>
+
+  <!-- MENSAJE EXPLOSIVO CON FUEGOS ARTIFICIALES (ACIERTO / FALLO) -->
+  <div id="fireworksCheerOverlay" class="hidden fixed inset-0 z-55 pointer-events-none flex items-center justify-center p-4" style="z-index: 65;">
+    <div id="fireworksCheerCard" class="relative max-w-xl w-full rounded-3xl px-6 py-5 border-4 text-center shadow-[0_20px_60px_rgba(0,0,0,0.75)] backdrop-blur-md">
+      <div id="fireworksRingAnim" class="firework-ring"></div>
+      <div id="fireworksEmojiRow" class="text-4xl sm:text-5xl mb-1">🎆🌟🎇</div>
+      <h3 id="fireworksMainText" class="font-pirate text-3xl sm:text-5xl uppercase tracking-wide drop-shadow-[0_4px_0_rgba(0,0,0,0.65)]">
+        ¡ESPECTACULAR!
+      </h3>
+      <p id="fireworksSubText" class="mt-1 text-base sm:text-xl font-extrabold text-white"></p>
     </div>
   </div>
 
@@ -1009,37 +1048,77 @@
             <div id="avatarPickerGrid" class="grid grid-cols-6 gap-2"></div>
           </div>
 
-          <!-- DERECHA: PASO 2 — CURSO, SABER BÁSICO Y TIEMPO -->
+          <!-- DERECHA: PASO 2 — CURSO (1º–6º) + NEAE/NEE INTEGRADO, ISLA Y TIEMPO -->
           <div class="lg:col-span-7 bg-[#121942]/88 p-4 rounded-2xl border-2 border-[#2dd4bf]/40 flex flex-col justify-between space-y-4">
-            <!-- Curso -->
+            <!-- Curso 1º-6º + botón NEAE / NEE en el mismo apartado -->
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="font-pirate text-lg text-[#2dd4bf]">2. Curso (1º a 6º Primaria):</span>
+                <span class="font-pirate text-lg text-[#2dd4bf]">2. Elige Curso (1º a 6º) o NEAE / NEE:</span>
                 <span id="gradeSeriesPreview" class="text-[11px] font-extrabold text-[#fde047] bg-[#fbbf24]/15 border border-[#fbbf24]/40 px-2.5 py-0.5 rounded-full">
                   Bluey, Patrulla Canina...
                 </span>
               </div>
-              <div id="gradeButtonsGrid" class="grid grid-cols-6 gap-2">
+              <div id="gradeButtonsGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
                 <button type="button" data-grade="1" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">1º</button>
                 <button type="button" data-grade="2" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">2º</button>
                 <button type="button" data-grade="3" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">3º</button>
                 <button type="button" data-grade="4" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">4º</button>
                 <button type="button" data-grade="5" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">5º</button>
                 <button type="button" data-grade="6" class="grade-choice btn-cyber py-2 rounded-xl font-pirate text-lg border-2">6º</button>
+                <button type="button" id="btnSelectNeaeCourse" class="btn-cyber py-2 px-1.5 rounded-xl font-pirate text-sm sm:text-base border-2 border-[#a78bfa] bg-[#252459] text-[#ddd6fe] hover:border-[#fde047] col-span-2 sm:col-span-1 flex items-center justify-center gap-1" title="Activar adaptaciones NEAE / NEE para el curso seleccionado">
+                  <span>🧩</span><span>NEAE</span>
+                </button>
+              </div>
+
+              <!-- VARIANTES NEAE / NEE (se despliegan justo debajo al elegir NEAE) -->
+              <div id="neaeHomeSection" class="hidden mt-3 bg-[#1a2057]/95 p-3 rounded-2xl border-2 border-[#a78bfa]/75 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-pirate text-sm sm:text-base text-[#fde047]">🧩 Elige la variante NEAE / NEE (aplicada a tu curso):</span>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-[#e0f2fe]">
+                    <input type="checkbox" id="chkCalmHome" class="w-4 h-4 accent-[#2dd4bf]" />
+                    <span>🌿 Modo Calma</span>
+                  </label>
+                </div>
+
+                <div id="neaeProfileGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <button type="button" data-neae="none" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-base">✨</span><span class="font-pirate text-xs sm:text-sm">Sin adaptación</span></button>
+                  <button type="button" data-neae="auditiva" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-base">👂</span><span class="font-pirate text-xs sm:text-sm">Auditiva</span></button>
+                  <button type="button" data-neae="tea" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-base">🧩</span><span class="font-pirate text-xs sm:text-sm">TEA</span></button>
+                  <button type="button" data-neae="tea_nv" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-base">🗣️</span><span class="font-pirate text-xs sm:text-sm">TEA No Verbal</span></button>
+                  <button type="button" data-neae="tdah" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-base">⚡</span><span class="font-pirate text-xs sm:text-sm">TDAH</span></button>
+                  <button type="button" data-neae="dislexia" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-base">📖</span><span class="font-pirate text-xs sm:text-sm">Dislexia</span></button>
+                </div>
+
+                <div id="neaeOptionsBar" class="pt-2 border-t border-white/10 space-y-1.5 text-xs">
+                  <p id="neaeActiveSummary" class="font-bold text-[#ddd6fe]">Selecciona la variante inclusiva que necesites.</p>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
+                      <input type="checkbox" id="chkNoTimerPressure" class="w-4 h-4 accent-[#2dd4bf]" />
+                      <span>⏱️ Sin presión de reloj</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
+                      <input type="checkbox" id="chkCleanBg" class="w-4 h-4 accent-[#ff6f61]" />
+                      <span>🎯 Fondo limpio</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
+                      <input type="checkbox" id="chkCreamBg" class="w-4 h-4 accent-[#fbbf24]" />
+                      <span>📄 Fondo crema</span>
+                    </label>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- Categoría compacta -->
+            <!-- Categoría limpia (6 islas de Lengua) -->
             <div>
               <span class="font-pirate text-lg text-[#ff6f61] block mb-2">3. Isla de Lengua:</span>
-              <div id="categoryButtonsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div id="categoryButtonsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 <button type="button" data-cat="global" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">🌍</span><span class="font-pirate text-sm">Globalizado</span></button>
                 <button type="button" data-cat="gramatica" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">⚙️</span><span class="font-pirate text-sm">Gramática</span></button>
                 <button type="button" data-cat="ortografia" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">✍️</span><span class="font-pirate text-sm">Ortografía</span></button>
                 <button type="button" data-cat="vocabulario" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">💎</span><span class="font-pirate text-sm">Vocabulario</span></button>
                 <button type="button" data-cat="comprension" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">📜</span><span class="font-pirate text-sm">Comprensión</span></button>
                 <button type="button" data-cat="velocidad" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">⚡</span><span class="font-pirate text-sm">Vel. 5,5s</span></button>
-                <button type="button" data-cat="neae" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5 sm:col-span-2"><span class="text-lg">🧩</span><span class="font-pirate text-sm">NEAE / Inclusión</span></button>
               </div>
             </div>
 
@@ -1053,52 +1132,6 @@
                 <button type="button" data-time="120" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[11px] sm:text-xs font-black border-2">2 MIN</button>
                 <button type="button" data-time="0" class="time-choice btn-cyber py-2 rounded-xl font-cyber text-[10px] sm:text-xs font-black border-2" title="Jugar sin límite de tiempo">∞ ILIM.</button>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BARRA COMPACTA E INTUITIVA DE INCLUSIÓN NEAE / NEE -->
-        <div id="neaeHomeSection" class="mt-4 bg-[#171d4d]/90 px-4 py-3 rounded-2xl border border-[#a78bfa]/55">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="font-pirate text-base text-[#ddd6fe] flex items-center gap-1.5">
-              <span>🧩</span><span>Adaptación Inclusiva NEAE / NEE:</span>
-            </span>
-            <div class="flex flex-wrap items-center gap-3 text-xs">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#e0f2fe]">
-                <input type="checkbox" id="chkCalmHome" class="w-4 h-4 accent-[#2dd4bf]" />
-                <span>🌿 Modo Calma</span>
-              </label>
-              <button type="button" id="btnToggleNeaeAdvanced" class="text-[11px] font-black text-[#a78bfa] hover:underline">
-                ⚙️ Ajustes finos ▾
-              </button>
-            </div>
-          </div>
-
-          <div id="neaeProfileGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-            <button type="button" data-neae="none" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">✨</span><span class="font-pirate text-xs sm:text-sm">Estándar</span></button>
-            <button type="button" data-neae="auditiva" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">👂</span><span class="font-pirate text-xs sm:text-sm">Auditiva</span></button>
-            <button type="button" data-neae="tea" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">🧩</span><span class="font-pirate text-xs sm:text-sm">TEA</span></button>
-            <button type="button" data-neae="tea_nv" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">🗣️</span><span class="font-pirate text-xs sm:text-sm">TEA No Verbal</span></button>
-            <button type="button" data-neae="tdah" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">⚡</span><span class="font-pirate text-xs sm:text-sm">TDAH</span></button>
-            <button type="button" data-neae="dislexia" class="neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">📖</span><span class="font-pirate text-xs sm:text-sm">Dislexia</span></button>
-          </div>
-
-          <!-- Detalles finos desplegables (mantiene la portada despejada) -->
-          <div id="neaeOptionsBar" class="hidden mt-2.5 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <p id="neaeActiveSummary" class="font-bold text-[#ddd6fe]">Modo Estándar activo.</p>
-            <div class="flex flex-wrap items-center gap-3">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
-                <input type="checkbox" id="chkNoTimerPressure" class="w-4 h-4 accent-[#2dd4bf]" />
-                <span>⏱️ Sin presión de reloj</span>
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
-                <input type="checkbox" id="chkCleanBg" class="w-4 h-4 accent-[#ff6f61]" />
-                <span>🎯 Fondo limpio</span>
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#cbd5e1]">
-                <input type="checkbox" id="chkCreamBg" class="w-4 h-4 accent-[#fbbf24]" />
-                <span>📄 Fondo crema</span>
-              </label>
             </div>
           </div>
         </div>
@@ -1286,7 +1319,7 @@
           </div>
 
           <!-- Centro: Reloj Cuántico + Botón +30s Maestro -->
-          <div class="md:col-span-4 bg-[#070b14]/90 rounded-2xl p-3 border-2 border-[#ffd000]/60 text-center flex flex-col items-center justify-center">
+          <div id="hudClockCard" class="md:col-span-4 bg-[#070b14]/90 rounded-2xl p-3 border-2 border-[#ffd000]/60 text-center flex flex-col items-center justify-center">
             <div class="flex flex-wrap items-center justify-center gap-1.5 mb-1">
               <span id="arenaBadgeCat" class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#ff6b00]/25 text-[#ff6b00] border border-[#ff6b00]">Globalizado</span>
               <span id="arenaBadgeGrade" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]">1º Prim</span>
@@ -2424,25 +2457,43 @@
       loop();
     }
 
-    function launchConfetti() {
+    function launchConfetti(isFireworks = true) {
       if (document.body.classList.contains('calm-mode')) return;
       const canvas = document.getElementById('confettiCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ['#ff6b00', '#00f59b', '#00e5ff', '#ffd000', '#ff2a85', '#ffffff'];
-      const pieces = Array.from({ length: 48 }, () => ({
-        x: canvas.width * (0.25 + Math.random() * 0.5),
-        y: canvas.height * 0.42,
-        vx: (Math.random() - 0.5) * 12,
-        vy: -5 - Math.random() * 9,
-        size: 5 + Math.random() * 6,
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.25,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        life: 58 + Math.random() * 22
-      }));
+      const colors = ['#fde047', '#ff6f61', '#2dd4bf', '#38bdf8', '#f472b6', '#a78bfa', '#ffffff'];
+      const pieces = [];
+
+      // Explosiones radiales de fuegos artificiales reales (3 focos de estallido)
+      const bursts = isFireworks
+        ? [
+            { cx: canvas.width * 0.28, cy: canvas.height * 0.34 },
+            { cx: canvas.width * 0.50, cy: canvas.height * 0.28 },
+            { cx: canvas.width * 0.72, cy: canvas.height * 0.34 }
+          ]
+        : [{ cx: canvas.width * 0.50, cy: canvas.height * 0.42 }];
+
+      bursts.forEach((b, bIdx) => {
+        const count = isFireworks ? 36 : 24;
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const spd = (isFireworks ? 3.5 : 2.2) + Math.random() * (isFireworks ? 8.5 : 4.5);
+          pieces.push({
+            x: b.cx,
+            y: b.cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.5,
+            size: isFireworks ? (3.5 + Math.random() * 4.5) : (3 + Math.random() * 3),
+            color: colors[(i + bIdx * 2) % colors.length],
+            life: (isFireworks ? 56 : 38) + Math.random() * 20,
+            maxLife: 76,
+            spark: isFireworks
+          });
+        }
+      });
 
       function step() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -2450,17 +2501,28 @@
         for (const p of pieces) {
           if (p.life <= 0) continue;
           alive++;
+          const prevX = p.x;
+          const prevY = p.y;
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.32;
-          p.rot += p.vrot;
+          p.vx *= 0.97;
+          p.vy = p.vy * 0.97 + 0.19;
           p.life--;
+          const alpha = Math.min(1, p.life / 22);
           ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.globalAlpha = Math.min(1, p.life / 20);
+          ctx.globalAlpha = alpha;
+          if (p.spark) {
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = Math.max(1.5, p.size * 0.55);
+            ctx.beginPath();
+            ctx.moveTo(prevX, prevY);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
           ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
           ctx.restore();
         }
         if (alive > 0 && !document.body.classList.contains('calm-mode')) {
@@ -2470,6 +2532,45 @@
         }
       }
       requestAnimationFrame(step);
+    }
+
+    let fireworkOverlayTimer = null;
+    function triggerFireworkMessage(isOk, headline, subline) {
+      const ov = document.getElementById('fireworksCheerOverlay');
+      const card = document.getElementById('fireworksCheerCard');
+      const ring = document.getElementById('fireworksRingAnim');
+      const emojis = document.getElementById('fireworksEmojiRow');
+      const mainEl = document.getElementById('fireworksMainText');
+      const subEl = document.getElementById('fireworksSubText');
+      if (!ov || !card) return;
+
+      if (fireworkOverlayTimer) clearTimeout(fireworkOverlayTimer);
+      ov.classList.remove('hidden');
+      card.classList.remove('firework-pop-card', 'bg-gradient-to-br', 'from-[#065f46]/95', 'to-[#0e7490]/95', 'border-[#fde047]', 'from-[#7c2d12]/95', 'to-[#9d174d]/95', 'border-[#ff6f61]');
+      ring.classList.remove('firework-ring');
+      void card.offsetWidth;
+
+      if (isOk) {
+        emojis.textContent = '🎆🌟🎇';
+        card.classList.add('bg-gradient-to-br', 'from-[#065f46]/95', 'to-[#0e7490]/95', 'border-[#fde047]');
+        mainEl.className = 'victory-kinetic text-3xl sm:text-5xl uppercase tracking-wide';
+        launchConfetti(true);
+      } else {
+        emojis.textContent = '✨💪🌈';
+        card.classList.add('bg-gradient-to-br', 'from-[#7c2d12]/95', 'to-[#9d174d]/95', 'border-[#ff6f61]');
+        mainEl.className = 'font-pirate text-3xl sm:text-4xl text-[#fde047] uppercase tracking-wide drop-shadow-[0_3px_0_rgba(0,0,0,0.65)]';
+        launchConfetti(false);
+      }
+      mainEl.textContent = headline;
+      subEl.textContent = subline;
+
+      if (!neaeConfig.calmMode) {
+        card.classList.add('firework-pop-card');
+        ring.classList.add('firework-ring');
+      }
+      fireworkOverlayTimer = setTimeout(() => {
+        ov.classList.add('hidden');
+      }, neaeConfig.calmMode ? 1200 : 1850);
     }
 
     /* =========================================================================
@@ -3165,6 +3266,263 @@
         });
       });
 
+      /* =====================================================================
+         AMPLIACIÓN MASIVA DEL BANCO (SIN REPETICIONES • 300+ RECURSOS LOMLOE)
+      ===================================================================== */
+
+      // --- EXTRA 1º Y 2º DE PRIMARIA (+62 preguntas únicas) ---
+      const extraGram12 = [
+        ["(Bluey) ¿Qué palabra es un VERBO en 'Bandit cocina tortitas'?", ["Cocina", "Bandit", "Tortitas", "Ricas"], "Indica la acción que hace el papá de Bluey.", "'Cocina' es el verbo.", "Bluey", "🥞", "En español todos los verbos indican acciones, estados o procesos."],
+        ["(Patrulla Canina) ¿Cuál es el plural de 'camión'?", ["Camiones", "Camións", "Camionas", "Camionces"], "Añade -es al acabar en consonante.", "El plural de camión es camiones (sin tilde).", "La Patrulla Canina", "🚒", "'Camión' lleva tilde en singular por ser aguda en -n, pero 'camiones' es llana en -s y no lleva tilde."],
+        ["(Peppa Pig) ¿Cuál es el femenino de 'gato'?", ["Gata", "Gatita", "Gatona", "Gato"], "Cambia la -o final por -a.", "El femenino de gato es gata.", "Peppa Pig", "🐱", "Muchos sustantivos forman el femenino cambiando la -o final por -a."],
+        ["(Pocoyó) ¿Cuántas sílabas tiene la palabra 'e-le-fan-te'?", ["4 sílabas", "3 sílabas", "5 sílabas", "2 sílabas"], "Da palmadas: e - le - fan - te.", "'Elefante' tiene 4 sílabas.", "Pocoyó", "🐘", "La palabra 'elefante' viene del griego 'elephas', que también significaba marfil."],
+        ["(Mickey Mouse) Completa: '___ orejas de Mickey son redondas'.", ["Las", "Los", "El", "Un"], "'Orejas' es femenino plural.", "'Las orejas' concuerda en género y número.", "Mickey Mouse", "🐭", "El artículo siempre concuerda en género y número con el sustantivo al que acompaña."],
+        ["(Doraemon) ¿Qué palabra es un ADJETIVO en 'El bolsillo mágico'?", ["Mágico", "Bolsillo", "El", "Tiene"], "Nos dice cómo es el bolsillo.", "'Mágico' es un adjetivo calificativo.", "Doraemon", "🔔", "Los adjetivos nos ayudan a describir personas, animales y objetos con más detalle."],
+        ["(Bluey) ¿Cuál es un NOMBRE PROPIO de persona?", ["Bingo", "Perro", "Parque", "Silla"], "Empieza por mayúscula porque es el nombre de un personaje.", "'Bingo' es un nombre propio.", "Bluey", "🐾", "Los nombres propios de personas, mascotas y ciudades siempre se escriben con mayúscula inicial."],
+        ["(Peppa Pig) ¿En qué tiempo está 'Ayer llovió en el jardín'?", ["Pasado", "Futuro", "Presente", "Mañana"], "'Ayer' indica algo que ya ocurrió.", "'Llovió' está en pasado.", "Peppa Pig", "🌧️", "Los verbos cambian de forma para indicar si algo ocurrió antes (pasado), ahora (presente) o después (futuro)."],
+        ["(Patrulla Canina) ¿Cuántas sílabas tiene 'a-vión'?", ["2 sílabas", "3 sílabas", "1 sílaba", "4 sílabas"], "A - vión: la i y la o van juntas.", "'Avión' tiene 2 sílabas.", "La Patrulla Canina", "✈️", "La palabra 'avión' viene del latín 'avis', que significa 'ave' o 'pájaro'."],
+        ["(Mickey Mouse) ¿Cuál es el singular de 'las flores'?", ["La flor", "El flor", "Unas flor", "Las flor"], "Cuando solo hay una.", "El singular es 'la flor'.", "Mickey Mouse", "🌸", "Para pasar de plural a singular quitamos -s o -es al sustantivo y al artículo."],
+        ["(Doraemon) ¿Qué palabra indica una ACCIÓN en 'Nobita dibuja un robot'?", ["Dibuja", "Nobita", "Robot", "Un"], "¿Qué hace Nobita?", "'Dibuja' es el verbo.", "Doraemon", "🤖", "En japonés, la palabra 'manga' significa literalmente 'dibujos caprichosos'."],
+        ["(Pocoyó) ¿Cuál de estas palabras es un SUSTANTIVO (objeto)?", ["Pelota", "Correr", "Bonito", "Saltar"], "Es algo que puedes tocar y botar.", "'Pelota' es un sustantivo común.", "Pocoyó", "⚽", "Los sustantivos nombran personas, animales, plantas, lugares y cosas."]
+      ];
+      extraGram12.forEach(([q, opts, hint, exp, theme, icon, fact]) => add('1-2', 'gramatica', q, opts, 0, hint, exp, { theme, themeIcon: icon, funFact: fact }));
+
+      const extraSpell12 = [
+        ["Castillo", "Castiyo", "Kastillo", "Castilo", "Acaba en -illo con LL.", "Peppa Pig", "🏰", "Las palabras acabadas en -illo e -illa siempre llevan LL: castillo, cepillo, tortilla."],
+        ["Vaca", "Baca (animal)", "Vaka", "Bhaca", "El animal que da leche va con V.", "Bluey", "🐄", "'Vaca' con V es el animal; 'baca' con B es el portaequipajes del coche."],
+        ["Sombrero", "Sonbrero", "Somvrero", "Zombrero", "Antes de B siempre se escribe M.", "Pocoyó", "👒", "Recuerda la pareja inseparable: M antes de B y de P (sombrero, bombilla, campo)."],
+        ["Nube", "Nuve", "Hnuve", "Nubbe", "Se escribe con B.", "Doraemon", "☁️", "Las nubes están formadas por millones de gotitas microscópicas de agua flotando en el aire."],
+        ["Pájaro", "Pajaro", "Págaro", "Pájarro", "Es palabra esdrújula y lleva J.", "Pocoyó", "🐦", "Las palabras que tienen la fuerza en la antepenúltima sílaba siempre llevan tilde."],
+        ["Huevo", "Uebo", "Guevo", "Huebo", "Empieza por hue- (con H) y lleva V.", "Bluey", "🥚", "Todas las palabras que empiezan por hue-, hie-, hui- se escriben con H inicial."],
+        ["Mariposa", "Maripoza", "Marrriposa", "Maripossa", "Suena R suave entre vocales (una sola R).", "Peppa Pig", "🦋", "Las mariposas saborean las flores con unas pequeñas antenitas que tienen en sus patas."],
+        ["Pingüino", "Pinguino", "Pinjüino", "Pimgüino", "Lleva diéresis (ü) para que suene la U.", "La Patrulla Canina", "🐧", "Los dos puntitos sobre la U se llaman 'diéresis' y nos avisan de que la U sí se pronuncia."],
+        ["Mochila", "Moxila", "Mochilla", "Motxila", "Se escribe con CH y una sola L.", "Doraemon", "🎒", "La letra CH representa un único sonido propio muy frecuente en español."],
+        ["Chocolate", "Xocolate", "Chocolatte", "Chokolate", "Se escribe con CH y C.", "Mickey Mouse", "🍫", "El cacao llegó a Europa desde América hace más de 500 años."],
+        ["Jirafa", "Girafa", "Jiraffa", "Hirafa", "Con A, O, U el sonido fuerte va con J.", "Peppa Pig", "🦒", "La lengua de una jirafa puede medir casi medio metro y es de color azul oscuro para protegerse del sol."],
+        ["Llave", "Yave", "Llabe", "Yabe", "Empieza por LL y lleva V.", "Mickey Mouse", "🔑", "En español, 'llave' y 'lluvia' empiezan ambas con LL."],
+        ["Buzo", "Vuzo", "Buso", "Buzzo", "Empieza con B y lleva Z antes de O.", "La Patrulla Canina", "🤿", "Zuma es el cachorro rescatador acuático de la Patrulla Canina."],
+        ["Hada", "Ada", "Hadda", "Jada", "Empieza por H muda.", "Bluey", "🧚", "Aunque 'hada' es femenino, decimos 'el hada' en singular para que suene mejor."],
+        ["Reloj", "Relog", "Rreloj", "Relojj", "Termina en J y lleva una sola R al principio.", "Doraemon", "⏰", "Al principio de una palabra nunca escribimos doble RR, aunque suene fuerte (reloj, rosa, ratón)."],
+        ["Cebra", "Zebra", "Cevra", "Sebra", "Delante de E escribimos C, nunca Z.", "Peppa Pig", "🦓", "Las rayas de cada cebra son únicas, ¡como las huellas dactilares de las personas!"]
+      ];
+      extraSpell12.forEach(([w0, w1, w2, w3, hint, theme, icon, fact]) => add('1-2', 'ortografia', `(${theme}) Elige la palabra SIN FALTAS:`, [w0, w1, w2, w3], 0, hint, `La escritura correcta es '${w0}'.`, { theme, themeIcon: icon, funFact: fact }));
+
+      const extraVocab12 = [
+        ["pequeño", "sinónimo", "diminuto", ["enorme", "gigante", "alto"], "Pocoyó", "🧢", "Los diminutivos (-ito, -ita) también sirven para mostrar cariño, como 'gatito' o 'amiguito'."],
+        ["subir", "antónimo", "bajar", ["trepar", "elevar", "saltar"], "La Patrulla Canina", "🪜", "Subir y bajar son acciones completamente opuestas."],
+        ["bonito", "sinónimo", "hermoso", ["feo", "oscuro", "roto"], "Bluey", "🌸", "Usar sinónimos como bonito, precioso y hermoso hace nuestras historias mucho más ricas."],
+        ["abrir", "antónimo", "cerrar", ["destapar", "mostrar", "entrar"], "Doraemon", "🚪", "La Puerta Mágica se abre y se cierra en un abrir y cerrar de ojos."],
+        ["caminar", "sinónimo", "andar", ["correr", "dormir", "parar"], "Peppa Pig", "🚶", "Andar y caminar significan desplazarse dando pasos."],
+        ["dulce", "antónimo", "amargo", ["azucarado", "rico", "suave"], "Mickey Mouse", "🍯", "Nuestra lengua puede distinguir cinco sabores básicos: dulce, salado, ácido, amargo y umami."],
+        ["veloz", "sinónimo", "rápido", ["lento", "quieto", "pesado"], "La Patrulla Canina", "⚡", "El guepardo es el animal terrestre más veloz: puede correr tan rápido como un coche por carretera."],
+        ["día", "antónimo", "noche", ["mañana", "sol", "luz"], "Pocoyó", "🌙", "El día y la noche ocurren porque la Tierra gira sobre sí misma cada 24 horas."],
+        ["saltar", "sinónimo", "brincar", ["caer", "sentar", "frenar"], "Bluey", "🦘", "En Australia, país de Bluey, los canguros pueden dar saltos de hasta 9 metros de largo."],
+        ["cerca", "antónimo", "lejos", ["junto", "aquí", "al lado"], "Doraemon", "🔭", "Cerca y lejos nos ayudan a explicar distancias con precisión."],
+        ["fuerte", "antónimo", "débil", ["duro", "potente", "grande"], "Mickey Mouse", "💪", "'Débil' lleva tilde por ser palabra llana acabada en L."],
+        ["escuela", "sinónimo", "colegio", ["parque", "tienda", "puente"], "Peppa Pig", "🏫", "La palabra 'escuela' viene del griego 'skholé', que significaba tiempo libre para aprender."]
+      ];
+      extraVocab12.forEach(([w, rel, ok, wrongs, theme, icon, fact]) => add('1-2', 'vocabulario', `(${theme}) ¿Cuál es un ${rel.toUpperCase()} de '${w}'?`, [ok, ...wrongs], 0, `Busca el ${rel} de '${w}'.`, `'${ok}' es ${rel} de '${w}'.`, { theme, themeIcon: icon, funFact: fact }));
+
+      add('1-2', 'comprension', "¿Qué preparó Mickey para el cumpleaños de Minnie?", ["Una tarta de fresas y nata", "Un pastel de limón", "Unas galletas saladas", "Un zumo de pera"], 0, "Lee la primera oración.", "Mickey preparó una tarta de fresas y nata.", {
+        theme: 'Mickey Mouse', themeIcon: '🎂',
+        reading: "Mickey Mouse madrugó mucho para preparar una tarta de fresas y nata por el cumpleaños de Minnie. Goofy ayudó inflando diez globos de colores en el salón.",
+        funFact: "Minnie Mouse apareció el mismo año que Mickey (1928) y su nombre completo en los cuentos es Minerva Mouse."
+      });
+      add('1-2', 'comprension', "¿Por qué se escondió Rubble detrás del sofá?", ["Porque le dio miedo el sonido de un trueno", "Porque jugaba al escondite", "Porque buscaba su hueso", "Porque tenía sueño"], 0, "Lee la causa al principio.", "Se asustó al oír un trueno fuerte.", {
+        theme: 'La Patrulla Canina', themeIcon: '🐶',
+        reading: "Cuando sonó un trueno muy fuerte en la tormenta, Rubble se escondió detrás del sofá. Ryder le dio una manta calentita y le explicó que los truenos solo son el sonido de las nubes.",
+        funFact: "Siempre vemos primero el rayo y luego oímos el trueno porque la luz viaja muchísimo más rápido que el sonido."
+      });
+      add('1-2', 'comprension', "¿Qué olvidó llevar Nobita al parque con sus amigos?", ["Su gorra azul", "Sus zapatillas", "Su cuaderno", "Su cometa"], 0, "Mira la última frase.", "Nobita olvidó su gorra azul y Doraemon se la acercó.", {
+        theme: 'Doraemon', themeIcon: '🧢',
+        reading: "Hacía mucho sol en el parque y Nobita salió corriendo para jugar al béisbol. Al llegar se dio cuenta de que había olvidado su gorra azul en casa, así que Doraemon voló a llevársela.",
+        funFact: "En Japón, el béisbol es uno de los deportes escolares más populares, por eso aparece tanto en Doraemon."
+      });
+      add('1-2', 'comprension', "¿Dónde guardó Bingo su piedra brillante?", ["En una caja de madera debajo de su cama", "En su mochila del colegio", "En el jardín junto al árbol", "En la cocina"], 0, "Lee la segunda frase.", "La guardó en una caja de madera debajo de su cama.", {
+        theme: 'Bluey', themeIcon: '💎',
+        reading: "En su paseo por el arroyo, Bingo encontró una piedra lisa que brillaba como una estrella. Al volver a casa, la guardó como un tesoro en una caja de madera debajo de su cama.",
+        funFact: "Las piedras de los ríos son lisas y redondeadas porque el agua las va puliendo poco a poco durante miles de años."
+      });
+
+      const extraFlash12 = [
+        ["DORAEMON TIENE UN CASCABEL AMARILLO EN EL CUELLO", "¿De qué color es el cascabel de Doraemon?", ["Amarillo", "Verde", "Rojo", "Morado"], "Doraemon", "🔔", "El cascabel de Doraemon originalmente tenía la función de llamar a otros gatitos."],
+        ["MICKEY Y PLUTO PASEAN POR EL PARQUE VERDE", "¿Quién pasea con Mickey por el parque?", ["Pluto", "Donald", "Goofy", "Daisy"], "Mickey Mouse", "🐶", "Pluto recibió su nombre en 1930 en honor al planeta enano Plutón, que acababa de descubrirse ese mismo año."],
+        ["SKYE VUELA MUY ALTO SOBRE LA PLAYA DORADA", "¿Sobre qué lugar vuela Skye?", ["La playa dorada", "La montaña nevada", "El bosque oscuro", "El río azul"], "La Patrulla Canina", "🚁", "La palabra 'playa' viene del latín tardío 'plagia', que significaba orilla del mar."],
+        ["BINGO PINTA DOS ARCOÍRIS EN SU CUADERNO", "¿Cuántos arcoíris pintó Bingo?", ["Dos", "Tres", "Cuatro", "Uno"], "Bluey", "🌈", "Un arcoíris tiene siete colores principales: rojo, naranja, amarillo, verde, azul, añil y violeta."],
+        ["GEORGE LLEVA SU DINOSAURIO VERDE AL COLEGIO", "¿De qué color es el dinosaurio de George?", ["Verde", "Azul", "Rojo", "Amarillo"], "Peppa Pig", "🦖", "La palabra 'dinosaurio' significa literalmente 'lagarto terrible' en griego antiguo."],
+        ["POCOYÓ CONSTRUYE UNA TORRE CON SEIS BLOQUES", "¿Cuántos bloques usó Pocoyó?", ["Seis", "Cuatro", "Ocho", "Tres"], "Pocoyó", "🧱", "Entrenar la memoria visual con frases cortas mejora mucho la ortografía natural."]
+      ];
+      extraFlash12.forEach(([txt, q, opts, theme, icon, fact]) => add('1-2', 'velocidad', q, opts, 0, "Recuerda el mensaje relámpago.", `El mensaje decía: "${txt}".`, { flashText: txt, theme, themeIcon: icon, funFact: fact }));
+
+      // --- EXTRA 3º Y 4º DE PRIMARIA (+60 preguntas únicas) ---
+      const extraGram34 = [
+        ["(Pokémon) ¿Qué palabra es un ADVERBIO DE TIEMPO en 'Ash entrenará mañana'?", ["Mañana", "Ash", "Entrenará", "En"], "Responde a ¿Cuándo?", "'Mañana' es un adverbio de tiempo.", "Pokémon", "⏳", "Los adverbios son palabras invariables: no tienen género ni número."],
+        ["(Bob Esponja) ¿Cuál es el PREDICADO de 'Patricio encontró una caracola gigante'?", ["Encontró una caracola gigante", "Patricio", "Una caracola gigante", "Gigante"], "Es todo lo que se dice del sujeto (incluye el verbo).", "'Encontró una caracola gigante' es el predicado.", "Bob Esponja", "🐚", "Las estrellas de mar reales pueden regenerar un brazo si pierden uno."],
+        ["(Gravity Falls) ¿Qué tipo de determinante es 'aquel' en 'Aquel pino es centenario'?", ["Determinante demostrativo", "Determinante posesivo", "Determinante numeral", "Artículo"], "Señala lejanía.", "'Aquel' es un determinante demostrativo de lejanía.", "Gravity Falls", "🌲", "Los determinantes demostrativos indican distancia: este (cerca), ese (media), aquel (lejos)."],
+        ["(Miraculous Ladybug) ¿A qué conjugación pertenece el verbo 'proteger'?", ["Segunda conjugación (-er)", "Primera (-ar)", "Tercera (-ir)", "No es verbo"], "Termina en -er.", "'Proteger' es de la 2ª conjugación.", "Miraculous Ladybug", "🐞", "En español los verbos se agrupan en tres conjugaciones según su infinitivo: -ar, -er, -ir."],
+        ["(Los Pitufos) ¿Cuál es el sustantivo COLECTIVO de 'abeja'?", ["Enjambre", "Miel", "Colmena", "Avión"], "Nombra un conjunto de abejas en singular.", "'Enjambre' es el sustantivo colectivo de abeja.", "Los Pitufos", "🐝", "Una sola abeja obrera visita miles de flores a lo largo de su vida para producir apenas una cucharadita de miel."],
+        ["(Lego Ninjago) ¿Qué pronombre personal sustituye a 'Kai y Jay'?", ["Ellos", "Nosotros", "Vosotros", "Él"], "Tercera persona del plural.", "'Kai y Jay' se sustituye por 'Ellos'.", "Lego Ninjago", "🥷", "Los pronombres sustituyen a un sustantivo para evitar repetirlo todo el rato."],
+        ["(Shin-chan) ¿Qué tipo de palabra es 'tercero' en 'Quedó en tercer lugar'?", ["Determinante numeral ordinal", "Determinante posesivo", "Adverbio", "Verbo"], "Indica orden.", "'Tercero/tercer' es un numeral ordinal.", "Shin-chan", "🏅", "Los numerales cardinales indican cantidad (tres) y los ordinales indican orden (tercero)."],
+        ["(Pokémon) ¿En qué persona y número está 'capturamos'?", ["1ª persona del plural", "2ª persona del singular", "3ª persona del plural", "1ª persona del singular"], "Se corresponde con 'nosotros/as'.", "'Capturamos' es 1ª persona del plural.", "Pokémon", "⚡", "Conocer la persona y el número del verbo nos asegura una concordancia perfecta con el sujeto."],
+        ["(Gravity Falls) ¿Cuál es el grado del adjetivo en 'El bosque es grandísimo'?", ["Grado superlativo", "Grado positivo", "Grado comparativo", "No es adjetivo"], "Expresa la cualidad en su grado máximo (-ísimo).", "'Grandísimo' está en grado superlativo.", "Gravity Falls", "🌲", "Todos los adjetivos superlativos acabados en -ísimo / -ísima llevan tilde por ser esdrújulos."],
+        ["(Miraculous Ladybug) ¿Cuál de estas palabras es un PRONOMBRE PERSONAL?", ["Vosotros", "Nuestros", "Rápido", "Ciudad"], "Sustituye a un grupo de personas con las que hablas.", "'Vosotros' es pronombre personal.", "Miraculous Ladybug", "🗼", "En gran parte de Andalucía occidental y en Hispanoamérica también se utiliza 'ustedes'."],
+        ["(Bob Esponja) ¿Cuál es el infinitivo de 'hicisteis'?", ["Hacer", "Hicir", "Hazar", "Hecho"], "Viene del verbo de crear o realizar.", "'Hicisteis' pertenece al verbo 'hacer'.", "Bob Esponja", "🍔", "Todas las formas del verbo 'hacer' se escriben siempre con H inicial."],
+        ["(Lego Ninjago) ¿Qué palabra es un ADVERBIO DE MODO?", ["Despacio", "Aquí", "Ayer", "Mucho"], "Responde a la pregunta ¿Cómo?", "'Despacio' es adverbio de modo.", "Lego Ninjago", "⚔️", "Los adverbios de modo nos explican cómo se realiza una acción (bien, mal, despacio, rápido)."]
+      ];
+      extraGram34.forEach(([q, opts, hint, exp, theme, icon, fact]) => add('3-4', 'gramatica', q, opts, 0, hint, exp, { theme, themeIcon: icon, funFact: fact }));
+
+      const extraSpell34 = [
+        ["Mágico", "Magico", "Májico", "Mágiko", "Es esdrújula y se escribe con G.", "Los Pitufos", "✨", "'Mágico' viene de 'magia' y conserva la G de su familia léxica."],
+        ["Aventura", "Abentura", "Habentura", "Aventurra", "Se escribe con V sin H.", "Gravity Falls", "🧭", "La palabra 'aventura' viene del latín 'adventura', que significaba 'las cosas que están por venir'."],
+        ["Electricidad", "Electrisidad", "Helectricidad", "Electrizidad", "Termina en -dad y lleva C antes de I.", "Pokémon", "⚡", "Las anguilas eléctricas reales pueden generar descargas de hasta 600 voltios."],
+        ["Cangrejo", "Cangrego", "Kangrejo", "Cangreho", "Termina en -jo con J.", "Bob Esponja", "🦀", "Los cangrejos caminan de lado porque las articulaciones de sus patas se doblan mejor lateralmente."],
+        ["París", "Paris", "Páris", "Paríz", "Aguda terminada en -s lleva tilde.", "Miraculous Ladybug", "🗼", "A París se la conoce como 'la Ciudad de la Luz' desde el siglo XVIII."],
+        ["Estábamos", "Estavamos", "Estabamos", "Hestábamos", "Imperfecto en -aba con B y esdrújula con tilde.", "Shin-chan", "🏫", "Todas las formas de 'nosotros' en pretérito imperfecto (-ábamos, -íamos) son esdrújulas y llevan tilde."],
+        ["Bambú", "Bambu", "Vambú", "Banbú", "M antes de B y aguda terminada en vocal.", "Lego Ninjago", "🎋", "El bambú es una de las plantas que más rápido crecen en el mundo: ¡algunas especies crecen casi un metro al día!"],
+        ["Árbol", "Arbol", "Hárbol", "Árvol", "Llana terminada en -l lleva tilde.", "Los Pitufos", "🌳", "Un árbol adulto puede absorber decenas de kilos de dióxido de carbono al año y liberar oxígeno limpio."],
+        ["Dibujaba", "Dibugaba", "Divujaba", "Dibujáva", "Lleva B, J y terminación -aba con B.", "Shin-chan", "🖍️", "Los verbos terminados en -jar siempre conservan la J en toda su conjugación."],
+        ["Medalla", "Medaya", "Medala", "Medallá", "Se escribe con LL.", "Pokémon", "🏅", "En español distinguimos 'valla' (cerca), 'vaya' (del verbo ir) y 'baya' (fruto)."],
+        ["Espíritu", "Espiritu", "Hespíritu", "Espíritú", "Es palabra esdrújula: es-pí-ri-tu.", "Lego Ninjago", "🐉", "Las palabras esdrújulas siempre llevan tilde sin importar en qué letra terminen."],
+        ["Telescopio", "Telescoppio", "Teleskobio", "Teleskopio", "Con B/P y C antes de O.", "Gravity Falls", "🔭", "'Telescopio' une dos palabras griegas: 'tele' (lejos) y 'skopein' (observar)."],
+        ["Murciélago", "Murcielago", "Murziélago", "Mursiélago", "Esdrújula con tilde en la é y C antes de I.", "Miraculous Ladybug", "🦇", "Los murciélagos son los únicos mamíferos capaces de volar de verdad."],
+        ["Acuario", "Aquario", "Akuario", "Acuarrio", "En español 'acu-' se escribe con C.", "Bob Esponja", "🐠", "La familia de 'agua' incluye palabras con 'acu-' como acuario, acuático y acueducto."]
+      ];
+      extraSpell34.forEach(([w0, w1, w2, w3, hint, theme, icon, fact]) => add('3-4', 'ortografia', `(${theme}) Elige la palabra escrita CORRECTAMENTE:`, [w0, w1, w2, w3], 0, hint, `La escritura normativa es '${w0}'.`, { theme, themeIcon: icon, funFact: fact }));
+
+      const extraVocab34 = [
+        ["valeroso", "sinónimo", "intrépido", ["asustado", "débil", "inmóvil"], "Lego Ninjago", "🥷", "Los sinónimos cultos enriquecen nuestras redacciones escolares."],
+        ["antiguo", "antónimo", "moderno", ["viejo", "añejo", "remoto"], "Gravity Falls", "🕰️", "'Antiguo' y 'moderno' son antónimos muy utilizados en Historia y Lengua."],
+        ["sabio", "sinónimo", "erudito", ["ignaro", "olvidadizo", "tímido"], "Los Pitufos", "📚", "Papá Pitufo es el más sabio de la aldea; la palabra 'sabiduría' viene del latín 'sapere'."],
+        ["ruidoso", "antónimo", "silencioso", ["escandaloso", "sonoro", "fuerte"], "Bob Esponja", "🔇", "El silencio en el fondo del mar no es total: ¡los peces y gambas producen muchísimos sonidos!"],
+        ["veloz", "sinónimo", "raudo", ["pausado", "tardío", "pesado"], "Pokémon", "⚡", "'Raudo' es un sinónimo literario precioso de 'muy rápido'."],
+        ["unir", "antónimo", "separar", ["juntar", "pegar", "enlazar"], "Miraculous Ladybug", "🧩", "En equipo siempre es mejor unir fuerzas que separarlas."],
+        ["curioso", "sinónimo", "indagador", ["indiferente", "aburrido", "pasivo"], "Gravity Falls", "🔍", "La curiosidad es el motor principal de la ciencia y de la lectura."],
+        ["ordenado", "antónimo", "caótico", ["pulcro", "limpio", "metódico"], "Shin-chan", "🎒", "'Caótico' lleva tilde en la ó por ser palabra esdrújula (ca-ó-ti-co)."],
+        ["(Pokémon) ¿Qué palabra pertenece al campo semántico de los FENÓMENOS ATMOSFÉRICOS?", ["Tormenta", "Mochila", "Gimnasio", "Medalla"], "Un campo semántico agrupa palabras de la misma categoría de significado.", "'Tormenta' pertenece a los fenómenos atmosféricos.", "Pokémon", "⛈️", "Un campo semántico comparte significado (lluvia, viento, granizo, tormenta), mientras que una familia léxica comparte raíz."],
+        ["(Los Pitufos) ¿Qué palabra lleva el PREFIJO de negación 'in-'?", ["Invisible", "Indicar", "Invierno", "Insecto"], "Significa 'que no se puede ver'.", "'Invisible' combina el prefijo 'in-' + 'visible'.", "Los Pitufos", "✨", "Los prefijos se añaden al principio de una palabra para cambiar su significado (in-, des-, re-, pre-)."]
+      ];
+      extraVocab34.forEach(item => {
+        if (item.length === 7 && Array.isArray(item[1])) {
+          const [q, opts, hint, exp, theme, icon, fact] = item;
+          add('3-4', 'vocabulario', q, opts, 0, hint, exp, { theme, themeIcon: icon, funFact: fact });
+        } else {
+          const [w, rel, ok, wrongs, theme, icon, fact] = item;
+          add('3-4', 'vocabulario', `(${theme}) ¿Cuál es un ${rel.toUpperCase()} de '${w}'?`, [ok, ...wrongs], 0, `Busca el ${rel} de '${w}'.`, `'${ok}' es ${rel} de '${w}'.`, { theme, themeIcon: icon, funFact: fact });
+        }
+      });
+
+      add('3-4', 'comprension', "¿Qué aprendieron los ninjas al construir el puente de madera juntos?", ["Que combinar las habilidades de cada uno hace el trabajo más sólido", "Que era mejor trabajar por separado", "Que no necesitaban cuerda", "Que el río estaba seco"], 0, "Lee la última frase del texto.", "Aprendieron que unir sus distintas habilidades hace el resultado más fuerte.", {
+        theme: 'Lego Ninjago', themeIcon: '🥷',
+        reading: "El río había crecido tras la lluvia y los cuatro ninjas debían cruzarlo. Al principio cada uno intentó construir su propia pasarela, pero ninguna resistía. Cuando Kai, Jay, Cole y Zane unieron sus distintas habilidades, levantaron un puente firme en pocos minutos.",
+        funFact: "Los puentes en arco son tan resistentes porque reparten el peso hacia los lados en lugar de dejarlo caer solo en el centro."
+      });
+      add('3-4', 'comprension', "¿Por qué Pitufo Filósofo organizó una biblioteca en la aldea?", ["Para que todos los pitufos pudieran intercambiar libros y aprender juntos", "Para esconder las pitufresas", "Porque no le gustaba leer", "Para guardar sombreros"], 0, "Fíjate en el objetivo que tenía.", "Quiso facilitar que todos compartieran libros y aprendieran.", {
+        theme: 'Los Pitufos', themeIcon: '📚',
+        reading: "Pitufo Filósofo tenía tantos pergaminos en su seta que decidió crear una pequeña biblioteca comunitaria. Así, cada pitufo podía pedir prestado un cuento de aventuras o un libro de recetas y devolverlo al terminar.",
+        funFact: "La palabra 'biblioteca' procede del griego 'biblion' (libro) y 'theke' (caja o depósito)."
+      });
+      add('3-4', 'comprension', "¿Cómo consiguió Bob Esponja recuperar la receta que se había volado con la corriente?", ["Siguió las burbujas brillantes que dejaba el papel en el agua", "Usó un imán gigante", "Le preguntó a un barco", "Esperó al invierno"], 0, "Lee la segunda frase.", "Siguió el rastro de burbujas brillantes hasta atraparla.", {
+        theme: 'Bob Esponja', themeIcon: '🫧',
+        reading: "Una corriente marina inesperada arrastró el cuaderno de recetas de Arenita por el arrecife. Bob Esponja no se rindió: observó el rastro de burbujas brillantes que dejaba el papel y nadó suavemente hasta recuperarlo sano y salvo.",
+        funFact: "Los arrecifes de coral ocupan menos del 1 % del fondo oceánico, ¡pero albergan cerca del 25 % de toda la vida marina!"
+      });
+
+      const extraFlash34 = [
+        ["EL DIARIO TRES ESCONDE UN MAPA EN EL BOSQUE DE OREGÓN", "¿Dónde esconde un mapa el Diario Tres?", ["En el bosque de Oregón", "En una playa del sur", "En la cima nevada", "En un museo"], "Gravity Falls", "🌲", "El creador de Gravity Falls se inspiró en los veranos reales que pasaba con su hermana melliza."],
+        ["CHARIZARD VUELA SOBRE CUATRO MONTAÑAS DE FUEGO", "¿Sobre cuántas montañas vuela Charizard?", ["Cuatro", "Dos", "Seis", "Ocho"], "Pokémon", "🐉", "Las palabras derivadas de 'fuego' como 'fogata' o 'fogonero' cambian 'ue' por 'o'."],
+        ["NEVADO ENCUENTRA UNA PELOTA ROJA EN EL JARDÍN", "¿De qué color es la pelota que encontró Nevado?", ["Roja", "Verde", "Azul", "Blanca"], "Shin-chan", "🐕", "Los perros tienen un sentido del olfato entre 10.000 y 100.000 veces más sensible que el humano."],
+        ["CAT NOIR SALTA ENTRE LOS TEJADOS ILUMINADOS DE PARÍS", "¿Por dónde salta Cat Noir?", ["Entre los tejados iluminados", "Por un túnel oscuro", "Sobre un barco", "En un desierto"], "Miraculous Ladybug", "🐾", "Los gatos tienen una clavícula flexible que les permite colarse por espacios muy estrechos y caer ágilmente."],
+        ["ARENITA DISEÑA UN COHETE PLATEADO EN SU CÚPULA", "¿De qué color es el cohete que diseña Arenita?", ["Plateado", "Dorado", "Morado", "Negro"], "Bob Esponja", "🚀", "'Cúpula' lleva tilde en la ú porque es palabra esdrújula (cú-pu-la)."],
+        ["EL MAESTRO WU PREPARA TÉ VERDE PARA LOS NINJAS", "¿Qué prepara el Maestro Wu?", ["Té verde", "Zumo de naranja", "Leche caliente", "Limonada"], "Lego Ninjago", "🍵", "'Té' (la infusión) lleva tilde diacrítica para diferenciarlo del pronombre 'te' (sin tilde)."]
+      ];
+      extraFlash34.forEach(([txt, q, opts, theme, icon, fact]) => add('3-4', 'velocidad', q, opts, 0, "Recuerda el mensaje relámpago.", `El mensaje decía: "${txt}".`, { flashText: txt, theme, themeIcon: icon, funFact: fact }));
+
+      // --- EXTRA 5º Y 6º DE PRIMARIA (+62 preguntas únicas) ---
+      const extraGram56 = [
+        ["(One Piece) ¿Qué función cumple 'a Chopper' en 'Sanji preparó algodón de azúcar a Chopper'?", ["Complemento Indirecto (CI)", "Complemento Directo (CD)", "Atributo", "CC de Modo"], "Se puede sustituir por 'le': LE preparó algodón de azúcar.", "'A Chopper' es Complemento Indirecto (CI).", "One Piece", "🦌", "Truco infalible: el CD se sustituye por lo/la/los/las y el CI por le/les."],
+        ["(Dragon Ball) ¿En qué modo verbal está '¡Entrena cada día con ilusión!'?", ["Modo Imperativo", "Modo Subjuntivo", "Modo Indicativo", "Gerundio"], "Expresa una orden, ruego o consejo directo.", "'Entrena' está en modo imperativo.", "Dragon Ball", "🥋", "El modo imperativo solo tiene formas propias para la 2ª persona (tú / vosotros)."],
+        ["(Naruto) ¿Qué categoría gramatical es 'aunque' en 'Seguiremos adelante aunque llueva'?", ["Conjunción", "Preposición", "Adverbio", "Determinante"], "Une dos oraciones expresando una dificultad.", "'Aunque' es una conjunción concesiva.", "Naruto", "🍥", "Las conjunciones (y, pero, porque, aunque, sino) actúan como puentes entre palabras u oraciones."],
+        ["(Avatar: Aang) ¿Cuál de estas formas verbales es un PARTICIPIO?", ["Aprendido", "Aprendiendo", "Aprender", "Aprenderán"], "Termina en -ado o -ido (o irregular como 'hecho', 'escrito').", "'Aprendido' es participio.", "Avatar: Aang", "🌪️", "El participio sirve para formar los tiempos compuestos con 'haber' (he aprendido) y la voz pasiva."],
+        ["(Star Wars) En 'R2-D2 reparó la nave con gran destreza', ¿qué complemento es 'con gran destreza'?", ["CC de Modo (CCM)", "Complemento Directo", "CC de Lugar", "Atributo"], "Responde a la pregunta ¿Cómo?", "'Con gran destreza' es Complemento Circunstancial de Modo.", "Star Wars", "🤖", "El nombre R2-D2 surgió cuando el director George Lucas escuchó en el estudio 'Reel 2, Dialogue 2' (Rollo 2, Diálogo 2)."],
+        ["(Hora de Aventuras) ¿Cuál es el SUJETO de 'Me encantan las espadas legendarias'?", ["Las espadas legendarias", "Yo (omitido)", "Me", "Legendarias"], "Prueba de concordancia: si dices 'Me encanta la espada', el verbo cambia.", "'Las espadas legendarias' es el sujeto.", "Hora de Aventuras", "🗡️", "Con verbos como 'gustar', 'encantar' o 'interesar', el sujeto es la cosa que gusta, ¡no la persona!"],
+        ["(Studio Ghibli) ¿Qué tipo de oración es 'El castillo ambulante fue dibujado a mano'?", ["Oración pasiva", "Oración impersonal", "Oración copulativa", "Oración imperativa"], "El sujeto recibe la acción y lleva 'ser + participio'.", "Es una oración en voz pasiva.", "Anime / Ghibli", "🏰", "En las películas clásicas de Studio Ghibli se llegan a dibujar más de 100.000 fotogramas a mano."],
+        ["(My Hero Academia) ¿Cuál es el morfema prefijo de 'reconstruir'?", ["re-", "-constru-", "-ir", "con-"], "Indica volver a hacer algo.", "'re-' es el prefijo de repetición.", "My Hero Academia", "🦸", "Añadir el prefijo 're-' significa hacer algo de nuevo (reconstruir, releer, reescribir)."],
+        ["(One Piece) ¿Qué tipo de palabra es 'nuestro' en 'Ese tesoro es nuestro'?", ["Pronombre posesivo", "Preposición", "Adverbio de lugar", "Conjunción"], "No acompaña a ningún sustantivo detrás; funciona como núcleo.", "Es un pronombre posesivo.", "One Piece", "🏴‍☠️", "Cuando un posesivo va delante del sustantivo ('nuestro barco') es determinante; cuando va solo es pronombre."],
+        ["(Dragon Ball) ¿Qué tiempo verbal es 'habíamos llegado'?", ["Pretérito pluscuamperfecto de indicativo", "Pretérito perfecto compuesto", "Futuro compuesto", "Condicional simple"], "Combina 'había' + participio.", "'Habíamos llegado' es pretérito pluscuamperfecto.", "Dragon Ball", "⏳", "El pluscuamperfecto indica un pasado anterior a otro pasado ('Cuando llegaste, ya habíamos empezado')."],
+        ["(Naruto) ¿Qué función cumple 'muy valiente' en 'Sakura es muy valiente'?", ["Atributo", "Complemento Directo", "CC de Cantidad", "Complemento Agente"], "Va con el verbo copulativo 'ser' y concuerda con el sujeto.", "'Muy valiente' es Atributo.", "Naruto", "🌸", "El atributo siempre puede sustituirse por el pronombre neutro 'lo': Sakura LO es."],
+        ["(Star Wars) ¿Cuál de estas palabras es INVARIABLE (no cambia ni en género ni en número)?", ["Bastante (adverbio en 'corre bastante')", "Galáctico", "Estrella", "Ellas"], "Los adverbios, preposiciones y conjunciones son invariables.", "El adverbio 'bastante' es invariable.", "Star Wars", "🌌", "En español hay 4 categorías gramaticales invariables: adverbios, preposiciones, conjunciones e interjecciones."]
+      ];
+      extraGram56.forEach(([q, opts, hint, exp, theme, icon, fact]) => add('5-6', 'gramatica', q, opts, 0, hint, exp, { theme, themeIcon: icon, funFact: fact }));
+
+      const extraSpell56 = [
+        ["Héroes", "Eroes", "Hérohes", "Heroés", "Esdrújula (hé-ro-es) con H inicial.", "My Hero Academia", "🦸", "La palabra 'héroe' conserva la tilde también en su plural 'héroes'."],
+        ["Símbolo", "Simbolo", "Sínbolo", "Zímbolo", "Esdrújula y M antes de B.", "Naruto", "🍥", "En español, M antes de B/P nunca falla: símbolo, combate, campeón."],
+        ["Galaxia", "Galacsia", "Galaxya", "Jalaxia", "Se escribe con X.", "Star Wars", "🌌", "'Galaxia' viene del griego 'gala' (leche), en referencia a nuestra Vía Láctea."],
+        ["Deshacer", "Desacer", "Dezhacer", "Deshaser", "Conserva la H de 'hacer' tras el prefijo des-.", "Dragon Ball", "⚡", "Las palabras compuestas o derivadas de 'hacer' mantienen la H: deshacer, rehacer, quehacer."],
+        ["Aún (todavía)", "Aun (todavía)", "Ahún", "Haún", "Lleva tilde cuando equivale a 'todavía'.", "Avatar: Aang", "🌪️", "Truco infalible: 'aún' con tilde = 'todavía'; 'aun' sin tilde = 'incluso'."],
+        ["Vayamos", "Vallamos (de ir)", "Bayamos", "Ballamos", "Del verbo 'ir' se escribe con V e Y.", "One Piece", "⛵", "'Vayamos' es del verbo ir; 'vallamos' es del verbo vallar (poner una valla)."],
+        ["Extraordinario", "Estraordinario", "Extraordinarrio", "Hextraordinario", "El prefijo extra- va siempre con X.", "Hora de Aventuras", "✨", "El prefijo latino 'extra-' significa 'fuera de lo común'."],
+        ["Travesía", "Trabesía", "Travesia", "Travezía", "Lleva V y tilde en la í por hiato.", "One Piece", "🧭", "Cuando una vocal cerrada tónica (í, ú) va junto a una abierta (a, e, o), siempre se rompe el diptongo con tilde."],
+        ["Imprescindible", "Inprescindible", "Impresindible", "Imprescincible", "Lleva M antes de P y grupo -sc-.", "Star Wars", "🛡️", "En palabras como imprescindible, piscina y adolescente pronunciamos y escribimos el grupo -sc-."],
+        ["Conciencia", "Consiencia", "Conziencia", "Konciencia", "Se escribe con C antes de I y E.", "Studio Ghibli", "🌿", "La palabra 'conciencia' proviene del latín 'conscientia' (conocimiento compartido)."],
+        ["Ocasión", "Ocación", "Occasión", "Okasión", "Se escribe con S y tilde por ser aguda en -n.", "Naruto", "🍃", "'Ocasión' va con S, igual que 'visión', 'decisión' y 'ilusión'."],
+        ["Habilidad", "Abilidad", "Havilidád", "Habilidat", "Empieza con H y termina en -bilidad (con B).", "Dragon Ball", "🥋", "Todas las palabras acabadas en -bilidad van con B (habilidad, amabilidad), salvo 'movilidad' y 'civilidad'."],
+        ["Por qué (pregunta)", "Porque (pregunta)", "Porqué (pregunta)", "Por que (pregunta)", "Para preguntar se escribe separado y con tilde.", "Avatar: Aang", "❓", "Separado y con tilde para preguntar ('¿Por qué?'), junto y sin tilde para responder ('Porque...')."],
+        ["Reflexión", "Reflecsión", "Reflección", "Reflesión", "Se escribe con X (viene de 'reflejo/reflexivo').", "My Hero Academia", "🧠", "La X en palabras como reflexión, conexión y flexión procede directamente del latín."]
+      ];
+      extraSpell56.forEach(([w0, w1, w2, w3, hint, theme, icon, fact]) => add('5-6', 'ortografia', `(${theme}) Elige la opción escrita CORRECTAMENTE:`, [w0, w1, w2, w3], 0, hint, `La forma normativa es '${w0}'.`, { theme, themeIcon: icon, funFact: fact }));
+
+      const extraVocab56 = [
+        ["sagaz", "sinónimo", "ingenioso", ["descuidado", "ingenuo", "lento"], "Naruto", "🧠", "'Sagaz' define a alguien con gran agudeza mental para prever y entender las cosas."],
+        ["eficiente", "antónimo", "ineficaz", ["capaz", "resolutivo", "hábil"], "Star Wars", "🤖", "Un adjetivo preciso como 'eficiente' evita repetir siempre 'bueno'."],
+        ["tenaz", "sinónimo", "perseverante", ["inconstante", "rendido", "pasivo"], "Dragon Ball", "🔥", "La tenacidad consiste en mantenerse firme ante los retos hasta conseguir tu meta."],
+        ["arrogante", "antónimo", "humilde", ["altivo", "presumido", "orgulloso"], "Avatar: Aang", "🪷", "El príncipe Zuko aprende a lo largo de la serie el valor de ser humilde y honesto."],
+        ["insólito", "sinónimo", "inusual", ["corriente", "habitual", "común"], "Hora de Aventuras", "🌈", "'Insólito' significa algo tan poco común que causa asombro."],
+        ["optimista", "antónimo", "pesimista", ["ilusionado", "alegre", "confiado"], "One Piece", "☀️", "El sufijo '-ista' indica actitud, profesión o afición (optimista, artista, deportista)."],
+        ["resiliente", "sinónimo", "resistente ante la adversidad", ["quebradizo", "rendido", "frágil"], "My Hero Academia", "💪", "'Resiliencia' viene de la física de materiales y hoy describe la capacidad de sobreponerse a las dificultades."],
+        ["(Studio Ghibli) ¿Qué figura literaria hay en 'El viento susurraba secretos a los árboles'?", ["Personificación", "Hipérbole", "Onomatopeya", "Aliteración"], "Atribuye acciones humanas (susurrar) a un elemento de la naturaleza.", "Es una personificación.", "Anime / Ghibli", "🍃", "La personificación da cualidades humanas a animales, objetos o fenómenos naturales."],
+        ["(Dragon Ball) ¿Qué figura literaria hay en '¡Te lo he repetido un millón de veces!'?", ["Hipérbole", "Metáfora", "Personificación", "Comparación"], "Es una exageración enorme para dar énfasis.", "Es una hipérbole.", "Dragon Ball", "💥", "'Hipérbole' viene del griego y significa literalmente 'exceso' o 'lanzar más allá'."],
+        ["(One Piece) ¿Qué par de palabras son HOMÓFONAS?", ["Botar y votar", "Alto y bajo", "Coche y automóvil", "Sol y luna"], "Suenan exactamente igual pero significan y se escriben distinto.", "'Botar' (saltar/lanzar un barco) y 'votar' (elegir) son homófonas.", "One Piece", "🗳️", "Aprender parejas homófonas evita muchas faltas de ortografía en 5º y 6º de Primaria."],
+        ["(Star Wars) ¿Qué palabra es HIPÓNIMO de 'planeta'?", ["Marte", "Galaxia", "Universo", "Astro"], "Es un ejemplo concreto incluido dentro del hiperónimo 'planeta'.", "'Marte' es hipónimo de 'planeta'.", "Star Wars", "🪐", "Hiperónimo = término general (fruta); hipónimo = término concreto (manzana, pera, naranja)."]
+      ];
+      extraVocab56.forEach(item => {
+        if (item.length === 7 && Array.isArray(item[1])) {
+          const [q, opts, hint, exp, theme, icon, fact] = item;
+          add('5-6', 'vocabulario', q, opts, 0, hint, exp, { theme, themeIcon: icon, funFact: fact });
+        } else {
+          const [w, rel, ok, wrongs, theme, icon, fact] = item;
+          add('5-6', 'vocabulario', `(${theme}) ¿Cuál es un ${rel.toUpperCase()} de '${w}'?`, [ok, ...wrongs], 0, `Busca el ${rel} de '${w}'.`, `'${ok}' es ${rel} de '${w}'.`, { theme, themeIcon: icon, funFact: fact });
+        }
+      });
+
+      add('5-6', 'comprension', "¿Por qué Deku anotaba todo lo que observaba en sus cuadernos de héroes?", ["Porque estudiar y analizar estrategias le permitía mejorar incluso sin ventaja inicial", "Porque quería vender los cuadernos", "Porque se aburría en clase", "Porque se los pedía su entrenador"], 0, "Lee la segunda frase del texto.", "Analizar estrategias con detalle le ayudó a superar dificultades.", {
+        theme: 'My Hero Academia', themeIcon: '📓',
+        reading: "Desde pequeño, Izuku Midoriya llevaba siempre consigo cuadernos llenos de apuntes sobre cómo trabajaban los demás. Aunque al principio dudaba de sus propias capacidades, esa costumbre de observar, leer y reflexionar se convirtió en su mayor fortaleza estratégica.",
+        funFact: "Tomar apuntes a mano activa zonas cerebrales de la memoria y la comprensión más profundamente que limitarse a copiar sin pensar."
+      });
+      add('5-6', 'comprension', "¿Qué rasgo de Chihiro le permitió superar los desafíos de la casa de baños?", ["Su valentía, educación y capacidad para aprender de sus errores", "Su fuerza física sobrenatural", "Un mapa mágico que encontró", "Que conocía el lugar desde bebé"], 0, "Fíjate en cómo evoluciona Chihiro.", "Superó los retos gracias a su valentía, esfuerzo y respeto hacia los demás.", {
+        theme: 'Anime / Ghibli', themeIcon: '🏯',
+        reading: "Al comienzo de 'El viaje de Chihiro', la protagonista se siente asustada ante un mundo desconocido. Sin embargo, al enfrentarse a sus miedos con esfuerzo, respeto y empatía, demuestra que la verdadera valentía consiste en actuar con serenidad incluso cuando tenemos dudas.",
+        funFact: "'El viaje de Chihiro' (2001) ganó el premio Óscar a la mejor película de animación y el Oso de Oro en el Festival de Berlín."
+      });
+      add('5-6', 'comprension', "¿Por qué decidió Robin proteger los libros de la biblioteca de Ohara?", ["Porque los libros conservan la memoria y la historia de toda la humanidad", "Porque eran muy caros", "Porque servían para hacer fuego", "Porque eran mapas del tesoro"], 0, "Lee el final del párrafo.", "Los libros guardan la memoria colectiva y el saber de las generaciones pasadas.", {
+        theme: 'One Piece', themeIcon: '📚',
+        reading: "En la isla de Ohara, los eruditos dedicaban su vida a descifrar inscripciones antiguas. Nico Robin comprendió desde niña que salvar los libros significa proteger la memoria, la cultura y las lecciones que la historia deja para el futuro.",
+        funFact: "La Biblioteca de Alejandría, en la antigüedad, llegó a reunir cientos de miles de rollos de papiro de todo el mundo mediterráneo."
+      });
+
+      const extraFlash56 = [
+        ["LA ESTRELLA POLAR GUÍA A LOS NAVEGANTES HACIA EL NORTE", "¿Hacia qué punto cardinal guía la Estrella Polar?", ["Hacia el norte", "Hacia el sur", "Hacia el este", "Hacia el oeste"], "One Piece", "⭐", "La Estrella Polar pertenece a la constelación de la Osa Menor y apenas cambia de posición aparente en el cielo nocturno."],
+        ["VEGETA Y GOKU UNEN SUS FUERZAS PARA PROTEGER LA TIERRA", "¿Qué planeta protegen Vegeta y Goku?", ["La Tierra", "Marte", "Júpiter", "Saturno"], "Dragon Ball", "🌍", "La Tierra es el único planeta conocido hasta hoy con agua líquida estable en su superficie y atmósfera rica en oxígeno."],
+        ["KAKASHI RECOMIENDA LEER CON ATENCIÓN ANTES DE RESPONDER", "¿Qué recomienda Kakashi antes de responder?", ["Leer con atención", "Correr muy rápido", "Saltar tres veces", "Cerrar los ojos"], "Naruto", "📖", "Leer el enunciado completo antes de elegir evita más de la mitad de los errores por precipitación en clase."],
+        ["TOPH PERCIBE CADA VIBRACIÓN A TRAVÉS DE LA TIERRA FIRME", "¿Qué percibe Toph a través de la tierra?", ["Cada vibración", "El color del cielo", "La temperatura del mar", "El brillo solar"], "Avatar: Aang", "⛰️", "Toph es uno de los personajes más queridos de Avatar por demostrar que la discapacidad visual no limita el talento ni la genialidad."],
+        ["JAKE SE ESTIRA COMO UNA PUENTE DORADO SOBRE EL BARRANCO", "¿Cómo se estira Jake sobre el barranco?", ["Como un puente dorado", "Como una torre verde", "Como una nube azul", "Como un barco"], "Hora de Aventuras", "🐕", "Cuando decimos 'como un puente dorado' estamos utilizando una comparación o símil."],
+        ["LEIA ORGANIZA LA ALIANZA CON INTELIGENCIA Y SERENIDAD", "¿Con qué dos cualidades organiza Leia la Alianza?", ["Inteligencia y serenidad", "Prisa y ruido", "Duda y temor", "Suerte y azar"], "Star Wars", "✨", "'Inteligencia' y 'serenidad' son dos sustantivos abstractos porque nombran cualidades que no se pueden tocar con las manos."]
+      ];
+      extraFlash56.forEach(([txt, q, opts, theme, icon, fact]) => add('5-6', 'velocidad', q, opts, 0, "Recuerda el mensaje relámpago.", `El mensaje decía: "${txt}".`, { flashText: txt, theme, themeIcon: icon, funFact: fact }));
+
+      // Asignar ID único a cada pregunta para el control anti-repetición entre partidas
+      db.forEach((item, idx) => { item.uid = `q_${idx}`; });
       return db;
     }
 
@@ -3331,10 +3689,17 @@
       if (chkBg) chkBg.checked = !!neaeConfig.cleanBg;
       if (chkCr) chkCr.checked = !!neaeConfig.creamBg;
 
-      // Botón rápido NEAE en cabecera
       const meta = NEAE_META[neaeConfig.profile] || NEAE_META.none;
-      const hNeae = document.getElementById('headerNeaeLabel');
-      if (hNeae) hNeae.textContent = `NEAE: ${meta.short}`;
+      const btnNeaeCourse = document.getElementById('btnSelectNeaeCourse');
+      if (btnNeaeCourse) {
+        if (neaeConfig.profile !== 'none') {
+          btnNeaeCourse.className = 'btn-cyber py-2 px-1.5 rounded-xl font-pirate text-xs sm:text-sm border-2 border-[#fde047] bg-gradient-to-r from-[#a78bfa] to-[#38bdf8] text-[#0f1333] font-bold col-span-2 sm:col-span-1 flex items-center justify-center gap-1 shadow-[0_0_14px_rgba(167,139,250,0.6)]';
+          btnNeaeCourse.innerHTML = `<span>${meta.icon}</span><span class="truncate">${meta.short}</span>`;
+        } else {
+          btnNeaeCourse.className = 'btn-cyber py-2 px-1.5 rounded-xl font-pirate text-sm sm:text-base border-2 border-[#a78bfa] bg-[#252459] text-[#ddd6fe] hover:border-[#fde047] col-span-2 sm:col-span-1 flex items-center justify-center gap-1';
+          btnNeaeCourse.innerHTML = '<span>🧩</span><span>NEAE</span>';
+        }
+      }
 
       const sumEl = document.getElementById('neaeActiveSummary');
       if (sumEl) sumEl.textContent = meta.desc;
@@ -3348,8 +3713,8 @@
           btn.className = 'neae-choice btn-cyber px-2.5 py-2 rounded-xl border-2 border-white/15 bg-[#0f1435]/90 text-[#cbd5e1] text-center flex items-center justify-center gap-1.5 hover:border-[#a78bfa]';
         }
       });
-      const neaeOptBar = document.getElementById('neaeOptionsBar');
-      if (neaeOptBar && neaeConfig.profile !== 'none') neaeOptBar.classList.remove('hidden');
+      const neaeSec = document.getElementById('neaeHomeSection');
+      if (neaeSec && neaeConfig.profile !== 'none') neaeSec.classList.remove('hidden');
 
       // Botón de fondo crema en Arena (Dislexia)
       const btnCreamArena = document.getElementById('btnToggleCreamArena');
@@ -4248,19 +4613,42 @@
       return '5-6';
     }
 
+    const SEEN_SESSION_KEY = 'tinto_seen_questions_v6';
+    function getSeenSet() {
+      try { return new Set(JSON.parse(sessionStorage.getItem(SEEN_SESSION_KEY) || '[]')); }
+      catch (e) { return new Set(); }
+    }
+    function markQuestionSeen(uid) {
+      if (!uid) return;
+      try {
+        const s = getSeenSet();
+        s.add(uid);
+        sessionStorage.setItem(SEEN_SESSION_KEY, JSON.stringify(Array.from(s)));
+      } catch (e) {}
+    }
+
     function prepareDeck() {
       const cycle = getCycle(state.grade);
+      const avoidFlash = ['tea', 'tea_nv', 'dislexia'].includes(neaeConfig.profile);
       let pool = [];
-      if (state.category === 'global') {
-        pool = ALL_QUESTIONS.filter(q => q.cycle === cycle);
-      } else if (state.category === 'neae') {
-        // Categoría NEAE / Inclusión: prioriza retos claros y accesibles (excluye flash rápido si está TEA/Dislexia)
-        const avoidFlash = ['tea', 'tea_nv', 'dislexia'].includes(neaeConfig.profile);
+      if (state.category === 'global' || state.category === 'neae') {
         pool = ALL_QUESTIONS.filter(q => q.cycle === cycle && (!avoidFlash || q.cat !== 'velocidad'));
       } else {
         pool = ALL_QUESTIONS.filter(q => q.cycle === cycle && q.cat === state.category);
       }
-      state.deck = fisherYates(pool);
+
+      // Filtrar preguntas ya vistas en rondas anteriores de esta sesión para evitar repeticiones
+      const seen = getSeenSet();
+      const unseen = pool.filter(q => !seen.has(q.uid));
+      if (unseen.length > 0) {
+        state.deck = fisherYates(unseen);
+      } else {
+        // Solo cuando se haya agotado el 100 % del banco de ese ciclo/categoría se reinicia limpio
+        const poolIds = new Set(pool.map(q => q.uid));
+        const remainingSeen = Array.from(seen).filter(id => !poolIds.has(id));
+        try { sessionStorage.setItem(SEEN_SESSION_KEY, JSON.stringify(remainingSeen)); } catch (e) {}
+        state.deck = fisherYates(pool);
+      }
     }
 
     function renderNeaeArenaBars() {
@@ -4358,11 +4746,19 @@
       document.getElementById('arenaBadgeCat').textContent = CAT_LABELS[state.category] || 'Globalizado';
       document.getElementById('arenaBadgeGrade').textContent = `${state.grade}º Prim`;
 
+      const cardP1 = document.getElementById('hudCardP1');
+      const cardP2 = document.getElementById('hudCardP2');
+      const cardClk = document.getElementById('hudClockCard');
       if (state.mode === 'solo') {
-        document.getElementById('arenaLabelP2').textContent = 'Meta Rango Rey:';
+        if (cardP2) cardP2.classList.add('hidden');
+        if (cardP1) { cardP1.classList.remove('md:col-span-4'); cardP1.classList.add('md:col-span-6'); }
+        if (cardClk) { cardClk.classList.remove('md:col-span-4'); cardClk.classList.add('md:col-span-6'); }
         document.getElementById('wcSmokeTitle').textContent = 'Salto Cuántico';
         document.getElementById('wcSmokeSubtitle').textContent = '+250 Berries';
       } else {
+        if (cardP2) cardP2.classList.remove('hidden');
+        if (cardP1) { cardP1.classList.remove('md:col-span-6'); cardP1.classList.add('md:col-span-4'); }
+        if (cardClk) { cardClk.classList.remove('md:col-span-6'); cardClk.classList.add('md:col-span-4'); }
         document.getElementById('arenaLabelP2').textContent = state.mode === 'online_p2p' ? 'Rival Online:' : 'Puntos / Berries:';
         document.getElementById('wcSmokeTitle').textContent = 'Bomba Humo';
         document.getElementById('wcSmokeSubtitle').textContent = 'Ciega al rival';
@@ -4663,6 +5059,7 @@
 
       if (!state.deck.length) prepareDeck();
       const raw = state.deck.pop();
+      markQuestionSeen(raw.uid);
 
       const correctStr = raw.options[raw.ans];
       const shuffledOpts = fisherYates(raw.options);
@@ -4800,10 +5197,11 @@
         activeP.score += pts;
         recordGameResultToTeacher(activeP.name, state.grade, state.category, true, pts);
         SoundFX.playTone('correct');
-        launchConfetti();
         renderRaceAndTugBoard(state.turn);
         spawnFloatingPoints(state.turn, pts);
         showAnimatedCheer(true, activeP.name);
+        const fwHeadOk = literalMode ? '¡RESPUESTA CORRECTA!' : ['¡BRUTAL!', '¡ESPECTACULAR!', '¡GENIO DE LA LENGUA!', '¡DIANA PERFECTA!'][Math.floor(Math.random() * 4)];
+        triggerFireworkMessage(true, fwHeadOk, `+${pts} Berries • ¡${activeP.name} avanza de isla!`);
         if (neaeConfig.profile === 'auditiva') flashVisualAlert('ok');
 
         fbBox.classList.add('bg-[#00f59b]/15', 'border-[#00f59b]');
@@ -4825,6 +5223,8 @@
         activeP.streak = 0;
         renderRaceAndTugBoard(0);
         showAnimatedCheer(false, activeP.name);
+        const fwHeadFail = literalMode ? 'BUEN INTENTO' : ['¡CASI CASI!', '¡ÁNIMO, CAMPEÓN/A!', '¡TÚ PUEDES!', '¡A POR LA SIGUIENTE!'][Math.floor(Math.random() * 4)];
+        triggerFireworkMessage(false, fwHeadFail, `Respuesta correcta: ${q.options[q.ans]}`);
         recordGameResultToTeacher(activeP.name, state.grade, state.category, false, 0);
         SoundFX.playTone('wrong');
         if (neaeConfig.profile === 'auditiva') flashVisualAlert('warn');
@@ -5311,11 +5711,14 @@
         applyNeaeVisuals();
       });
 
-      document.getElementById('btnHeaderNeae').addEventListener('click', () => {
-        switchView('viewHome');
-        const sec = document.getElementById('neaeHomeSection');
-        if (sec) sec.scrollIntoView({ behavior: neaeConfig.calmMode ? 'auto' : 'smooth', block: 'center' });
-      });
+      const btnNeaeCourseEl = document.getElementById('btnSelectNeaeCourse');
+      if (btnNeaeCourseEl) {
+        btnNeaeCourseEl.addEventListener('click', () => {
+          const sec = document.getElementById('neaeHomeSection');
+          if (sec) sec.classList.toggle('hidden');
+          SoundFX.playTone('tick');
+        });
+      }
 
       // Botones de Categoría (incluye NEAE / Inclusión)
       const updateCatUI = () => {

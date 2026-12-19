@@ -21,10 +21,10 @@ El proyecto se fundamenta en el marco normativo vigente de la **Consejería de D
 
 ## 2. Objetivos del Proyecto
 
-1. **Mejorar la competencia en comunicación lingüística (`CCL`)** en los tres ciclos de Primaria trabajando de forma lúdica y sistemática la Gramática, Ortografía, Vocabulario, Comprensión Lectora y Velocidad Lectora (5,5 s) mediante un banco de **279 retos curriculares sin repetición** por sesión.
-2. **Transformar la Pizarra Digital Interactiva (PDI) y las tablets en espacios cooperativos vivos** a través de la modalidad simultánea en pantalla dividida **«Soga de las Letras»** (inspirada en *Soga Matemática*), la **Ruleta de aula por voz y texto** y la **Sala Online por código entre dispositivos**.
-3. **Garantizar la inclusión real bajo el Diseño Universal para el Aprendizaje (DUA)** eliminando barreras sensoriales, cognitivas, comunicativas y atencionales sin estigmatizar al alumnado.
-4. **Agilizar la evaluación formativa y criterial en Séneca** mediante un Cuaderno Docente 100 % local respetuoso con la normativa **RGPD / LOPDGDD**, más una **Diana de Autoevaluación (`CPSAA1`)** integrada tras cada partida.
+1. **Mejorar la competencia en comunicación lingüística (`CCL`)** en los tres ciclos de Primaria trabajando de forma lúdica y sistemática la Gramática, Ortografía RAE, Vocabulario, Comprensión Lectora y Velocidad Lectora (5,5 s) mediante un banco masivo de **1.662 retos curriculares únicos sin repetición** (`613` en 1.er Ciclo, `536` en 2.º Ciclo y `513` en 3.er Ciclo), ampliable con **Retos Propios del docente en formato JSON**.
+2. **Transformar la Pizarra Digital Interactiva (PDI) y las tablets en espacios cooperativos vivos** a través de la modalidad simultánea en pantalla dividida **«Soga de las Letras»** (con tensión musical dinámica), el **Torneo de Aula eliminatorio**, los **4 Escenarios de Huelva** (*Muelle del Tinto, Doñana, Sierra de Aracena y Marismas del Odiel*), la **Ruleta de aula por voz y texto**, los **Diplomas Oficiales en PNG** y la **Sala Online por código entre dispositivos**.
+3. **Garantizar la inclusión real bajo el Diseño Universal para el Aprendizaje (DUA)** con **5 subperfiles NEAE**, **Modo Calma**, **Alto Contraste**, texto escalable (`+12% / +22%`), **atajos de teclado (`1–4` / `A–D`)** y **Dificultad Adaptativa Automática** (apoyo de pista automática tras 2 fallos).
+4. **Agilizar la evaluación formativa y criterial en Séneca** mediante un Cuaderno Docente 100 % local respetuoso con **RGPD / LOPDGDD**, **Gráfica SVG de evolución histórica**, **pegado masivo de lista**, **Clase Demo 3ºA** para demostraciones del jurado, **QR 100 % offline ISO/IEC 18004** y **Diana de Autoevaluación (`CPSAA1`)** integrada tras cada partida.
 
 ---
 
@@ -54,6 +54,6 @@ La aplicación incorpora de forma nativa la codificación oficial de **Séneca (
 
 ## 5. Evaluación, Transferencia y Privacidad RGPD / LOPDGDD
 
-- **Registro automático y evaluación formativa:** cada respuesta se registra en el Cuaderno Docente junto a la autoevaluación del alumno/a (`🤩 / 🙂 / 💪`), permitiendo calificar los criterios Séneca (`IN`, `SU`, `BI`, `NT`, `SB`), calcular medias y exportar a **CSV (Excel)**, **JSON**, **PDF imprimible** y **Email**.
-- **Privacidad total de menores (RGPD / LOPDGDD):** arquitectura 100 % cliente sin base de datos remota, sin cuentas de alumnado, sin cookies de publicidad ni rastreo. Todos los datos residen exclusivamente en `localStorage` del dispositivo docente con botón de borrado inmediato.
-- **Sostenibilidad y transferibilidad:** aplicación web progresiva (**PWA**) instalable en cualquier Chromebook, iPad, tablet Android o PDI del centro, y descargable en un único archivo `.html` para uso sin conexión a internet.
+- **Registro automático, gráfica SVG y evaluación formativa:** cada respuesta se registra en el Cuaderno Docente junto a la **gráfica SVG de evolución histórica** y la autoevaluación del alumno/a (`🤩 / 🙂 / 💪`), permitiendo importar listas completas de una vez, calificar los criterios Séneca (`IN`, `SU`, `BI`, `NT`, `SB`), generar **Diplomas Oficiales PNG**, calcular medias y exportar a **CSV (Excel)**, **JSON**, **PDF imprimible** y **Email**.
+- **Privacidad total de menores (RGPD / LOPDGDD):** arquitectura 100 % cliente sin base de datos remota, sin cuentas de alumnado, sin cookies de publicidad ni APIs externas (incluso el código **QR de acceso** se genera 100 % offline en el navegador). Todos los datos residen exclusivamente en `localStorage` del dispositivo docente con botón de borrado inmediato.
+- **Sostenibilidad, transferibilidad y Licencia REA (`CC BY-NC-SA 4.0`):** Recurso Educativo Abierto bajo licencia **Creative Commons BY-NC-SA 4.0**, reutilizable y adaptable por cualquier centro público andaluz como **PWA instalable** o descargable en un único archivo `.html` sin conexión.

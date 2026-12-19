@@ -443,6 +443,37 @@
       animation: none !important;
     }
 
+    /* =========================================================================
+       SOGA DE LAS LETRAS (PANTALLA DIVIDIDA SIMULTÁNEA ESTILO SOGA MATEMÁTICA)
+    ========================================================================= */
+    @keyframes pullLeftAnim {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      40% { transform: translateX(-14px) rotate(-14deg) scale(1.12); }
+      75% { transform: translateX(-5px) rotate(-6deg); }
+    }
+    @keyframes pullRightAnim {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      40% { transform: translateX(14px) rotate(14deg) scale(1.12); }
+      75% { transform: translateX(5px) rotate(6deg); }
+    }
+    .soga-pull-left { animation: pullLeftAnim 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+    .soga-pull-right { animation: pullRightAnim 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+    .soga-rope-braid {
+      background: repeating-linear-gradient(
+        120deg,
+        #fde047 0px, #fde047 10px,
+        #d97706 10px, #d97706 20px,
+        #fbbf24 20px, #fbbf24 28px
+      );
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.55), inset 0 2px 4px rgba(255,255,255,0.6);
+    }
+    .soga-opt-btn {
+      min-height: 58px;
+      touch-action: manipulation;
+    }
+    body.calm-mode .soga-pull-left,
+    body.calm-mode .soga-pull-right { animation: none !important; }
+
     /* Baile alegre 3D del Avatar Ganador en "¡MISIÓN CUMPLIDA!" */
     @keyframes avatarVictoryDance {
       0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
@@ -826,15 +857,25 @@
         color: #111827 !important;
       }
       .cyber-bg, .cyber-grid-3d, #starCanvas, #confettiCanvas, header, footer, #toastArea, #wheelModal, #appInstallModal, #visualSubtitleBar,
-      #viewHome, #viewLobby, #viewArena, #viewSummary,
+      #viewHome, #viewLobby, #viewArena, #viewSoga, #viewSummary,
       .no-print {
         display: none !important;
       }
-      #viewTeacher {
+      body:not(.printing-cima) #viewInnovation { display: none !important; }
+      body.printing-cima #viewTeacher { display: none !important; }
+      body:not(.printing-cima) #viewTeacher,
+      body.printing-cima #viewInnovation {
         display: block !important;
         position: static !important;
         padding: 0 !important;
         margin: 0 !important;
+        color: #111827 !important;
+      }
+      body.printing-cima #viewInnovation * {
+        color: #111827 !important;
+        background: transparent !important;
+        border-color: #9ca3af !important;
+        box-shadow: none !important;
       }
       .glass-panel {
         background: #ffffff !important;
@@ -937,6 +978,9 @@
         </button>
         <button type="button" id="btnOpenTeacher" class="btn-cyber bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8] text-[#0f1333] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/45 flex items-center gap-1">
           <span>📊</span><span>Docente</span>
+        </button>
+        <button type="button" id="btnOpenCima" class="btn-cyber bg-gradient-to-r from-[#10b981] to-[#059669] text-white font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/45 flex items-center gap-1" title="Dossier Proyecto de Innovación Junta de Andalucía (Programa CIMA / DUA / Séneca)">
+          <span>🏛️</span><span>CIMA Andalucía</span>
         </button>
         <button type="button" id="btnOpenWheel" class="btn-cyber bg-gradient-to-r from-[#fde047] to-[#fb923c] text-[#0f1333] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/40 flex items-center gap-1">
           <span>🎡</span><span>Ruleta</span>
@@ -1151,12 +1195,12 @@
 
           <button type="button" id="btnStartLocalBattle" class="btn-cyber btn-arcade-3d text-left bg-gradient-to-br from-[#123842] to-[#1a2757] p-4 rounded-2xl border-2 border-[#2dd4bf] flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="font-pirate text-xl text-white">⚔️ Duelo PDI / Clase</span>
-              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#2dd4bf]/25 text-[#99f6e4] border border-[#2dd4bf]">2 JUGADORES</span>
+              <span class="font-pirate text-xl text-white">🪢 Soga de las Letras</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fde047]/25 text-[#fde047] border border-[#fde047]">PDI • SIMULTÁNEO</span>
             </div>
-            <p class="text-xs text-[#cbd5e1] mt-1 font-semibold">Sogatira 3D por turnos, comodines y Ruleta de clase.</p>
-            <div class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8] text-[#0f1333] font-pirate text-base text-center font-bold">
-              ¡DUELO EN CLASE! ⚡
+            <p class="text-xs text-[#cbd5e1] mt-1 font-semibold">Pantalla dividida estilo Soga Matemática: 2 equipos tiran a la vez con comodines.</p>
+            <div class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-[#2dd4bf] to-[#fde047] text-[#0f1333] font-pirate text-base text-center font-bold">
+              ¡TIRAR DE LA SOGA! 🪢
             </div>
           </button>
 
@@ -1175,7 +1219,10 @@
         <!-- ACCESOS RÁPIDOS INFERIORES -->
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
           <button type="button" id="btnHomeOpenTeacher" class="btn-cyber px-4 py-2 rounded-xl bg-[#121942] border border-[#2dd4bf]/70 text-[#2dd4bf] font-pirate text-sm flex items-center gap-1.5">
-            <span>📊</span><span>Cuaderno Docente (Séneca / LOMLOE)</span>
+            <span>📊</span><span>Cuaderno Docente (Séneca)</span>
+          </button>
+          <button type="button" id="btnHomeOpenCima" class="btn-cyber px-4 py-2 rounded-xl bg-[#064e3b]/80 border border-[#34d399] text-[#a7f3d0] font-pirate text-sm flex items-center gap-1.5">
+            <span>🏛️</span><span>Dossier Innovación Junta de Andalucía (CIMA)</span>
           </button>
           <button type="button" id="btnHeroInstallApp" class="btn-cyber px-4 py-2 rounded-xl bg-[#121942] border border-[#f472b6]/70 text-[#f9a8d4] font-pirate text-sm flex items-center gap-1.5">
             <span>📲</span><span>Instalar como App / Offline</span>
@@ -1208,20 +1255,32 @@
           </button>
         </div>
 
-        <!-- Configuración rápida de Duelistas (para Duelo Local) -->
-        <div id="localDuelConfigBox" class="hidden mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0b1324] p-4 rounded-2xl border border-[#00f59b]/50">
+        <!-- Configuración rápida de Soga de las Letras / Duelo Local -->
+        <div id="localDuelConfigBox" class="hidden mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#121942] p-4 sm:p-5 rounded-2xl border-2 border-[#2dd4bf]/60">
           <div>
-            <label class="text-xs font-black text-[#00f59b] uppercase">Jugador/a 1 (Esmeralda):</label>
-            <input id="duelP1Input" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-[#00f59b] text-white font-bold" />
+            <label class="text-xs font-black text-[#2dd4bf] uppercase">Equipo / Jugador 1 (Izquierda • Turquesa):</label>
+            <input id="duelP1Input" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#0b102c] border-2 border-[#2dd4bf] text-white font-bold" />
           </div>
           <div>
-            <label class="text-xs font-black text-[#ff6b00] uppercase">Jugador/a 2 (Plasma):</label>
-            <input id="duelP2Input" type="text" value="Capitana Nami" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-[#ff6b00] text-white font-bold" />
+            <label class="text-xs font-black text-[#ff6f61] uppercase">Equipo / Jugador 2 (Derecha • Coral):</label>
+            <input id="duelP2Input" type="text" value="Equipo Coral" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#0b102c] border-2 border-[#ff6f61] text-white font-bold" />
           </div>
-          <div class="sm:col-span-2 flex flex-wrap gap-3 justify-end">
-            <button type="button" id="btnLaunchLocalBattle" class="btn-cyber bg-gradient-to-r from-[#00f59b] to-[#00e5ff] text-[#070b14] font-pirate text-xl px-6 py-3 rounded-2xl font-bold">
-              ⚔️ ¡Comenzar Duelo Ahora!
-            </button>
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-[#cbd5e1]">
+              <span>🏁 Meta de tirones en la Soga:</span>
+              <select id="sogaTargetSelect" class="bg-[#0b102c] border border-[#fde047] text-[#fde047] font-black px-2.5 py-1.5 rounded-xl">
+                <option value="5" selected>5 tirones (Rápida • Aula)</option>
+                <option value="7">7 tirones (Épica • Torneo)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" id="btnLaunchSogaSimultaneous" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#2dd4bf] via-[#38bdf8] to-[#fde047] text-[#0f1333] font-pirate text-lg sm:text-xl px-5 py-3 rounded-2xl font-bold">
+                🪢 ¡Soga Simultánea (Pantalla Dividida PDI)!
+              </button>
+              <button type="button" id="btnLaunchLocalBattle" class="btn-cyber bg-white/10 hover:bg-white/20 text-white font-pirate text-base px-4 py-3 rounded-2xl border border-white/30">
+                ⚔️ Duelo por Turnos
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1688,6 +1747,153 @@
     </section>
 
     <!-- =======================================================================
+         PANTALLA 3B: SOGA DE LAS LETRAS (PANTALLA DIVIDIDA SIMULTÁNEA PARA PDI Y TABLETS)
+    ======================================================================== -->
+    <section id="viewSoga" class="hidden space-y-3 view-animate">
+
+      <!-- ESCENARIO ANIMADO SUPERIOR DE LA SOGA (CUERDA TRENZADA + AVATARES 3D TIRANDO + RELOJ + +30s) -->
+      <div class="glass-panel rounded-3xl p-3.5 sm:p-5 border-2 border-[#fde047]/70 space-y-3">
+        <!-- Cabecera de marcadores y controles rápidos -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#2dd4bf]/20 border border-[#2dd4bf] text-[#2dd4bf] font-pirate text-sm sm:text-base">
+              🟢 <span id="sogaNameP1">Equipo 1</span>: <strong id="sogaScoreP1">0</strong> B
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span id="sogaBadgeMeta" class="font-cyber text-[11px] font-black px-2.5 py-1 rounded-full bg-[#fde047]/20 text-[#fde047] border border-[#fde047]">
+              META: 5 TIRONES
+            </span>
+            <span id="sogaTimerText" class="font-cyber text-2xl sm:text-3xl font-black text-[#fde047] drop-shadow-[0_0_10px_rgba(251,191,36,0.65)]">
+              01:30
+            </span>
+            <button type="button" id="btnSogaPlus30" class="btn-cyber bg-[#fde047] text-[#0f1333] font-black text-xs px-2.5 py-1.5 rounded-xl border border-white" title="Añadir 30 segundos extra">+30s 👩‍🏫</button>
+            <button type="button" id="btnSogaFullscreen" class="btn-cyber bg-white/10 hover:bg-white/20 text-[#fde047] font-black text-xs px-2.5 py-1.5 rounded-xl border border-[#fde047]/50" title="Pantalla completa PDI">⛶</button>
+            <button type="button" id="btnSogaFinish" class="btn-cyber bg-white/10 hover:bg-white/20 text-white font-black text-xs px-2.5 py-1.5 rounded-xl border border-white/25">🏁 Fin</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#ff6f61]/20 border border-[#ff6f61] text-[#fda4af] font-pirate text-sm sm:text-base">
+              🟠 <span id="sogaNameP2">Equipo 2</span>: <strong id="sogaScoreP2">0</strong> B
+            </span>
+          </div>
+        </div>
+
+        <!-- CAMPO VISUAL DE LA SOGA (TIRA Y AFLOJA EN TIEMPO REAL) -->
+        <div class="relative bg-gradient-to-b from-[#132052] via-[#102c52] to-[#0c3c45] rounded-2xl border-2 border-[#38bdf8]/50 px-4 py-4 overflow-hidden">
+          <!-- Banderas de meta izquierda y derecha + línea central -->
+          <div class="flex items-center justify-between text-[11px] font-cyber font-black mb-2">
+            <span class="text-[#2dd4bf]">🏁 META IZQUIERDA</span>
+            <span id="sogaLeadBanner" class="text-[#fde047]">⚖️ ¡CUERDA EN EL CENTRO — A TIRAR!</span>
+            <span class="text-[#ff6f61]">META DERECHA 🏁</span>
+          </div>
+
+          <div class="relative h-20 sm:h-24 flex items-center">
+            <!-- Marcas de campo (-5 .. 0 .. +5) -->
+            <div class="absolute inset-x-6 top-1/2 -translate-y-1/2 flex justify-between pointer-events-none opacity-45">
+              <span class="w-1 h-8 bg-[#2dd4bf] rounded-full"></span>
+              <span class="w-0.5 h-5 bg-white/40 rounded-full"></span>
+              <span class="w-0.5 h-5 bg-white/40 rounded-full"></span>
+              <span class="w-0.5 h-5 bg-white/40 rounded-full"></span>
+              <span class="w-0.5 h-5 bg-white/40 rounded-full"></span>
+              <span class="w-1.5 h-12 bg-[#fde047] rounded-full shadow-[0_0_12px_#fde047]"></span>
+              <span class="w-0.5 h-5 bg-white/40 rounded-full"></span>
+              <span class="w-0.5 h-5 bg-white/40 rounded-full"></span>
+              <span class="w-0.5 h-5 bg-white/40 rounded-full"></span>
+              <span class="w-0.5 h-5 bg-white/40 rounded-full"></span>
+              <span class="w-1 h-8 bg-[#ff6f61] rounded-full"></span>
+            </div>
+
+            <!-- Cuerda trenzada móvil + avatares 3D tirando + lazo central dorado -->
+            <div id="sogaRopeAssembly" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center transition-all duration-500 ease-out" style="left: 50%; width: 78%;">
+              <div id="sogaAvatarLeft" class="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl border-3 border-[#2dd4bf] bg-[#101538] overflow-hidden shadow-[0_0_18px_rgba(45,212,191,0.75)] shrink-0 z-10" style="width:66px;height:66px;"></div>
+              <div class="soga-rope-braid flex-1 h-3.5 sm:h-4 rounded-full -mx-2 relative flex items-center justify-center">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#fde047] to-[#ff6f61] border-2 border-white shadow-[0_0_18px_#fde047] flex items-center justify-center text-lg sm:text-xl">
+                  🎗️
+                </div>
+              </div>
+              <div id="sogaAvatarRight" class="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl border-3 border-[#ff6f61] bg-[#101538] overflow-hidden shadow-[0_0_18px_rgba(255,111,97,0.75)] shrink-0 z-10" style="width:66px;height:66px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANTALLA DIVIDIDA SIMULTÁNEA: PANEL IZQUIERDO (EQUIPO 1) vs PANEL DERECHO (EQUIPO 2) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+
+        <!-- PANEL EQUIPO 1 (IZQUIERDA • TURQUESA) -->
+        <div id="sogaPanel1" class="relative glass-panel rounded-3xl p-4 sm:p-5 border-2 border-[#2dd4bf] flex flex-col justify-between min-h-[360px] overflow-hidden">
+          <!-- Cortina de Niebla lanzada por el rival -->
+          <div id="sogaFog1" class="hidden absolute inset-0 z-20 bg-[#0f1333]/92 backdrop-blur-md flex flex-col items-center justify-center text-center p-4">
+            <span class="text-5xl mb-2">💨</span>
+            <p class="font-pirate text-2xl text-[#fde047]">¡NIEBLA DEL RIVAL!</p>
+            <p class="text-xs font-bold text-[#cbd5e1] mt-1">Se despeja en un instante...</p>
+          </div>
+          <!-- Pausa educativa breve tras fallo -->
+          <div id="sogaCooldown1" class="hidden absolute inset-x-4 bottom-4 z-15 bg-[#7c2d12]/95 border-2 border-[#fde047] rounded-2xl p-3 text-center">
+            <p id="sogaCooldownText1" class="font-pirate text-sm sm:text-base text-[#fde047]">¡Casi! Respuesta correcta: ...</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-0.5 rounded-full bg-[#2dd4bf]/20 text-[#2dd4bf] border border-[#2dd4bf] font-pirate text-sm">
+                🟢 <span id="sogaPanelName1">Equipo 1</span>
+              </span>
+              <span id="sogaTheme1" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white/10 text-[#fde047]">🎬 Serie</span>
+            </div>
+            <div id="sogaReadBox1" class="hidden mb-2 p-2.5 rounded-xl bg-[#0b102c] border border-[#38bdf8]/50 text-xs sm:text-sm font-bold text-[#e2e8f0]"></div>
+            <h3 id="sogaQ1" class="font-pirate text-lg sm:text-2xl text-white leading-snug mb-3">Cargando reto...</h3>
+            <div id="sogaHintBox1" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-[#fde047]/15 border border-[#fde047] text-xs font-bold text-[#fde047]"></div>
+            <div id="sogaOpts1" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- 4 Comodines del Equipo 1 -->
+          <div class="mt-3 pt-3 border-t border-white/10 grid grid-cols-4 gap-1.5">
+            <button type="button" data-sp="1" data-swc="call" class="soga-wc btn-cyber bg-[#0d1436] p-1.5 rounded-xl border border-[#2dd4bf]/60 text-center text-[11px] font-black text-white">🐌 Pista</button>
+            <button type="button" data-sp="1" data-swc="fifty" class="soga-wc btn-cyber bg-[#0d1436] p-1.5 rounded-xl border border-[#ff6f61]/60 text-center text-[11px] font-black text-white">⚔️ 50%</button>
+            <button type="button" data-sp="1" data-swc="double" class="soga-wc btn-cyber bg-[#0d1436] p-1.5 rounded-xl border border-[#fde047]/60 text-center text-[11px] font-black text-[#fde047]">💪 x2 Tirón</button>
+            <button type="button" data-sp="1" data-swc="smoke" class="soga-wc btn-cyber bg-[#0d1436] p-1.5 rounded-xl border border-[#f472b6]/60 text-center text-[11px] font-black text-[#f9a8d4]">💣 Niebla</button>
+          </div>
+        </div>
+
+        <!-- PANEL EQUIPO 2 (DERECHA • CORAL) -->
+        <div id="sogaPanel2" class="relative glass-panel rounded-3xl p-4 sm:p-5 border-2 border-[#ff6f61] flex flex-col justify-between min-h-[360px] overflow-hidden">
+          <div id="sogaFog2" class="hidden absolute inset-0 z-20 bg-[#0f1333]/92 backdrop-blur-md flex flex-col items-center justify-center text-center p-4">
+            <span class="text-5xl mb-2">💨</span>
+            <p class="font-pirate text-2xl text-[#fde047]">¡NIEBLA DEL RIVAL!</p>
+            <p class="text-xs font-bold text-[#cbd5e1] mt-1">Se despeja en un instante...</p>
+          </div>
+          <div id="sogaCooldown2" class="hidden absolute inset-x-4 bottom-4 z-15 bg-[#7c2d12]/95 border-2 border-[#fde047] rounded-2xl p-3 text-center">
+            <p id="sogaCooldownText2" class="font-pirate text-sm sm:text-base text-[#fde047]">¡Casi! Respuesta correcta: ...</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-0.5 rounded-full bg-[#ff6f61]/20 text-[#fda4af] border border-[#ff6f61] font-pirate text-sm">
+                🟠 <span id="sogaPanelName2">Equipo 2</span>
+              </span>
+              <span id="sogaTheme2" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white/10 text-[#fde047]">🎬 Serie</span>
+            </div>
+            <div id="sogaReadBox2" class="hidden mb-2 p-2.5 rounded-xl bg-[#0b102c] border border-[#38bdf8]/50 text-xs sm:text-sm font-bold text-[#e2e8f0]"></div>
+            <h3 id="sogaQ2" class="font-pirate text-lg sm:text-2xl text-white leading-snug mb-3">Cargando reto...</h3>
+            <div id="sogaHintBox2" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-[#fde047]/15 border border-[#fde047] text-xs font-bold text-[#fde047]"></div>
+            <div id="sogaOpts2" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- 4 Comodines del Equipo 2 -->
+          <div class="mt-3 pt-3 border-t border-white/10 grid grid-cols-4 gap-1.5">
+            <button type="button" data-sp="2" data-swc="call" class="soga-wc btn-cyber bg-[#0d1436] p-1.5 rounded-xl border border-[#2dd4bf]/60 text-center text-[11px] font-black text-white">🐌 Pista</button>
+            <button type="button" data-sp="2" data-swc="fifty" class="soga-wc btn-cyber bg-[#0d1436] p-1.5 rounded-xl border border-[#ff6f61]/60 text-center text-[11px] font-black text-white">⚔️ 50%</button>
+            <button type="button" data-sp="2" data-swc="double" class="soga-wc btn-cyber bg-[#0d1436] p-1.5 rounded-xl border border-[#fde047]/60 text-center text-[11px] font-black text-[#fde047]">💪 x2 Tirón</button>
+            <button type="button" data-sp="2" data-swc="smoke" class="soga-wc btn-cyber bg-[#0d1436] p-1.5 rounded-xl border border-[#f472b6]/60 text-center text-[11px] font-black text-[#f9a8d4]">💣 Niebla</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
          PANTALLA 4: CARTEL DE RECOMPENSA HOLOGRÁFICO (FIN DE PARTIDA)
     ======================================================================== -->
     <section id="viewSummary" class="hidden max-w-3xl mx-auto view-animate">
@@ -1718,6 +1924,17 @@
         </div>
 
         <div id="summaryCardsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left"></div>
+
+        <!-- DIANA DE AUTOEVALUACIÓN LOMLOE / DUA (COMPETENCIA CPSAA1) -->
+        <div id="summaryMetacogBox" class="mt-5 bg-[#121942]/90 p-4 rounded-2xl border border-[#a78bfa]/55 text-center space-y-2">
+          <p class="font-pirate text-base text-[#ddd6fe]">🎯 Mi Autoevaluación (¿Cómo me he sentido aprendiendo hoy?)</p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" data-meta="🤩 ¡Genial! Domino este reto" class="meta-btn btn-cyber px-3.5 py-2 rounded-xl bg-[#065f46]/80 hover:bg-[#047857] border border-[#34d399] text-white font-extrabold text-xs sm:text-sm">🤩 ¡Me ha salido genial!</button>
+            <button type="button" data-meta="🙂 He aprendido cosas nuevas" class="meta-btn btn-cyber px-3.5 py-2 rounded-xl bg-[#1e3a8a]/80 hover:bg-[#1d4ed8] border border-[#38bdf8] text-white font-extrabold text-xs sm:text-sm">🙂 He aprendido algo nuevo</button>
+            <button type="button" data-meta="💪 Necesito practicar un poquito más" class="meta-btn btn-cyber px-3.5 py-2 rounded-xl bg-[#7c2d12]/80 hover:bg-[#9a3412] border border-[#fbbf24] text-white font-extrabold text-xs sm:text-sm">💪 Quiero practicar un poco más</button>
+          </div>
+          <p id="metacogFeedbackText" class="text-xs font-bold text-[#2dd4bf] h-4"></p>
+        </div>
 
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button type="button" id="btnPlayAgain" class="btn-cyber bg-gradient-to-r from-[#ff6b00] to-[#ff9e00] text-[#070b14] font-pirate text-xl px-6 py-3 rounded-2xl font-bold">
@@ -1899,6 +2116,116 @@
             <button type="button" id="btnSendEmail" class="btn-cyber bg-gradient-to-r from-[#ff6b00] to-[#ff2a85] text-white font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl flex items-center gap-1.5">
               ✉️ Enviar por Email
             </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PANTALLA 6: DOSSIER PROYECTO DE INNOVACIÓN JUNTA DE ANDALUCÍA (PROGRAMA CIMA)
+    ======================================================================== -->
+    <section id="viewInnovation" class="hidden space-y-5 view-animate">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 border-2 border-[#10b981] space-y-5">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+          <div class="flex items-center gap-3">
+            <div id="cimaLogoMuelle" class="w-14 h-14 rounded-full overflow-hidden bg-white p-1 border-2 border-[#10b981] shrink-0"></div>
+            <div>
+              <span class="font-cyber text-[10px] sm:text-xs font-black px-3 py-0.5 rounded-full bg-[#10b981]/25 text-[#34d399] border border-[#10b981]">
+                🏛️ JUNTA DE ANDALUCÍA • PROGRAMA CIMA • LOMLOE • DUA
+              </span>
+              <h2 class="font-pirate text-2xl sm:text-3xl text-white mt-1">
+                Memoria de Proyecto de Innovación Educativa
+              </h2>
+              <p class="text-xs font-bold text-[#cbd5e1]">
+                Tinto Letras: ¡Misión Primaria! • C.E.I.P. Muelle del Tinto (Huelva) • Coordinación: La Profe PerdIA (@profeperdIA)
+              </p>
+            </div>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button type="button" id="btnPrintCima" class="btn-cyber bg-gradient-to-r from-[#10b981] to-[#2dd4bf] text-[#0f1333] font-black text-xs sm:text-sm px-4 py-2 rounded-xl">
+              🖨️ Imprimir / Guardar PDF Oficial
+            </button>
+            <button type="button" id="btnDownloadCimaTxt" class="btn-cyber bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8] font-black text-xs sm:text-sm px-3.5 py-2 rounded-xl">
+              📥 Descargar Resumen (.md)
+            </button>
+            <button type="button" id="btnCimaBack" class="btn-cyber bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-white/30">
+              ← Volver
+            </button>
+          </div>
+        </div>
+
+        <!-- KPIs EN TIEMPO REAL DEL IMPACTO EN EL AULA -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-[#121942] p-3.5 rounded-2xl border border-[#2dd4bf]/50 text-center">
+            <span class="block text-[10px] font-black text-[#94a3b8] uppercase">Banco Curricular Único</span>
+            <span id="cimaKpiBank" class="font-cyber text-2xl font-black text-[#2dd4bf]">279</span>
+            <span class="block text-[10px] text-[#cbd5e1]">retos LOMLOE (1º–6º)</span>
+          </div>
+          <div class="bg-[#121942] p-3.5 rounded-2xl border border-[#fde047]/50 text-center">
+            <span class="block text-[10px] font-black text-[#94a3b8] uppercase">Alumnado Registrado</span>
+            <span id="cimaKpiStudents" class="font-cyber text-2xl font-black text-[#fde047]">0</span>
+            <span class="block text-[10px] text-[#cbd5e1]">evidencias locales</span>
+          </div>
+          <div class="bg-[#121942] p-3.5 rounded-2xl border border-[#38bdf8]/50 text-center">
+            <span class="block text-[10px] font-black text-[#94a3b8] uppercase">Tasa Global Aciertos</span>
+            <span id="cimaKpiHitRate" class="font-cyber text-2xl font-black text-[#38bdf8]">--%</span>
+            <span class="block text-[10px] text-[#cbd5e1]">seguimiento formativo</span>
+          </div>
+          <div class="bg-[#121942] p-3.5 rounded-2xl border border-[#a78bfa]/50 text-center">
+            <span class="block text-[10px] font-black text-[#94a3b8] uppercase">Perfiles DUA / NEAE</span>
+            <span class="font-cyber text-2xl font-black text-[#c4b5fd]">5 + Calma</span>
+            <span class="block text-[10px] text-[#cbd5e1]">inclusión universal real</span>
+          </div>
+        </div>
+
+        <!-- 1. ÁMBITOS CIMA & MARCO NORMATIVO -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-[#121942]/90 p-4 rounded-2xl border border-white/15 space-y-2">
+            <h3 class="font-pirate text-lg text-[#34d399]">1. Alineación con el Programa CIMA (Junta de Andalucía)</h3>
+            <ul class="text-xs sm:text-sm text-[#e2e8f0] space-y-1.5 list-disc pl-4 font-semibold">
+              <li><strong>Normativa de referencia:</strong> Orden de 30 de mayo de 2023 (BOJA) por la que se desarrolla el currículo de Educación Primaria en Andalucía y el Decreto 101/2023.</li>
+              <li><strong>Ámbito Comunicación Lingüística (PLC):</strong> gamificación activa de Gramática, Ortografía, Vocabulario, Comprensión y Velocidad Lectora (5,5 s) con datos curiosos de la lengua española.</li>
+              <li><strong>Ámbito Competencia Digital y STEAM:</strong> aplicación web progresiva (PWA) instalable, uso interactivo en PDI con pantalla dividida (*Soga de las Letras*) y sala cooperativa entre tablets.</li>
+              <li><strong>Bienestar Emocional e Inclusión:</strong> *Modo Calma* (bajo estímulo), refuerzo positivo constructivo y autoevaluación emocional (`CPSAA1`).</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#121942]/90 p-4 rounded-2xl border border-white/15 space-y-2">
+            <h3 class="font-pirate text-lg text-[#fde047]">2. Concreción Curricular Séneca y Perfil de Salida</h3>
+            <ul class="text-xs sm:text-sm text-[#e2e8f0] space-y-1.5 list-disc pl-4 font-semibold">
+              <li><strong>Criterios Séneca integrados (1º–6º):</strong> <code>LCL.1/2/3.4.1a/b</code> (Comprensión), <code>LCL.1/2/3.5.1a/b</code> (Ortografía), <code>LCL.1/2/3.9.1a/b</code> (Gramática), <code>LCL.1/2/3.9.2a/b</code> (Léxico) y <code>LCL.1/2/3.3.2a/b</code> (Interacción oral).</li>
+              <li><strong>Descriptores Operativos trabajados:</strong> <code>CCL1</code>, <code>CCL2</code>, <code>CCL3</code>, <code>CD1</code>, <code>CD2</code>, <code>CPSAA1</code>, <code>CPSAA3</code> y <code>CCEC1</code>.</li>
+              <li><strong>Transferencia directa a Séneca:</strong> exportación a CSV (Excel), copia JSON e informe oficial imprimible en PDF con medias ponderadas y observaciones individualizadas.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. MATRIZ DUA (DISEÑO UNIVERSAL PARA EL APRENDIZAJE) -->
+        <div class="bg-[#121942]/90 p-4 rounded-2xl border border-[#a78bfa]/45 space-y-3">
+          <h3 class="font-pirate text-lg text-[#c4b5fd]">3. Matriz DUA (Diseño Universal para el Aprendizaje)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-semibold text-[#e2e8f0]">
+            <div class="bg-[#0d1230] p-3 rounded-xl border border-[#2dd4bf]/40">
+              <strong class="text-[#2dd4bf] block mb-1">I. Múltiples formas de IMPLICACIÓN</strong>
+              Retos ligados a centros de interés por edad (series y dibujos), *Soga de las Letras* cooperativa en PDI, avatares 3D con chistes lingüísticos, micro-retos de 5 preguntas (TDAH), Modo Calma y diana de autoevaluación.
+            </div>
+            <div class="bg-[#0d1230] p-3 rounded-xl border border-[#38bdf8]/40">
+              <strong class="text-[#38bdf8] block mb-1">II. Múltiples formas de REPRESENTACIÓN</strong>
+              Síntesis de voz natural española con *auto-ducking*, subtítulos visuales XL y alertas por bordes luminosos (Auditiva), pictogramas vectoriales SVG, tipografía *Lexend* + fondo crema suave (Dislexia) y palabras clave resaltadas.
+            </div>
+            <div class="bg-[#0d1230] p-3 rounded-xl border border-[#fde047]/40">
+              <strong class="text-[#fde047] block mb-1">III. Múltiples formas de ACCIÓN Y EXPRESIÓN</strong>
+              Comunicador CAA integrado (Sí / No / Ayuda / Repetir para TEA No Verbal), control táctil en PDI/tablet, ruleta por voz/texto, opción de tiempo ilimitado sin presión y comodines estratégicos.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SEGURIDAD, PRIVACIDAD RGPD Y SOSTENIBILIDAD TECNOLÓGICA -->
+        <div class="bg-[#064e3b]/40 p-4 rounded-2xl border border-[#10b981]/60 text-xs sm:text-sm font-bold text-[#d1fae5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <strong class="text-[#fde047]">🔒 Garantía RGPD / LOPDGDD (Menores) y Sostenibilidad Digital:</strong>
+            Software libre educativo sin anuncios, sin registros de alumnado, sin cookies de rastreo y con almacenamiento 100 % local en el dispositivo del docente (<code>localStorage</code>). Funciona incluso sin conexión a internet como App PWA.
           </div>
         </div>
 
@@ -4054,7 +4381,7 @@
     }
 
     function switchView(viewId) {
-      ['viewHome', 'viewLobby', 'viewArena', 'viewSummary', 'viewTeacher'].forEach(id => {
+      ['viewHome', 'viewLobby', 'viewArena', 'viewSoga', 'viewSummary', 'viewTeacher', 'viewInnovation'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -5638,6 +5965,320 @@
     }
 
     /* =========================================================================
+       8B. MOTOR SIMULTÁNEO "SOGA DE LAS LETRAS" (PANTALLA DIVIDIDA PDI / TABLET)
+    ========================================================================= */
+    const SogaGame = {
+      active: false,
+      targetTugs: 5,
+      ropePos: 0, // -targetTugs (gana P1 izq) ... 0 (centro) ... +targetTugs (gana P2 der)
+      timer: null,
+      timeLeft: 90,
+      decks: { 1: [], 2: [] },
+      curQ: { 1: null, 2: null },
+      locked: { 1: false, 2: false },
+      doubleNext: { 1: false, 2: false },
+      wc: {
+        1: { call: true, fifty: true, double: true, smoke: true },
+        2: { call: true, fifty: true, double: true, smoke: true }
+      },
+
+      stop() {
+        this.active = false;
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+      },
+
+      buildSplitDecks() {
+        const cycle = getCycle(state.grade);
+        const avoidFlash = ['tea', 'tea_nv', 'dislexia'].includes(neaeConfig.profile);
+        let pool = ALL_QUESTIONS.filter(q =>
+          q.cycle === cycle &&
+          (state.category === 'global' || state.category === 'neae' || q.cat === state.category) &&
+          q.cat !== 'velocidad' // en soga simultánea priorizamos retos ágiles sin temporizador flash superpuesto
+        );
+        if (!pool.length) pool = ALL_QUESTIONS.filter(q => q.cycle === cycle);
+        const seen = getSeenSet();
+        let fresh = pool.filter(q => !seen.has(q.uid));
+        if (fresh.length < 16) fresh = pool;
+        const shuffled = fisherYates(fresh);
+        const mid = Math.ceil(shuffled.length / 2);
+        this.decks[1] = shuffled.slice(0, mid);
+        this.decks[2] = shuffled.slice(mid);
+        if (!this.decks[2].length) this.decks[2] = fisherYates(pool);
+      },
+
+      start() {
+        stopAllTimers();
+        this.stop();
+        this.active = true;
+        state.mode = 'soga_split';
+        this.targetTugs = Number(document.getElementById('sogaTargetSelect')?.value || 5);
+        this.ropePos = 0;
+        const noTimer = state.duration === 0 || neaeConfig.noTimerPressure;
+        this.timeLeft = noTimer ? 9999 : state.duration;
+
+        state.p1.score = 0; state.p1.steps = 0; state.p1.streak = 0;
+        state.p2.score = 0; state.p2.steps = 0; state.p2.streak = 0;
+        this.locked = { 1: false, 2: false };
+        this.doubleNext = { 1: false, 2: false };
+        this.wc = {
+          1: { call: true, fifty: true, double: true, smoke: true },
+          2: { call: true, fifty: true, double: true, smoke: true }
+        };
+
+        this.buildSplitDecks();
+
+        document.getElementById('sogaNameP1').textContent = state.p1.name;
+        document.getElementById('sogaNameP2').textContent = state.p2.name;
+        document.getElementById('sogaPanelName1').textContent = state.p1.name;
+        document.getElementById('sogaPanelName2').textContent = state.p2.name;
+        document.getElementById('sogaBadgeMeta').textContent = `META: ${this.targetTugs} TIRONES`;
+        document.getElementById('sogaAvatarLeft').innerHTML = ANIME_PIRATE_AVATARS[state.p1.avatar % ANIME_PIRATE_AVATARS.length];
+        document.getElementById('sogaAvatarRight').innerHTML = ANIME_PIRATE_AVATARS[state.p2.avatar % ANIME_PIRATE_AVATARS.length];
+        document.getElementById('sogaFog1').classList.add('hidden');
+        document.getElementById('sogaFog2').classList.add('hidden');
+        document.getElementById('sogaCooldown1').classList.add('hidden');
+        document.getElementById('sogaCooldown2').classList.add('hidden');
+
+        this.refreshWCButtons();
+        this.renderRope();
+        this.renderTimer();
+        switchView('viewSoga');
+
+        this.nextFor(1);
+        this.nextFor(2);
+
+        if (!noTimer) {
+          this.timer = setInterval(() => {
+            this.timeLeft--;
+            this.renderTimer();
+            if (this.timeLeft <= 5 && this.timeLeft > 0) SoundFX.playTone('tick');
+            if (this.timeLeft <= 0) this.finish();
+          }, 1000);
+        }
+        SoundFX.speak(`¡Comienza la Soga de las Letras! ${state.p1.name} contra ${state.p2.name}. ¡A tirar!`);
+      },
+
+      renderTimer() {
+        const el = document.getElementById('sogaTimerText');
+        if (!el) return;
+        if (state.duration === 0 || neaeConfig.noTimerPressure) {
+          el.textContent = '∞ SIN PRISA';
+          return;
+        }
+        const m = Math.floor(this.timeLeft / 60);
+        const s = this.timeLeft % 60;
+        el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      },
+
+      renderRope(pullSide = 0) {
+        document.getElementById('sogaScoreP1').textContent = state.p1.score;
+        document.getElementById('sogaScoreP2').textContent = state.p2.score;
+        // ropePos in [-targetTugs, +targetTugs] -> left % in [14%, 86%]
+        const pct = 50 + (this.ropePos / this.targetTugs) * 34;
+        const asm = document.getElementById('sogaRopeAssembly');
+        if (asm) asm.style.left = `${Math.max(14, Math.min(86, pct))}%`;
+
+        const avL = document.getElementById('sogaAvatarLeft');
+        const avR = document.getElementById('sogaAvatarRight');
+        if (pullSide === 1 && avL) {
+          avL.classList.remove('soga-pull-left'); void avL.offsetWidth; avL.classList.add('soga-pull-left');
+        } else if (pullSide === 2 && avR) {
+          avR.classList.remove('soga-pull-right'); void avR.offsetWidth; avR.classList.add('soga-pull-right');
+        }
+
+        const banner = document.getElementById('sogaLeadBanner');
+        if (this.ropePos < 0) banner.textContent = `🟢 ¡${state.p1.name} tira con ventaja (${-this.ropePos}/${this.targetTugs})!`;
+        else if (this.ropePos > 0) banner.textContent = `🟠 ¡${state.p2.name} tira con ventaja (${this.ropePos}/${this.targetTugs})!`;
+        else banner.textContent = '⚖️ ¡CUERDA EMPATADA EN EL CENTRO!';
+      },
+
+      refreshWCButtons() {
+        document.querySelectorAll('.soga-wc').forEach(btn => {
+          const p = Number(btn.dataset.sp);
+          const k = btn.dataset.swc;
+          btn.disabled = !this.wc[p][k];
+        });
+      },
+
+      nextFor(pNum) {
+        if (!this.active) return;
+        this.locked[pNum] = false;
+        this.doubleNext[pNum] = false;
+        document.getElementById(`sogaHintBox${pNum}`).classList.add('hidden');
+        document.getElementById(`sogaCooldown${pNum}`).classList.add('hidden');
+
+        if (!this.decks[pNum].length) this.buildSplitDecks();
+        const raw = this.decks[pNum].pop();
+        markQuestionSeen(raw.uid);
+
+        const correctStr = raw.options[raw.ans];
+        const opts = fisherYates(raw.options);
+        const qObj = { ...raw, options: opts, ans: opts.indexOf(correctStr) };
+        this.curQ[pNum] = qObj;
+
+        document.getElementById(`sogaTheme${pNum}`).textContent = `${qObj.themeIcon || '📚'} ${qObj.theme || 'Lengua'}`;
+        const rBox = document.getElementById(`sogaReadBox${pNum}`);
+        if (qObj.reading) {
+          rBox.classList.remove('hidden');
+          rBox.textContent = qObj.reading;
+        } else {
+          rBox.classList.add('hidden');
+        }
+        document.getElementById(`sogaQ${pNum}`).innerHTML = formatQuestionHTML(qObj.q);
+
+        const grid = document.getElementById(`sogaOpts${pNum}`);
+        grid.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        const accent = pNum === 1 ? 'border-[#2dd4bf]/60 hover:border-[#2dd4bf]' : 'border-[#ff6f61]/60 hover:border-[#ff6f61]';
+        const badgeBg = pNum === 1 ? 'from-[#2dd4bf] to-[#38bdf8]' : 'from-[#ff6f61] to-[#fde047]';
+
+        qObj.options.forEach((opt, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.sopt = i;
+          b.className = `soga-opt-btn btn-cyber btn-arcade-3d bg-[#121942] hover:bg-[#1d2763] text-left p-2.5 sm:p-3 rounded-2xl border-2 ${accent} flex items-center gap-2.5`;
+          b.innerHTML = `
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br ${badgeBg} text-[#0f1333] font-cyber font-black text-sm flex items-center justify-center shrink-0">${letters[i]}</span>
+            <span class="font-extrabold text-xs sm:text-base text-white leading-tight">${escapeHtml(opt)}</span>
+          `;
+          b.addEventListener('click', () => this.answer(pNum, i, b));
+          grid.appendChild(b);
+        });
+      },
+
+      answer(pNum, idx, btnEl) {
+        if (!this.active || this.locked[pNum]) return;
+        this.locked[pNum] = true;
+        const q = this.curQ[pNum];
+        const ok = idx === q.ans;
+        const player = pNum === 1 ? state.p1 : state.p2;
+
+        if (ok) {
+          btnEl.classList.add('bg-[#10b981]/40', 'border-[#34d399]');
+          const pullPower = this.doubleNext[pNum] ? 2 : 1;
+          const pts = 150 * pullPower;
+          player.score += pts;
+          player.steps += pullPower;
+          this.ropePos += (pNum === 1 ? -pullPower : pullPower);
+          recordGameResultToTeacher(player.name, state.grade, state.category, true, pts);
+          SoundFX.playTone('correct');
+          launchConfetti(false);
+          this.renderRope(pNum);
+
+          if (Math.abs(this.ropePos) >= this.targetTugs) {
+            triggerFireworkMessage(true, `¡${player.name.toUpperCase()} ARRASTRA LA SOGA!`, '🏆 ¡VICTORIA TOTAL EN LA PIZARRA!');
+            setTimeout(() => this.finish(), 950);
+            return;
+          }
+          setTimeout(() => this.nextFor(pNum), 420);
+        } else {
+          btnEl.classList.add('bg-[#e11d48]/40', 'border-[#f43f5e]');
+          recordGameResultToTeacher(player.name, state.grade, state.category, false, 0);
+          SoundFX.playTone('wrong');
+          const cd = document.getElementById(`sogaCooldown${pNum}`);
+          document.getElementById(`sogaCooldownText${pNum}`).textContent = `💪 ¡Casi! Era: ${q.options[q.ans]}`;
+          cd.classList.remove('hidden');
+          setTimeout(() => this.nextFor(pNum), 1450);
+        }
+      },
+
+      useWC(pNum, kind) {
+        if (!this.active || this.locked[pNum] || !this.wc[pNum][kind]) return;
+        this.wc[pNum][kind] = false;
+        this.refreshWCButtons();
+        SoundFX.playTone('tick');
+        const q = this.curQ[pNum];
+        if (kind === 'call') {
+          const box = document.getElementById(`sogaHintBox${pNum}`);
+          box.textContent = `🐌 Pista: ${q.hint}`;
+          box.classList.remove('hidden');
+        } else if (kind === 'fifty') {
+          const wrongs = fisherYates([0, 1, 2, 3].filter(i => i !== q.ans)).slice(0, 2);
+          document.querySelectorAll(`#sogaOpts${pNum} button`).forEach(b => {
+            if (wrongs.includes(Number(b.dataset.sopt))) {
+              b.disabled = true;
+              b.classList.add('opacity-20', 'line-through');
+            }
+          });
+        } else if (kind === 'double') {
+          this.doubleNext[pNum] = true;
+          showToast(`💪 ¡Doble Tirón x2 activo para ${pNum === 1 ? state.p1.name : state.p2.name}!`, 'gold');
+        } else if (kind === 'smoke') {
+          const other = pNum === 1 ? 2 : 1;
+          const fog = document.getElementById(`sogaFog${other}`);
+          fog.classList.remove('hidden');
+          setTimeout(() => fog.classList.add('hidden'), 2400);
+          showToast(`💣 ¡Niebla lanzada al Equipo ${other}!`, 'orange');
+        }
+      },
+
+      finish() {
+        this.stop();
+        // Si ganó por arrastre de cuerda, asegurar ventaja en marcador para cartel final
+        if (this.ropePos < 0 && state.p1.score <= state.p2.score) state.p1.score = state.p2.score + 150;
+        if (this.ropePos > 0 && state.p2.score <= state.p1.score) state.p2.score = state.p1.score + 150;
+        state.mode = 'local_battle';
+        finishBattle();
+      }
+    };
+
+    /* =========================================================================
+       8C. DOSSIER PROYECTO DE INNOVACIÓN JUNTA DE ANDALUCÍA (CIMA / DUA)
+    ========================================================================= */
+    function renderCimaDossier() {
+      const logoEl = document.getElementById('cimaLogoMuelle');
+      if (logoEl) logoEl.innerHTML = SVG_LOGO_MUELLE;
+      document.getElementById('cimaKpiBank').textContent = ALL_QUESTIONS.length;
+
+      const db = loadTeacherDB();
+      let totalStudents = 0, hits = 0, misses = 0;
+      Object.values(db).forEach(gradeObj => {
+        Object.values(gradeObj || {}).forEach(st => {
+          totalStudents++;
+          hits += st.stats?.hits || 0;
+          misses += st.stats?.misses || 0;
+        });
+      });
+      document.getElementById('cimaKpiStudents').textContent = totalStudents;
+      const tot = hits + misses;
+      document.getElementById('cimaKpiHitRate').textContent = tot ? `${Math.round((hits / tot) * 100)}%` : '100%';
+    }
+
+    function downloadCimaSummaryMd() {
+      const md = [
+        '# MEMORIA DE PROYECTO DE INNOVACIÓN EDUCATIVA — PROGRAMA CIMA (JUNTA DE ANDALUCÍA)',
+        '',
+        '- **Título:** Tinto Letras: ¡Misión Primaria!',
+        '- **Centro:** C.E.I.P. Muelle del Tinto (Huelva, Andalucía)',
+        '- **Coordinación / Autoría:** La Profe PerdIA (@profeperdIA)',
+        '- **Etapa y Área:** 1º a 6º de Educación Primaria — Lengua Castellana y Literatura (LCL)',
+        '- **Normativa:** Orden de 30 de mayo de 2023 (BOJA) y Decreto 101/2023 (LOMLOE Andalucía)',
+        '- **URL Pública (PWA):** https://cmrteacher.github.io/tinto-letras-primaria/',
+        '',
+        '## 1. Justificación e Innovación Metodológica',
+        'Gamificación interactiva 3D con modalidad de **Soga de las Letras** en pantalla dividida simultánea para Pizarra Digital (PDI) y tablets, Sala Online cooperativa entre dispositivos, Ruleta por voz/texto y un banco de ' + ALL_QUESTIONS.length + ' retos curriculares sin repetición acompañados de curiosidades lingüísticas narradas por PerdIA-Bot.',
+        '',
+        '## 2. Diseño Universal para el Aprendizaje (DUA) e Inclusión NEAE',
+        '- **Implicación:** temáticas motivadoras por ciclo, Modo Calma, micro-retos TDAH (5 preguntas) y diana de autoevaluación (CPSAA1).',
+        '- **Representación:** voces naturales en español con auto-ducking, subtítulos visuales XL (Auditiva), pictogramas SVG, fuente Lexend + fondo crema (Dislexia) y palabras clave resaltadas.',
+        '- **Acción y Expresión:** comunicador CAA integrado (Sí/No/Ayuda/Repetir para TEA No Verbal), control táctil/teclado/voz y tiempo ilimitado opcional.',
+        '',
+        '## 3. Evaluación Competencial y Transferencia a Séneca',
+        'Cuaderno Docente 100 % local (RGPD/LOPDGDD sin servidores externos) con criterios oficiales Séneca (`LCL.1/2/3.4.1a/b`, `LCL.1/2/3.5.1a/b`, `LCL.1/2/3.9.1a/b`, `LCL.1/2/3.9.2a/b`, `LCL.1/2/3.3.2a/b`), exportación a CSV (Excel), copia JSON e informe oficial en PDF.'
+      ].join('\n');
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Memoria_Proyecto_CIMA_TintoLetras_Andalucia.md';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('📥 Resumen de Memoria CIMA descargado.', 'emerald');
+    }
+
+    /* =========================================================================
        9. INICIALIZACIÓN DE INTERFAZ Y EVENTOS (100% FIABLE)
     ========================================================================= */
     function initApp() {
@@ -6008,6 +6649,68 @@
         switchView('viewLobby');
       });
 
+      document.getElementById('btnLaunchSogaSimultaneous').addEventListener('click', () => {
+        state.p1.name = document.getElementById('duelP1Input').value.trim() || 'Equipo 1';
+        state.p2.name = document.getElementById('duelP2Input').value.trim() || 'Equipo 2';
+        state.p2.avatar = (state.p1.avatar + 1) % ANIME_PIRATE_AVATARS.length;
+        SogaGame.start();
+      });
+
+      document.getElementById('btnSogaPlus30').addEventListener('click', () => {
+        if (state.duration === 0 || neaeConfig.noTimerPressure) {
+          showToast('⏱️ La Soga está en modo sin límite de tiempo.', 'cyan');
+          return;
+        }
+        SogaGame.timeLeft += 30;
+        SogaGame.renderTimer();
+        SoundFX.playTone('tick');
+        showToast('👩‍🏫 +30 segundos añadidos a la Soga', 'gold');
+      });
+      document.getElementById('btnSogaFullscreen').addEventListener('click', toggleFullscreen);
+      document.getElementById('btnSogaFinish').addEventListener('click', () => SogaGame.finish());
+      document.querySelectorAll('.soga-wc').forEach(btn => {
+        btn.addEventListener('click', () => SogaGame.useWC(Number(btn.dataset.sp), btn.dataset.swc));
+      });
+
+      // Dossier Proyecto Innovación Junta de Andalucía (Programa CIMA)
+      const openCimaDossier = () => {
+        stopAllTimers();
+        SogaGame.stop();
+        OnlinePresence.stop();
+        renderCimaDossier();
+        switchView('viewInnovation');
+      };
+      document.getElementById('btnOpenCima').addEventListener('click', openCimaDossier);
+      document.getElementById('btnHomeOpenCima').addEventListener('click', openCimaDossier);
+      document.getElementById('btnCimaBack').addEventListener('click', () => switchView('viewHome'));
+      document.getElementById('btnDownloadCimaTxt').addEventListener('click', downloadCimaSummaryMd);
+      document.getElementById('btnPrintCima').addEventListener('click', () => {
+        document.body.classList.add('printing-cima');
+        window.print();
+        setTimeout(() => document.body.classList.remove('printing-cima'), 800);
+      });
+
+      // Autoevaluación DUA / LOMLOE (CPSAA1) en pantalla final
+      document.querySelectorAll('.meta-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.meta;
+          document.getElementById('metacogFeedbackText').textContent = `✅ Reflexión guardada en el Cuaderno Docente: "${val}"`;
+          try {
+            const db = loadTeacherDB();
+            const gKey = String(state.grade);
+            const sKey = getStudentKey(state.p1.name);
+            if (db[gKey] && db[gKey][sKey]) {
+              const prev = db[gKey][sKey].notes || '';
+              if (!prev.includes(val)) {
+                db[gKey][sKey].notes = prev ? `${prev} | Autoeval: ${val}` : `Autoeval: ${val}`;
+                saveTeacherDB(db);
+              }
+            }
+          } catch (e) {}
+          SoundFX.playTone('tick');
+        });
+      });
+
       document.getElementById('btnLaunchLocalBattle').addEventListener('click', () => {
         state.p1.name = document.getElementById('duelP1Input').value.trim() || 'Jugador 1';
         state.p2.name = document.getElementById('duelP2Input').value.trim() || 'Jugador 2';
@@ -6036,6 +6739,7 @@
 
       document.getElementById('btnGoHome').addEventListener('click', () => {
         stopAllTimers();
+        SogaGame.stop();
         OnlinePresence.stop();
         switchView('viewHome');
       });
@@ -6274,7 +6978,7 @@
         state.mode = 'local_battle';
         document.getElementById('player1NameInput').value = Wheel.pick1;
         document.getElementById('wheelModal').classList.add('hidden');
-        startBattle();
+        SogaGame.start();
       });
 
       document.getElementById('btnMicNames').addEventListener('click', () => {

@@ -1064,6 +1064,7 @@
             <button type="button" id="menuBtnScenery" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#38bdf8] flex items-center justify-between gap-2"><span>🌅 Escenario Huelva:</span><span id="menuSceneryName" class="text-[#fde047]">Muelle</span></button>
             <button type="button" id="menuBtnA11y" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#ddd6fe] flex items-center gap-2"><span>♿</span><span>Accesibilidad y Dificultad Adaptativa</span></button>
             <button type="button" id="menuBtnReplayIntro" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#cbd5e1] flex items-center gap-2"><span>🎬</span><span>Ver Intro Animada</span></button>
+            <button type="button" id="menuBtnForceUpdate" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#2dd4bf] flex items-center gap-2 border-t border-white/10 pt-2"><span>🔄</span><span>Actualizar a última versión</span></button>
           </div>
         </div>
         <button type="button" id="btnOpenWheel" class="btn-cyber bg-gradient-to-r from-[#fde047] to-[#fb923c] text-[#0f1333] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/40 flex items-center gap-1">
@@ -8951,9 +8952,46 @@
         deferredInstallPrompt = e;
         document.getElementById('btnTriggerNativeInstall').classList.remove('hidden');
       });
+      const forceFreshAppReload = async (wipeData = false) => {
+        try {
+          if (wipeData) {
+            localStorage.removeItem(TEACHER_STORAGE_KEY);
+            localStorage.removeItem(LEGACY_TEACHER_STORAGE_KEY);
+            Object.keys(localStorage).forEach(k => {
+              if (/^(tinto_|gran_linea_|neae_|profeperdia_)/i.test(k)) localStorage.removeItem(k);
+            });
+            sessionStorage.clear();
+          }
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+          }
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(r => r.unregister()));
+          }
+        } catch (e) {}
+        const cleanUrl = `${location.origin}${location.pathname}?v=${Date.now()}`;
+        location.replace(cleanUrl);
+      };
+
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        let swReloading = false;
+        const hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hadController && !swReloading) {
+            swReloading = true;
+            location.reload();
+          }
+        });
+        navigator.serviceWorker.register('./sw.js?v=10', { updateViaCache: 'none' })
+          .then(reg => { try { reg.update(); } catch (e) {} })
+          .catch(() => {});
       }
+      document.getElementById('menuBtnForceUpdate')?.addEventListener('click', () => {
+        showToast('🔄 Limpiando caché y cargando la última versión...', 'cyan');
+        setTimeout(() => forceFreshAppReload(false), 350);
+      });
       const openInstallModal = () => document.getElementById('appInstallModal').classList.remove('hidden');
       document.getElementById('btnInstallApp').addEventListener('click', openInstallModal);
       document.getElementById('btnHeroInstallApp').addEventListener('click', openInstallModal);
@@ -9654,11 +9692,9 @@
       });
 
       document.getElementById('btnWipeLocalData').addEventListener('click', () => {
-        if (!confirm('⚠️ ATENCIÓN: ¿Seguro que quieres borrar TODOS los datos de evaluación guardados en este dispositivo? Esta acción no se puede deshacer.')) return;
-        localStorage.removeItem(TEACHER_STORAGE_KEY);
-        localStorage.removeItem(LEGACY_TEACHER_STORAGE_KEY);
-        renderTeacherPanel();
-        showToast('🗑️ Todos los datos locales han sido borrados.', 'orange');
+        if (!confirm('⚠️ ATENCIÓN: ¿Seguro que quieres borrar TODOS los datos guardados en este dispositivo, limpiar la caché y recargar la versión más reciente del juego?')) return;
+        showToast('🗑️ Limpiando datos y caché... Reanudando con la última versión.', 'orange');
+        setTimeout(() => forceFreshAppReload(true), 350);
       });
 
       document.getElementById('btnExportCSV').addEventListener('click', exportTeacherCSV);

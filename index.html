@@ -909,21 +909,12 @@
       .no-print {
         display: none !important;
       }
-      body:not(.printing-cima) #viewInnovation { display: none !important; }
-      body.printing-cima #viewTeacher { display: none !important; }
-      body:not(.printing-cima) #viewTeacher,
-      body.printing-cima #viewInnovation {
+      #viewTeacher {
         display: block !important;
         position: static !important;
         padding: 0 !important;
         margin: 0 !important;
         color: #111827 !important;
-      }
-      body.printing-cima #viewInnovation * {
-        color: #111827 !important;
-        background: transparent !important;
-        border-color: #9ca3af !important;
-        box-shadow: none !important;
       }
       .glass-panel {
         background: #ffffff !important;
@@ -981,7 +972,7 @@
       </div>
       <div>
         <span class="inline-block font-cyber text-[10px] sm:text-xs font-black px-3 py-1 rounded-full bg-[#10b981]/25 text-[#34d399] border border-[#10b981] mb-2">
-          🏛️ PROYECTO DE INNOVACIÓN CIMA • C.E.I.P. MUELLE DEL TINTO • @profeperdIA
+          🏫 C.E.I.P. MUELLE DEL TINTO • @profeperdIA • LENGUA 1º–6º PRIMARIA
         </span>
         <h2 class="title-3d text-4xl sm:text-6xl uppercase">TINTO LETRAS</h2>
         <p class="font-pirate text-xl sm:text-2xl text-[#fde047] mt-1">¡Misión Primaria! • Lengua 1º a 6º + Soga Simultánea + DUA</p>
@@ -1059,21 +1050,18 @@
         <button type="button" id="btnOpenTeacher" class="btn-cyber bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8] text-[#0f1333] font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/45 flex items-center gap-1">
           <span>📊</span><span>Docente</span>
         </button>
-        <button type="button" id="btnOpenCima" class="btn-cyber bg-gradient-to-r from-[#10b981] to-[#059669] text-white font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/45 flex items-center gap-1" title="Dossier Proyecto de Innovación Junta de Andalucía (Programa CIMA / DUA / Séneca)">
-          <span>🏛️</span><span>CIMA</span>
-        </button>
-
-        <!-- MENÚ DESPLEGABLE PACK AULA (TORNEO, DIPLOMAS, RETOS JSON, QR/DEMO, ESCENARIOS, A11Y, INTRO) -->
+        <!-- MENÚ DESPLEGABLE PACK AULA (CLASES, TORNEO, DIPLOMAS, RETOS JSON, QR, ESCENARIOS, A11Y, INTRO) -->
         <div class="relative">
           <button type="button" id="btnAulaMenu" class="btn-cyber bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-black text-[11px] sm:text-xs px-2.5 py-1 rounded-xl border border-white/45 flex items-center gap-1">
             <span>🏫</span><span>Aula ▾</span>
           </button>
           <div id="aulaDropdown" class="hidden aula-menu-panel absolute right-0 mt-2 w-64 bg-[#10163d]/98 backdrop-blur-xl rounded-2xl border-2 border-[#38bdf8]/70 shadow-2xl p-2 space-y-1 z-50 text-left">
+            <button type="button" id="menuBtnClasses" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#2dd4bf] flex items-center gap-2"><span>👥</span><span>Mis Clases y Alumnado</span></button>
             <button type="button" id="menuBtnTournament" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-white flex items-center gap-2"><span>🏆</span><span>Torneo de Aula (Eliminatoria)</span></button>
             <button type="button" id="menuBtnDiploma" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-white flex items-center gap-2"><span>🏅</span><span>Diplomas Oficiales (PNG / A4)</span></button>
             <button type="button" id="menuBtnCustomQ" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-white flex items-center gap-2"><span>🛠️</span><span>Mis Retos Propios (JSON)</span></button>
-            <button type="button" id="menuBtnPresentQR" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#fde047] flex items-center gap-2"><span>📱</span><span>Presentación, QR Offline y Demo 3ºA</span></button>
-            <button type="button" id="menuBtnScenery" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#2dd4bf] flex items-center justify-between gap-2"><span>🌅 Escenario Huelva:</span><span id="menuSceneryName" class="text-[#fde047]">Muelle</span></button>
+            <button type="button" id="menuBtnPresentQR" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#fde047] flex items-center gap-2"><span>📱</span><span>Compartir con QR Offline</span></button>
+            <button type="button" id="menuBtnScenery" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#38bdf8] flex items-center justify-between gap-2"><span>🌅 Escenario Huelva:</span><span id="menuSceneryName" class="text-[#fde047]">Muelle</span></button>
             <button type="button" id="menuBtnA11y" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#ddd6fe] flex items-center gap-2"><span>♿</span><span>Accesibilidad y Dificultad Adaptativa</span></button>
             <button type="button" id="menuBtnReplayIntro" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-extrabold text-[#cbd5e1] flex items-center gap-2"><span>🎬</span><span>Ver Intro Animada</span></button>
           </div>
@@ -1132,7 +1120,7 @@
             <h1 class="title-3d text-3xl sm:text-5xl uppercase">
               ¡A JUGAR CON LA LENGUA!
             </h1>
-            <p class="mt-1.5 text-sm sm:text-base font-bold text-[#cbd5e1] max-w-xl mx-auto lg:mx-0">
+            <p class="mt-3 text-sm sm:text-base font-bold text-[#cbd5e1] max-w-xl mx-auto lg:mx-0">
               Elige tu personaje 3D, tu curso de 1º a 6º y ¡lanza la misión en solitario, en duelo en la pizarra o en la Sala Online!
             </p>
           </div>
@@ -1169,8 +1157,26 @@
               </button>
             </div>
 
-            <input id="player1NameInput" type="text" maxlength="22" placeholder="Escribe tu nombre aquí..."
+            <input id="player1NameInput" type="text" maxlength="40" placeholder="Escribe tu nombre o elige de tu clase..."
               class="w-full px-4 py-2.5 rounded-xl bg-[#0d1230] border-2 border-[#ff6f61] text-white font-extrabold text-base focus:outline-none focus:ring-4 focus:ring-[#ff6f61]/35 placeholder-[#94a3b8]" />
+
+            <!-- Selector rápido de Clase y Alumno/a (todos los nombres completos) -->
+            <div id="homeClassPickerBar" class="bg-[#0d1230]/85 p-2.5 rounded-xl border border-[#2dd4bf]/40 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <select id="homeClassSelect" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#121942] border border-[#2dd4bf]/60 text-[#2dd4bf] font-black text-xs"></select>
+                <button type="button" id="btnHomeOpenClassesMini" class="btn-cyber shrink-0 px-2.5 py-1.5 rounded-lg bg-[#2dd4bf]/20 hover:bg-[#2dd4bf]/35 text-[#2dd4bf] border border-[#2dd4bf]/60 font-black text-[11px]" title="Añadir o editar clases y listas completas">
+                  👥 Clases
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <select id="homeStudentSelect" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#121942] border border-white/25 text-white font-bold text-xs">
+                  <option value="">— Elegir alumno/a de la clase —</option>
+                </select>
+                <button type="button" id="btnHomeRandomStudent" class="btn-cyber shrink-0 px-2.5 py-1.5 rounded-lg bg-[#fde047]/20 hover:bg-[#fde047]/35 text-[#fde047] border border-[#fde047]/60 font-black text-[11px]" title="Elegir un alumno/a al azar sin repetir turno">
+                  🎲 Al azar
+                </button>
+              </div>
+            </div>
 
             <div class="flex items-center gap-3 bg-[#1a2254]/90 p-3 rounded-2xl border border-[#fbbf24]/45">
               <div class="avatar-stage-3d shrink-0 flex flex-col items-center">
@@ -1317,8 +1323,8 @@
           <button type="button" id="btnHomeOpenTeacher" class="btn-cyber px-4 py-2 rounded-xl bg-[#121942] border border-[#2dd4bf]/70 text-[#2dd4bf] font-pirate text-sm flex items-center gap-1.5">
             <span>📊</span><span>Cuaderno Docente (Séneca)</span>
           </button>
-          <button type="button" id="btnHomeOpenCima" class="btn-cyber px-4 py-2 rounded-xl bg-[#064e3b]/80 border border-[#34d399] text-[#a7f3d0] font-pirate text-sm flex items-center gap-1.5">
-            <span>🏛️</span><span>Dossier Innovación Junta de Andalucía (CIMA)</span>
+          <button type="button" id="btnHomeOpenClasses" class="btn-cyber px-4 py-2 rounded-xl bg-[#121942] border border-[#38bdf8]/70 text-[#38bdf8] font-pirate text-sm flex items-center gap-1.5">
+            <span>👥</span><span>Mis Clases y Alumnado</span>
           </button>
           <button type="button" id="btnHeroInstallApp" class="btn-cyber px-4 py-2 rounded-xl bg-[#121942] border border-[#f472b6]/70 text-[#f9a8d4] font-pirate text-sm flex items-center gap-1.5">
             <span>📲</span><span>Instalar como App / Offline</span>
@@ -1353,13 +1359,38 @@
 
         <!-- Configuración rápida de Soga de las Letras / Duelo Local -->
         <div id="localDuelConfigBox" class="hidden mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#121942] p-4 sm:p-5 rounded-2xl border-2 border-[#2dd4bf]/60">
-          <div>
-            <label class="text-xs font-black text-[#2dd4bf] uppercase">Equipo / Jugador 1 (Izquierda • Turquesa):</label>
-            <input id="duelP1Input" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#0b102c] border-2 border-[#2dd4bf] text-white font-bold" />
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black text-[#fde047]">👥 Clase activa:</span>
+              <select id="duelClassSelect" class="px-2.5 py-1.5 rounded-xl bg-[#0b102c] border border-[#2dd4bf]/60 text-[#2dd4bf] font-black text-xs"></select>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btnDuelRandomPair" class="btn-cyber bg-[#fde047]/20 hover:bg-[#fde047]/35 text-[#fde047] border border-[#fde047] font-black text-xs px-3 py-1.5 rounded-xl">
+                🎲 Sortear 2 rivales de la clase
+              </button>
+              <button type="button" id="btnDuelManageClasses" class="btn-cyber bg-white/10 hover:bg-white/20 text-white border border-white/25 font-black text-xs px-3 py-1.5 rounded-xl">
+                ⚙️ Editar clases
+              </button>
+            </div>
           </div>
-          <div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-black text-[#2dd4bf] uppercase">Equipo / Jugador 1 (Izquierda • Turquesa):</label>
+            <input id="duelP1Input" type="text" maxlength="40" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b102c] border-2 border-[#2dd4bf] text-white font-bold" />
+            <select id="duelP1Select" class="w-full px-3 py-2 rounded-xl bg-[#0b102c] border border-[#2dd4bf]/50 text-white font-bold text-xs">
+              <option value="">— Elegir Jugador 1 de la clase —</option>
+            </select>
+          </div>
+          <div class="space-y-2">
             <label class="text-xs font-black text-[#ff6f61] uppercase">Equipo / Jugador 2 (Derecha • Coral):</label>
-            <input id="duelP2Input" type="text" value="Equipo Coral" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#0b102c] border-2 border-[#ff6f61] text-white font-bold" />
+            <input id="duelP2Input" type="text" maxlength="40" value="Equipo Coral" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b102c] border-2 border-[#ff6f61] text-white font-bold" />
+            <select id="duelP2Select" class="w-full px-3 py-2 rounded-xl bg-[#0b102c] border border-[#ff6f61]/50 text-white font-bold text-xs">
+              <option value="">— Elegir Jugador 2 de la clase —</option>
+            </select>
+            <div class="flex items-center gap-2 pt-1">
+              <span class="text-[11px] font-black text-[#fda4af] shrink-0">Avatar P2:</span>
+              <div id="duelP2AvatarPicker" class="flex items-center gap-1.5 flex-wrap"></div>
+            </div>
           </div>
           <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
             <div class="flex items-center gap-2 text-xs font-extrabold text-[#cbd5e1]">
@@ -2163,7 +2194,7 @@
           <div id="teacherCriteriaLegend" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-[11px] font-bold text-[#cbd5e1]"></div>
         </div>
 
-        <!-- GRÁFICA SVG DE EVOLUCIÓN HISTÓRICA DEL GRUPO (INNOVACIÓN CIMA) -->
+        <!-- GRÁFICA SVG DE EVOLUCIÓN HISTÓRICA DEL GRUPO -->
         <div id="teacherEvoCard" class="bg-[#121942]/90 p-4 rounded-2xl border border-[#38bdf8]/40">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h4 class="font-pirate text-base text-[#38bdf8]">📈 Evolución Histórica de Aciertos del Grupo (SVG)</h4>
@@ -2182,13 +2213,16 @@
           <button type="button" id="btnBulkRosterToggle" class="btn-cyber bg-[#a78bfa]/25 hover:bg-[#a78bfa]/40 text-[#ddd6fe] border border-[#a78bfa] font-black text-xs px-3.5 py-2.5 rounded-xl">
             📋 Pegar lista completa
           </button>
+          <button type="button" id="btnTeacherOpenClasses" class="btn-cyber bg-[#38bdf8]/20 hover:bg-[#38bdf8]/35 text-[#38bdf8] border border-[#38bdf8] font-black text-xs px-3.5 py-2.5 rounded-xl">
+            👥 Mis Clases
+          </button>
           <button type="button" id="btnLoadDemoFromTeacher" class="btn-cyber bg-[#fde047]/20 hover:bg-[#fde047]/35 text-[#fde047] border border-[#fde047] font-black text-xs px-3.5 py-2.5 rounded-xl">
-            🧪 Cargar Clase Demo 3ºA
+            🧪 Clase Ejemplo 3ºA
           </button>
         </div>
         <div id="bulkRosterDrawer" class="hidden no-print bg-[#121942] p-3.5 rounded-2xl border border-[#a78bfa]/60 space-y-2">
-          <label class="text-xs font-black text-[#ddd6fe] block">Pega los nombres o iniciales de toda la clase (separados por comas o saltos de línea, sin límite):</label>
-          <textarea id="bulkRosterTextarea" rows="3" placeholder="Ej: A.G., B.M., C.R., Lucía, Mateo, Sofía..." class="w-full p-2.5 rounded-xl bg-[#0b102c] border border-white/20 text-white font-bold text-xs sm:text-sm"></textarea>
+          <label class="text-xs font-black text-[#ddd6fe] block">Pega los nombres completos de toda la clase (uno por línea o separados por comas, sin límite):</label>
+          <textarea id="bulkRosterTextarea" rows="4" placeholder="Ej: Lucía García, Mateo Ruiz, Sofía Navarro, Hugo Romero, Martina Delgado, Leo Serrano..." class="w-full p-2.5 rounded-xl bg-[#0b102c] border border-white/20 text-white font-bold text-xs sm:text-sm"></textarea>
           <div class="flex justify-end gap-2">
             <button type="button" id="btnApplyBulkRoster" class="btn-cyber bg-[#2dd4bf] text-[#0f1333] font-black text-xs px-4 py-2 rounded-xl">✅ Guardar lista en el curso</button>
           </div>
@@ -2240,117 +2274,6 @@
       </div>
     </section>
 
-    <!-- =======================================================================
-         PANTALLA 6: DOSSIER PROYECTO DE INNOVACIÓN JUNTA DE ANDALUCÍA (PROGRAMA CIMA)
-    ======================================================================== -->
-    <section id="viewInnovation" class="hidden space-y-5 view-animate">
-      <div class="glass-panel rounded-3xl p-5 sm:p-8 border-2 border-[#10b981] space-y-5">
-
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
-          <div class="flex items-center gap-3">
-            <div id="cimaLogoMuelle" class="w-14 h-14 rounded-full overflow-hidden bg-white p-1 border-2 border-[#10b981] shrink-0"></div>
-            <div>
-              <span class="font-cyber text-[10px] sm:text-xs font-black px-3 py-0.5 rounded-full bg-[#10b981]/25 text-[#34d399] border border-[#10b981]">
-                🏛️ JUNTA DE ANDALUCÍA • PROGRAMA CIMA • LOMLOE • DUA
-              </span>
-              <h2 class="font-pirate text-2xl sm:text-3xl text-white mt-1">
-                Memoria de Proyecto de Innovación Educativa
-              </h2>
-              <p class="text-xs font-bold text-[#cbd5e1]">
-                Tinto Letras: ¡Misión Primaria! • C.E.I.P. Muelle del Tinto (Huelva) • Coordinación: La Profe PerdIA (@profeperdIA)
-              </p>
-            </div>
-          </div>
-          <div class="no-print flex flex-wrap gap-2">
-            <button type="button" id="btnPrintCima" class="btn-cyber bg-gradient-to-r from-[#10b981] to-[#2dd4bf] text-[#0f1333] font-black text-xs sm:text-sm px-4 py-2 rounded-xl">
-              🖨️ Imprimir / Guardar PDF Oficial
-            </button>
-            <button type="button" id="btnDownloadCimaTxt" class="btn-cyber bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8] font-black text-xs sm:text-sm px-3.5 py-2 rounded-xl">
-              📥 Descargar Resumen (.md)
-            </button>
-            <button type="button" id="btnCimaBack" class="btn-cyber bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-white/30">
-              ← Volver
-            </button>
-          </div>
-        </div>
-
-        <!-- KPIs EN TIEMPO REAL DEL IMPACTO EN EL AULA -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-[#121942] p-3.5 rounded-2xl border border-[#2dd4bf]/50 text-center">
-            <span class="block text-[10px] font-black text-[#94a3b8] uppercase">Banco Curricular Único</span>
-            <span id="cimaKpiBank" class="font-cyber text-2xl font-black text-[#2dd4bf]">279</span>
-            <span class="block text-[10px] text-[#cbd5e1]">retos LOMLOE (1º–6º)</span>
-          </div>
-          <div class="bg-[#121942] p-3.5 rounded-2xl border border-[#fde047]/50 text-center">
-            <span class="block text-[10px] font-black text-[#94a3b8] uppercase">Alumnado Registrado</span>
-            <span id="cimaKpiStudents" class="font-cyber text-2xl font-black text-[#fde047]">0</span>
-            <span class="block text-[10px] text-[#cbd5e1]">evidencias locales</span>
-          </div>
-          <div class="bg-[#121942] p-3.5 rounded-2xl border border-[#38bdf8]/50 text-center">
-            <span class="block text-[10px] font-black text-[#94a3b8] uppercase">Tasa Global Aciertos</span>
-            <span id="cimaKpiHitRate" class="font-cyber text-2xl font-black text-[#38bdf8]">--%</span>
-            <span class="block text-[10px] text-[#cbd5e1]">seguimiento formativo</span>
-          </div>
-          <div class="bg-[#121942] p-3.5 rounded-2xl border border-[#a78bfa]/50 text-center">
-            <span class="block text-[10px] font-black text-[#94a3b8] uppercase">Perfiles DUA / NEAE</span>
-            <span class="font-cyber text-2xl font-black text-[#c4b5fd]">5 + Calma</span>
-            <span class="block text-[10px] text-[#cbd5e1]">inclusión universal real</span>
-          </div>
-        </div>
-
-        <!-- 1. ÁMBITOS CIMA & MARCO NORMATIVO -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-[#121942]/90 p-4 rounded-2xl border border-white/15 space-y-2">
-            <h3 class="font-pirate text-lg text-[#34d399]">1. Alineación con el Programa CIMA (Junta de Andalucía)</h3>
-            <ul class="text-xs sm:text-sm text-[#e2e8f0] space-y-1.5 list-disc pl-4 font-semibold">
-              <li><strong>Normativa de referencia:</strong> Orden de 30 de mayo de 2023 (BOJA) por la que se desarrolla el currículo de Educación Primaria en Andalucía y el Decreto 101/2023.</li>
-              <li><strong>Ámbito Comunicación Lingüística (PLC):</strong> gamificación activa de Gramática, Ortografía, Vocabulario, Comprensión y Velocidad Lectora (5,5 s) con datos curiosos de la lengua española.</li>
-              <li><strong>Ámbito Competencia Digital y STEAM:</strong> aplicación web progresiva (PWA) instalable, uso interactivo en PDI con pantalla dividida (*Soga de las Letras*) y sala cooperativa entre tablets.</li>
-              <li><strong>Bienestar Emocional e Inclusión:</strong> *Modo Calma* (bajo estímulo), refuerzo positivo constructivo y autoevaluación emocional (`CPSAA1`).</li>
-            </ul>
-          </div>
-
-          <div class="bg-[#121942]/90 p-4 rounded-2xl border border-white/15 space-y-2">
-            <h3 class="font-pirate text-lg text-[#fde047]">2. Concreción Curricular Séneca y Perfil de Salida</h3>
-            <ul class="text-xs sm:text-sm text-[#e2e8f0] space-y-1.5 list-disc pl-4 font-semibold">
-              <li><strong>Criterios Séneca integrados (1º–6º):</strong> <code>LCL.1/2/3.4.1a/b</code> (Comprensión), <code>LCL.1/2/3.5.1a/b</code> (Ortografía), <code>LCL.1/2/3.9.1a/b</code> (Gramática), <code>LCL.1/2/3.9.2a/b</code> (Léxico) y <code>LCL.1/2/3.3.2a/b</code> (Interacción oral).</li>
-              <li><strong>Descriptores Operativos trabajados:</strong> <code>CCL1</code>, <code>CCL2</code>, <code>CCL3</code>, <code>CD1</code>, <code>CD2</code>, <code>CPSAA1</code>, <code>CPSAA3</code> y <code>CCEC1</code>.</li>
-              <li><strong>Transferencia directa a Séneca:</strong> exportación a CSV (Excel), copia JSON e informe oficial imprimible en PDF con medias ponderadas y observaciones individualizadas.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 3. MATRIZ DUA (DISEÑO UNIVERSAL PARA EL APRENDIZAJE) -->
-        <div class="bg-[#121942]/90 p-4 rounded-2xl border border-[#a78bfa]/45 space-y-3">
-          <h3 class="font-pirate text-lg text-[#c4b5fd]">3. Matriz DUA (Diseño Universal para el Aprendizaje)</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-semibold text-[#e2e8f0]">
-            <div class="bg-[#0d1230] p-3 rounded-xl border border-[#2dd4bf]/40">
-              <strong class="text-[#2dd4bf] block mb-1">I. Múltiples formas de IMPLICACIÓN</strong>
-              Retos ligados a centros de interés por edad (series y dibujos), *Soga de las Letras* cooperativa en PDI, avatares 3D con chistes lingüísticos, micro-retos de 5 preguntas (TDAH), Modo Calma y diana de autoevaluación.
-            </div>
-            <div class="bg-[#0d1230] p-3 rounded-xl border border-[#38bdf8]/40">
-              <strong class="text-[#38bdf8] block mb-1">II. Múltiples formas de REPRESENTACIÓN</strong>
-              Síntesis de voz natural española con *auto-ducking*, subtítulos visuales XL y alertas por bordes luminosos (Auditiva), pictogramas vectoriales SVG, tipografía *Lexend* + fondo crema suave (Dislexia) y palabras clave resaltadas.
-            </div>
-            <div class="bg-[#0d1230] p-3 rounded-xl border border-[#fde047]/40">
-              <strong class="text-[#fde047] block mb-1">III. Múltiples formas de ACCIÓN Y EXPRESIÓN</strong>
-              Comunicador CAA integrado (Sí / No / Ayuda / Repetir para TEA No Verbal), control táctil en PDI/tablet, ruleta por voz/texto, opción de tiempo ilimitado sin presión y comodines estratégicos.
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. SEGURIDAD, PRIVACIDAD RGPD Y SOSTENIBILIDAD TECNOLÓGICA -->
-        <div class="bg-[#064e3b]/40 p-4 rounded-2xl border border-[#10b981]/60 text-xs sm:text-sm font-bold text-[#d1fae5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div>
-            <strong class="text-[#fde047]">📜 Licencia REA (CC BY-NC-SA 4.0) • 🔒 Garantía RGPD / LOPDGDD (Menores):</strong>
-            Recurso Educativo Abierto (REA) bajo licencia <strong>Creative Commons BY-NC-SA 4.0</strong> reutilizable por cualquier centro público andaluz. <span id="cimaSatisfactionBadge" class="text-[#fde047]"></span><br/>
-            Software libre educativo sin anuncios, sin registros de alumnado, sin cookies de rastreo y con almacenamiento 100 % local en el dispositivo del docente (<code>localStorage</code>). Funciona incluso sin conexión a internet como App PWA.
-          </div>
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
   <!-- =========================================================================
@@ -2377,6 +2300,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-5 space-y-3">
           <div class="bg-[#0b1324] p-3.5 rounded-2xl border border-[#00e5ff]/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-white/10">
+              <span class="text-[11px] font-black text-[#2dd4bf]">👥 Clase:</span>
+              <select id="wheelClassSelect" class="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-[#070b14] border border-[#2dd4bf]/60 text-[#2dd4bf] font-black text-xs"></select>
+            </div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="font-pirate text-base text-[#00e5ff]">Nombres en la Ruleta:</label>
               <button type="button" id="btnMicNames" class="btn-cyber bg-[#00f59b] text-[#070b14] font-black text-xs px-3 py-1.5 rounded-xl flex items-center gap-1">
@@ -2405,9 +2332,14 @@
             </div>
           </div>
 
-          <button type="button" id="btnConfirmWheelPair" class="w-full btn-cyber bg-gradient-to-r from-[#ff6b00] to-[#ffd000] text-[#070b14] font-pirate text-lg py-3 rounded-2xl font-bold">
-            ⚔️ ¡Llevar al Duelo en Cubierta!
-          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" id="btnConfirmWheelPair" class="w-full btn-cyber bg-gradient-to-r from-[#2dd4bf] to-[#fde047] text-[#070b14] font-pirate text-base py-3 rounded-2xl font-bold">
+              🪢 ¡A la Soga!
+            </button>
+            <button type="button" id="btnConfirmWheelDuel" class="w-full btn-cyber bg-white/15 hover:bg-white/25 text-white border border-white/30 font-pirate text-base py-3 rounded-2xl font-bold">
+              ⚔️ Duelo Turnos
+            </button>
+          </div>
         </div>
 
         <div class="lg:col-span-7 flex flex-col items-center justify-center">
@@ -2491,8 +2423,13 @@
       <h3 class="font-pirate text-2xl sm:text-3xl text-[#fde047]">🏅 Generador de Diplomas Oficiales</h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="text-xs font-black text-[#38bdf8]">Nombre del alumno/a o equipo:</label>
-          <input id="diplomaNameInput" type="text" placeholder="Ej: Lucía Martínez" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#0b102c] border border-[#38bdf8] text-white font-bold text-sm" />
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-black text-[#38bdf8]">Nombre del alumno/a o equipo:</label>
+            <select id="diplomaStudentSelect" class="max-w-[55%] px-2 py-1 rounded-lg bg-[#121942] border border-[#2dd4bf]/60 text-[#2dd4bf] font-bold text-[11px]">
+              <option value="">Elegir de mi clase...</option>
+            </select>
+          </div>
+          <input id="diplomaNameInput" type="text" placeholder="Ej: Lucía García" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#0b102c] border border-[#38bdf8] text-white font-bold text-sm" />
         </div>
         <div>
           <label class="text-xs font-black text-[#2dd4bf]">Reconocimiento / Logro:</label>
@@ -2554,29 +2491,91 @@
     </div>
   </div>
 
-  <!-- MODAL: PACK PRESENTACIÓN JURADO + QR 100% OFFLINE + CLASE DEMO 3ºA -->
+  <!-- MODAL: COMPARTIR JUEGO POR QR 100% OFFLINE -->
   <div id="presentQRModal" class="hidden fixed inset-0 z-50 bg-[#070b14]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-xl w-full p-6 relative my-auto space-y-4 border-2 border-[#fde047] text-center">
       <button type="button" id="btnClosePresentQR" class="btn-cyber absolute top-4 right-4 w-9 h-9 rounded-full bg-[#ff2a85] text-white font-black flex items-center justify-center">✕</button>
-      <span class="font-cyber text-[10px] font-black px-3 py-0.5 rounded-full bg-[#10b981]/25 text-[#34d399] border border-[#10b981]">PACK PRESENTACIÓN • JUNTA DE ANDALUCÍA</span>
-      <h3 class="font-pirate text-2xl sm:text-3xl text-white">📱 Acceso QR Offline y Clase Demo 3ºA</h3>
+      <span class="font-cyber text-[10px] font-black px-3 py-0.5 rounded-full bg-[#2dd4bf]/20 text-[#2dd4bf] border border-[#2dd4bf]">C.E.I.P. MUELLE DEL TINTO • ACCESO RÁPIDO EN AULA</span>
+      <h3 class="font-pirate text-2xl sm:text-3xl text-white">📱 Compartir Tinto Letras (QR Offline)</h3>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-5 bg-[#121942] p-4 rounded-2xl border border-white/15">
         <div id="offlineQrSlot" class="w-44 h-44 bg-white p-2 rounded-2xl shadow-lg shrink-0 flex items-center justify-center"></div>
         <div class="text-left space-y-2 text-xs font-bold text-[#e2e8f0]">
           <p class="text-[#fde047] font-pirate text-base">Escanea para abrir en cualquier tablet o móvil:</p>
           <p class="text-[#38bdf8] break-all">https://cmrteacher.github.io/tinto-letras-primaria/</p>
           <p>✅ Banco masivo: <strong id="qrBankTotal" class="text-[#2dd4bf]">1.662</strong> retos únicos sin repetición.</p>
-          <p>✅ 100 % Offline (PWA + QR generado sin APIs externas).</p>
-          <p>✅ Criterios oficiales <strong>Séneca Andalucía</strong> + <strong>DUA</strong>.</p>
+          <p>✅ 100 % Offline (PWA instalable + QR sin APIs externas).</p>
+          <p>✅ Cuaderno Docente <strong>Séneca</strong> 100 % local y privado.</p>
         </div>
       </div>
       <div class="flex flex-wrap justify-center gap-2.5">
-        <button type="button" id="btnLoadDemoJurado" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#fde047] to-[#ff6f61] text-[#0f1333] font-pirate text-base px-5 py-2.5 rounded-2xl font-bold">
-          📊 Cargar Clase Demo 3ºA (Jurado)
+        <button type="button" id="btnLoadDemoJurado" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#2dd4bf] to-[#fde047] text-[#0f1333] font-pirate text-base px-5 py-2.5 rounded-2xl font-bold">
+          🧪 Probar Clase de Ejemplo (3ºA)
         </button>
-        <button type="button" id="btnOpenCimaFromQR" class="btn-cyber bg-[#10b981] text-[#0f1333] font-pirate text-base px-5 py-2.5 rounded-2xl font-bold">
-          🏛️ Abrir Dossier CIMA
+        <button type="button" id="btnOpenClassesFromQR" class="btn-cyber bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8] font-pirate text-base px-5 py-2.5 rounded-2xl font-bold">
+          👥 Gestionar Mis Clases
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GESTOR DE MIS CLASES Y ALUMNADO COMPLETO -->
+  <div id="classRosterModal" class="hidden fixed inset-0 z-50 bg-[#070b14]/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="glass-panel rounded-3xl max-w-3xl w-full p-5 sm:p-7 relative my-auto space-y-4 border-2 border-[#2dd4bf]">
+      <button type="button" id="btnCloseClassRoster" class="btn-cyber absolute top-4 right-4 w-9 h-9 rounded-full bg-[#ff2a85] text-white font-black flex items-center justify-center">✕</button>
+      <div>
+        <span class="font-cyber text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#2dd4bf]/20 text-[#2dd4bf] border border-[#2dd4bf]">GESTOR DE CLASES • 100 % LOCAL EN TU DISPOSITIVO</span>
+        <h3 class="font-pirate text-2xl sm:text-3xl text-white mt-1">👥 Mis Clases y Listas Completas de Alumnado</h3>
+        <p class="text-xs font-bold text-[#cbd5e1]">
+          Guarda tus clases con los nombres completos de todos los alumnos/as. Aparecerán automáticamente en Portada, Soga de las Letras, Ruleta, Torneo, Diplomas y Cuaderno Docente.
+        </p>
+      </div>
+
+      <!-- Barra de clases existentes + crear nueva clase -->
+      <div class="bg-[#121942] p-3.5 rounded-2xl border border-white/15 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-black text-[#fde047]">Clase seleccionada:</span>
+          <select id="crClassSelect" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl bg-[#0b102c] border-2 border-[#2dd4bf] text-white font-black text-sm"></select>
+          <button type="button" id="btnCrDeleteClass" class="btn-cyber bg-[#ff2a85]/20 hover:bg-[#ff2a85]/35 text-[#fda4af] border border-[#ff2a85] font-black text-xs px-3 py-2 rounded-xl">🗑️ Borrar clase</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
+          <input id="crNewClassName" type="text" maxlength="24" placeholder="Nueva clase (ej: 3ºA, 4ºB, 6ºA...)" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl bg-[#0b102c] border border-white/25 text-white font-bold text-xs sm:text-sm" />
+          <select id="crNewClassGrade" class="px-3 py-2 rounded-xl bg-[#0b102c] border border-white/25 text-[#fde047] font-black text-xs sm:text-sm">
+            <option value="1">1º Primaria</option>
+            <option value="2">2º Primaria</option>
+            <option value="3" selected>3º Primaria</option>
+            <option value="4">4º Primaria</option>
+            <option value="5">5º Primaria</option>
+            <option value="6">6º Primaria</option>
+          </select>
+          <button type="button" id="btnCrCreateClass" class="btn-cyber bg-[#38bdf8] text-[#0f1333] font-black text-xs px-4 py-2 rounded-xl">+ Crear clase</button>
+        </div>
+      </div>
+
+      <!-- Editor de lista completa sin límite -->
+      <div class="bg-[#121942] p-4 rounded-2xl border border-[#2dd4bf]/45 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="text-xs sm:text-sm font-black text-[#2dd4bf]">Lista completa de alumnos/as (un nombre por línea o separados por comas — SIN límite):</label>
+          <span id="crCountBadge" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#fde047]/20 text-[#fde047] border border-[#fde047]">0 alumnos/as</span>
+        </div>
+        <textarea id="crStudentsTextarea" rows="5" placeholder="Lucía García&#10;Mateo Ruiz&#10;Sofía Navarro&#10;Hugo Romero&#10;Martina Delgado..." class="w-full p-3 rounded-xl bg-[#0b102c] border-2 border-white/20 focus:border-[#2dd4bf] text-white font-bold text-sm leading-relaxed"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnCrLoadExample" class="btn-cyber bg-white/10 hover:bg-white/20 text-[#fde047] border border-[#fde047]/50 font-black text-xs px-3 py-2 rounded-xl">✨ Rellenar 10 nombres de ejemplo</button>
+            <button type="button" id="btnCrResetTurns" class="btn-cyber bg-white/10 hover:bg-white/20 text-[#cbd5e1] border border-white/25 font-black text-xs px-3 py-2 rounded-xl">🔄 Reiniciar turnos de hoy</button>
+          </div>
+          <button type="button" id="btnCrSaveList" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#2dd4bf] to-[#fde047] text-[#0f1333] font-pirate text-base px-5 py-2 rounded-xl font-bold">
+            💾 Guardar Clase Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- Vista previa de TODOS los alumnos con indicador de turno (✅ ya ha jugado) -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-bold text-[#94a3b8]">
+          <span>Todos los alumnos/as de esta clase (pincha uno para seleccionarlo como Jugador 1):</span>
+          <span>✅ = ya participó hoy</span>
+        </div>
+        <div id="crChipsPreview" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2.5 rounded-xl bg-[#0b102c]/80 border border-white/10"></div>
       </div>
     </div>
   </div>
@@ -6216,7 +6215,7 @@
     }
 
     function switchView(viewId) {
-      ['viewHome', 'viewLobby', 'viewArena', 'viewSoga', 'viewSummary', 'viewTeacher', 'viewInnovation'].forEach(id => {
+      ['viewHome', 'viewLobby', 'viewArena', 'viewSoga', 'viewSummary', 'viewTeacher'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -6955,14 +6954,17 @@
       draw() {
         const canvas = document.getElementById('wheelCanvas');
         if (!canvas) return;
-        const size = 300;
+        const size = 360;
         canvas.width = size;
         canvas.height = size;
         const ctx = canvas.getContext('2d');
         const cx = size / 2;
         const cy = size / 2;
         const r = size / 2 - 4;
-        const arc = (2 * Math.PI) / this.names.length;
+        const n = this.names.length;
+        const arc = (2 * Math.PI) / n;
+        const fontSize = n > 24 ? 9 : n > 18 ? 10 : n > 12 ? 11.5 : n > 8 ? 13 : 14.5;
+        const maxChars = n > 20 ? 15 : 19;
 
         ctx.clearRect(0, 0, size, size);
         this.names.forEach((name, i) => {
@@ -6974,7 +6976,7 @@
           ctx.closePath();
           ctx.fillStyle = this.palette[i % this.palette.length];
           ctx.fill();
-          ctx.lineWidth = 2;
+          ctx.lineWidth = n > 18 ? 1.2 : 2;
           ctx.strokeStyle = '#070b14';
           ctx.stroke();
 
@@ -6982,9 +6984,11 @@
           ctx.translate(cx, cy);
           ctx.rotate(start + arc / 2);
           ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
           ctx.fillStyle = '#070b14';
-          ctx.font = '900 14px Nunito, sans-serif';
-          ctx.fillText(name.slice(0, 12), r - 14, 5);
+          ctx.font = `900 ${fontSize}px Nunito, sans-serif`;
+          const label = name.length > maxChars ? name.slice(0, maxChars - 1) + '…' : name;
+          ctx.fillText(label, r - 10, 0);
           ctx.restore();
         });
       },
@@ -8142,65 +8146,8 @@
     };
 
     /* =========================================================================
-       8C. DOSSIER PROYECTO DE INNOVACIÓN JUNTA DE ANDALUCÍA (CIMA / DUA)
+       8C. GESTOR DE CLASES Y ALUMNADO COMPLETO (SINCRONIZADO EN TODO EL JUEGO)
     ========================================================================= */
-    function renderCimaDossier() {
-      const logoEl = document.getElementById('cimaLogoMuelle');
-      if (logoEl) logoEl.innerHTML = SVG_LOGO_MUELLE;
-      document.getElementById('cimaKpiBank').textContent = ALL_QUESTIONS.length;
-
-      const db = loadTeacherDB();
-      let totalStudents = 0, hits = 0, misses = 0;
-      Object.values(db).forEach(gradeObj => {
-        Object.values(gradeObj || {}).forEach(st => {
-          totalStudents++;
-          hits += st.stats?.hits || 0;
-          misses += st.stats?.misses || 0;
-        });
-      });
-      document.getElementById('cimaKpiStudents').textContent = totalStudents;
-      const tot = hits + misses;
-      document.getElementById('cimaKpiHitRate').textContent = tot ? `${Math.round((hits / tot) * 100)}%` : '100%';
-      const satEl = document.getElementById('cimaSatisfactionBadge');
-      if (satEl) {
-        const fb = JSON.parse(localStorage.getItem('tinto_satisfaction_v9') || '{"total":0,"pos":0}');
-        satEl.textContent = fb.total ? `• Satisfacción alumnado: ${Math.round((fb.pos / fb.total) * 100)}% positiva (${fb.total} valoraciones).` : '';
-      }
-    }
-
-    function downloadCimaSummaryMd() {
-      const md = [
-        '# MEMORIA DE PROYECTO DE INNOVACIÓN EDUCATIVA — PROGRAMA CIMA (JUNTA DE ANDALUCÍA)',
-        '',
-        '- **Título:** Tinto Letras: ¡Misión Primaria!',
-        '- **Centro:** C.E.I.P. Muelle del Tinto (Huelva, Andalucía)',
-        '- **Coordinación / Autoría:** La Profe PerdIA (@profeperdIA)',
-        '- **Etapa y Área:** 1º a 6º de Educación Primaria — Lengua Castellana y Literatura (LCL)',
-        '- **Normativa:** Orden de 30 de mayo de 2023 (BOJA) y Decreto 101/2023 (LOMLOE Andalucía)',
-        '- **URL Pública (PWA):** https://cmrteacher.github.io/tinto-letras-primaria/',
-        '',
-        '## 1. Justificación e Innovación Metodológica',
-        'Gamificación interactiva 3D con modalidad de **Soga de las Letras** en pantalla dividida simultánea para Pizarra Digital (PDI) y tablets, Sala Online cooperativa entre dispositivos, Ruleta por voz/texto y un banco de ' + ALL_QUESTIONS.length + ' retos curriculares sin repetición acompañados de curiosidades lingüísticas narradas por PerdIA-Bot.',
-        '',
-        '## 2. Diseño Universal para el Aprendizaje (DUA) e Inclusión NEAE',
-        '- **Implicación:** temáticas motivadoras por ciclo, Modo Calma, micro-retos TDAH (5 preguntas) y diana de autoevaluación (CPSAA1).',
-        '- **Representación:** voces naturales en español con auto-ducking, subtítulos visuales XL (Auditiva), pictogramas SVG, fuente Lexend + fondo crema (Dislexia) y palabras clave resaltadas.',
-        '- **Acción y Expresión:** comunicador CAA integrado (Sí/No/Ayuda/Repetir para TEA No Verbal), control táctil/teclado/voz y tiempo ilimitado opcional.',
-        '',
-        '## 3. Evaluación Competencial y Transferencia a Séneca',
-        'Cuaderno Docente 100 % local (RGPD/LOPDGDD sin servidores externos) con criterios oficiales Séneca (`LCL.1/2/3.4.1a/b`, `LCL.1/2/3.5.1a/b`, `LCL.1/2/3.9.1a/b`, `LCL.1/2/3.9.2a/b`, `LCL.1/2/3.3.2a/b`), exportación a CSV (Excel), copia JSON e informe oficial en PDF.'
-      ].join('\n');
-      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Memoria_Proyecto_CIMA_TintoLetras_Andalucia.md';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('📥 Resumen de Memoria CIMA descargado.', 'emerald');
-    }
 
     /* =========================================================================
        8D. PACK INNOVACIÓN COMPLETO (INTRO CINEMA, ESCENARIOS HUELVA, QR OFFLINE,
@@ -8499,22 +8446,260 @@
       };
     })();
 
-    // 6. Clase Demo 3ºA para el Jurado de la Junta de Andalucía
+    // 6. Gestor Integral de Clases y Alumnado Completo (nombres completos en todos los juegos + control de turnos)
+    const ClassRosterHub = {
+      KEY: 'tinto_classes_v10',
+      TURNS_KEY: 'tinto_turns_session_v10',
+      data: null,
+
+      defaultClasses() {
+        return {
+          activeId: '3A',
+          classes: {
+            '3A': {
+              id: '3A', name: '3ºA (Ejemplo)', grade: 3,
+              students: [
+                'Lucía García', 'Mateo Ruiz', 'Sofía Navarro', 'Hugo Romero', 'Martina Delgado',
+                'Leo Serrano', 'Valeria Moreno', 'Daniel Ortega', 'Paula Castro', 'Adrián Vargas'
+              ]
+            }
+          }
+        };
+      },
+
+      load() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(this.KEY) || 'null');
+          if (parsed && parsed.classes && Object.keys(parsed.classes).length) {
+            this.data = parsed;
+          } else {
+            this.data = this.defaultClasses();
+            // Importar automáticamente alumnos que ya estuvieran en el Cuaderno Docente
+            const db = loadTeacherDB();
+            Object.entries(db).forEach(([g, studentsObj]) => {
+              const names = Object.values(studentsObj || {}).map(s => s.name).filter(Boolean);
+              if (names.length) {
+                const cid = `G${g}`;
+                this.data.classes[cid] = { id: cid, name: `${g}º Primaria`, grade: Number(g), students: names };
+                this.data.activeId = cid;
+              }
+            });
+            this.save();
+          }
+        } catch (e) {
+          this.data = this.defaultClasses();
+        }
+        if (!this.data.classes[this.data.activeId]) {
+          this.data.activeId = Object.keys(this.data.classes)[0];
+        }
+        return this.data;
+      },
+
+      save() {
+        try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (e) {}
+      },
+
+      getPlayedSet() {
+        try { return new Set(JSON.parse(sessionStorage.getItem(this.TURNS_KEY) || '[]')); }
+        catch (e) { return new Set(); }
+      },
+
+      markPlayed(name) {
+        if (!name) return;
+        const set = this.getPlayedSet();
+        set.add(name.trim().toLowerCase());
+        try { sessionStorage.setItem(this.TURNS_KEY, JSON.stringify([...set])); } catch (e) {}
+        this.refreshAllSelectors();
+      },
+
+      resetTurns() {
+        try { sessionStorage.removeItem(this.TURNS_KEY); } catch (e) {}
+        this.refreshAllSelectors();
+        this.renderModal();
+        showToast('🔄 Turnos reiniciados: toda la clase vuelve a estar disponible.', 'cyan');
+      },
+
+      getActiveClass() {
+        if (!this.data) this.load();
+        return this.data.classes[this.data.activeId] || Object.values(this.data.classes)[0];
+      },
+
+      getActiveStudents() {
+        const cls = this.getActiveClass();
+        return cls ? [...cls.students] : [];
+      },
+
+      setActive(id) {
+        if (!this.data) this.load();
+        if (this.data.classes[id]) {
+          this.data.activeId = id;
+          this.save();
+          this.refreshAllSelectors();
+          this.renderModal();
+        }
+      },
+
+      createClass(name, grade) {
+        if (!this.data) this.load();
+        const clean = name.trim();
+        if (!clean) { showToast('Escribe un nombre para la clase (ej: 4ºA).', 'orange'); return; }
+        const id = 'C_' + Date.now();
+        this.data.classes[id] = { id, name: clean, grade: Number(grade) || 3, students: [] };
+        this.data.activeId = id;
+        this.save();
+        this.refreshAllSelectors();
+        this.renderModal();
+        showToast(`✅ Clase "${clean}" creada. Pega ahora la lista completa de alumnos/as.`, 'emerald');
+      },
+
+      deleteActiveClass() {
+        if (!this.data) this.load();
+        const keys = Object.keys(this.data.classes);
+        if (keys.length <= 1) { showToast('Debe quedar al menos una clase activa.', 'orange'); return; }
+        const oldName = this.data.classes[this.data.activeId]?.name || '';
+        delete this.data.classes[this.data.activeId];
+        this.data.activeId = Object.keys(this.data.classes)[0];
+        this.save();
+        this.refreshAllSelectors();
+        this.renderModal();
+        showToast(`🗑️ Clase "${oldName}" eliminada.`, 'cyan');
+      },
+
+      saveActiveStudentsFromText(raw) {
+        if (!this.data) this.load();
+        const cls = this.getActiveClass();
+        if (!cls) return;
+        const seen = new Set();
+        const list = raw.split(/[\n,;]+/).map(s => s.trim()).filter(s => {
+          if (!s) return false;
+          const k = s.toLowerCase();
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+        cls.students = list;
+        this.save();
+        // Sincronizar automáticamente con el Cuaderno Docente del curso correspondiente
+        const db = loadTeacherDB();
+        const gKey = String(cls.grade || 3);
+        if (!db[gKey]) db[gKey] = {};
+        list.forEach(n => {
+          const k = getStudentKey(n);
+          if (!db[gKey][k]) {
+            db[gKey][k] = { name: n, stats: { hits: 0, misses: 0, points: 0, byCat: {} }, grades: { ce1: '', ce2: '', ce3: '', ce4: '', ce5: '' }, notes: `Clase ${cls.name}` };
+          }
+        });
+        saveTeacherDB(db);
+        this.refreshAllSelectors();
+        this.renderModal();
+        showToast(`✅ ¡${list.length} alumnos/as guardados en "${cls.name}" y disponibles en todos los juegos!`, 'emerald');
+      },
+
+      pickRandomStudent(excludeName = '') {
+        const all = this.getActiveStudents();
+        if (!all.length) return null;
+        const played = this.getPlayedSet();
+        const ex = (excludeName || '').trim().toLowerCase();
+        let pool = all.filter(n => !played.has(n.toLowerCase()) && n.toLowerCase() !== ex);
+        if (!pool.length) pool = all.filter(n => n.toLowerCase() !== ex);
+        if (!pool.length) pool = all;
+        return pool[Math.floor(Math.random() * pool.length)];
+      },
+
+      refreshAllSelectors() {
+        if (!this.data) this.load();
+        const classes = Object.values(this.data.classes);
+        const active = this.getActiveClass();
+        const students = this.getActiveStudents();
+        const played = this.getPlayedSet();
+
+        const classOptsHtml = classes.map(c =>
+          `<option value="${escapeHtml(c.id)}" ${c.id === active.id ? 'selected' : ''}>${escapeHtml(c.name)} (${c.students.length} alum.)</option>`
+        ).join('');
+
+        ['homeClassSelect', 'duelClassSelect', 'wheelClassSelect', 'crClassSelect'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = classOptsHtml;
+        });
+
+        const buildStudentOptions = (placeholder) =>
+          `<option value="">${placeholder} (${students.length})</option>` +
+          students.map(n => {
+            const done = played.has(n.toLowerCase()) ? ' ✅' : '';
+            return `<option value="${escapeHtml(n)}">${escapeHtml(n)}${done}</option>`;
+          }).join('');
+
+        const homeSel = document.getElementById('homeStudentSelect');
+        if (homeSel) homeSel.innerHTML = buildStudentOptions('— Elegir alumno/a de la clase —');
+        const p1Sel = document.getElementById('duelP1Select');
+        if (p1Sel) p1Sel.innerHTML = buildStudentOptions('— Elegir Jugador 1 de la clase —');
+        const p2Sel = document.getElementById('duelP2Select');
+        if (p2Sel) p2Sel.innerHTML = buildStudentOptions('— Elegir Jugador 2 de la clase —');
+        const dipSel = document.getElementById('diplomaStudentSelect');
+        if (dipSel) dipSel.innerHTML = buildStudentOptions('Elegir de mi clase...');
+      },
+
+      renderModal() {
+        if (!this.data) this.load();
+        const cls = this.getActiveClass();
+        if (!cls) return;
+        const ta = document.getElementById('crStudentsTextarea');
+        const badge = document.getElementById('crCountBadge');
+        const chips = document.getElementById('crChipsPreview');
+        if (ta) ta.value = cls.students.join('\n');
+        if (badge) badge.textContent = `${cls.students.length} alumnos/as`;
+        if (chips) {
+          const played = this.getPlayedSet();
+          if (!cls.students.length) {
+            chips.innerHTML = '<span class="text-xs text-[#94a3b8] font-bold">Esta clase aún no tiene alumnos/as. Pega la lista arriba y pulsa Guardar.</span>';
+          } else {
+            chips.innerHTML = cls.students.map(n => {
+              const done = played.has(n.toLowerCase());
+              return `<button type="button" data-pick-student="${escapeHtml(n)}" class="cr-chip px-2.5 py-1 rounded-lg text-xs font-extrabold border transition ${done ? 'bg-[#10b981]/20 border-[#10b981] text-[#a7f3d0]' : 'bg-[#121942] border-[#38bdf8]/45 text-white hover:border-[#fde047]'}">${escapeHtml(n)}${done ? ' ✅' : ''}</button>`;
+            }).join('');
+            chips.querySelectorAll('.cr-chip').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const chosen = btn.dataset.pickStudent;
+                state.p1.name = chosen;
+                const inp = document.getElementById('player1NameInput');
+                if (inp) inp.value = chosen;
+                document.getElementById('classRosterModal').classList.add('hidden');
+                showToast(`👤 Seleccionado/a: ${chosen}`, 'emerald');
+              });
+            });
+          }
+        }
+      }
+    };
+
+    // Clase de ejemplo 3ºA (10 alumnos con nombres completos reales, sin iniciales)
     function loadDemoClass3A() {
+      const demoRows = [
+        ['Lucía García', 18, 3, 2950, { ce1: 'SB', ce2: 'NT', ce3: 'SB', ce4: 'NT', ce5: 'SB' }, 'Gran fluidez en Soga de las Letras | Autoeval: 🤩 ¡Genial!', [65, 76, 84, 86]],
+        ['Mateo Ruiz', 15, 4, 2425, { ce1: 'NT', ce2: 'BI', ce3: 'NT', ce4: 'NT', ce5: 'SB' }, 'Perfil NEAE: TDAH — Excelente con micro-retos de 5 | Autoeval: 🙂 He aprendido', [52, 64, 72, 79]],
+        ['Sofía Navarro', 21, 1, 3600, { ce1: 'SB', ce2: 'SB', ce3: 'SB', ce4: 'SB', ce5: 'SB' }, 'Liderazgo cooperativo en PDI | Autoeval: 🤩 ¡Genial!', [80, 88, 92, 95]],
+        ['Hugo Romero', 12, 5, 1875, { ce1: 'BI', ce2: 'SU', ce3: 'BI', ce4: 'NT', ce5: 'NT' }, 'Perfil NEAE: Dislexia (fondo crema + Lexend) — Notable mejora', [45, 55, 65, 71]],
+        ['Martina Delgado', 16, 2, 2700, { ce1: 'NT', ce2: 'SB', ce3: 'NT', ce4: 'SB', ce5: 'SB' }, 'Perfil NEAE: Auditiva (subtítulos XL) | Autoeval: 🤩 ¡Genial!', [70, 78, 84, 89]],
+        ['Leo Serrano', 14, 3, 2250, { ce1: 'NT', ce2: 'NT', ce3: 'BI', ce4: 'NT', ce5: 'SB' }, 'Perfil NEAE: TEA (Modo Calma + pasos claros) | Muy constante', [58, 68, 76, 82]],
+        ['Valeria Moreno', 19, 2, 3150, { ce1: 'SB', ce2: 'SB', ce3: 'NT', ce4: 'SB', ce5: 'SB' }, 'Destaca en vocabulario y datos curiosos | Autoeval: 🤩 ¡Genial!', [74, 81, 87, 90]],
+        ['Daniel Ortega', 15, 3, 2500, { ce1: 'NT', ce2: 'NT', ce3: 'NT', ce4: 'BI', ce5: 'NT' }, 'Buen ritmo en lectura relámpago 5,5s | Autoeval: 🙂 He aprendido', [60, 70, 77, 83]],
+        ['Paula Castro', 17, 2, 2850, { ce1: 'SB', ce2: 'NT', ce3: 'SB', ce4: 'NT', ce5: 'SB' }, 'Excelente ortografía y trabajo en equipo | Autoeval: 🤩 ¡Genial!', [68, 79, 85, 89]],
+        ['Adrián Vargas', 13, 4, 2100, { ce1: 'BI', ce2: 'NT', ce3: 'BI', ce4: 'NT', ce5: 'NT' }, 'Progreso constante en gramática | Autoeval: 🙂 He aprendido', [50, 62, 70, 76]]
+      ];
       const db = loadTeacherDB();
-      db['3'] = {
-        a_g: { name: 'A.G. (3ºA)', stats: { hits: 18, misses: 3, points: 2950, byCat: {} }, grades: { ce1: 'SB', ce2: 'NT', ce3: 'SB', ce4: 'NT', ce5: 'SB' }, notes: 'Gran fluidez en Soga de las Letras | Autoeval: 🤩 ¡Genial!', history: [65, 76, 84, 86] },
-        b_m: { name: 'B.M. (3ºA)', stats: { hits: 15, misses: 4, points: 2425, byCat: {} }, grades: { ce1: 'NT', ce2: 'BI', ce3: 'NT', ce4: 'NT', ce5: 'SB' }, notes: 'Perfil NEAE: TDAH — Excelente con micro-retos de 5 | Autoeval: 🙂 He aprendido', history: [52, 64, 72, 79] },
-        c_r: { name: 'C.R. (3ºA)', stats: { hits: 21, misses: 1, points: 3600, byCat: {} }, grades: { ce1: 'SB', ce2: 'SB', ce3: 'SB', ce4: 'SB', ce5: 'SB' }, notes: 'Liderazgo cooperativo en PDI | Autoeval: 🤩 ¡Genial!', history: [80, 88, 92, 95] },
-        d_l: { name: 'D.L. (3ºA)', stats: { hits: 12, misses: 5, points: 1875, byCat: {} }, grades: { ce1: 'BI', ce2: 'SU', ce3: 'BI', ce4: 'NT', ce5: 'NT' }, notes: 'Perfil NEAE: Dislexia (fondo crema + Lexend) — Notable mejora', history: [45, 55, 65, 71] },
-        e_s: { name: 'E.S. (3ºA)', stats: { hits: 16, misses: 2, points: 2700, byCat: {} }, grades: { ce1: 'NT', ce2: 'SB', ce3: 'NT', ce4: 'SB', ce5: 'SB' }, notes: 'Perfil NEAE: Auditiva (subtítulos XL) | Autoeval: 🤩 ¡Genial!', history: [70, 78, 84, 89] },
-        f_p: { name: 'F.P. (3ºA)', stats: { hits: 14, misses: 3, points: 2250, byCat: {} }, grades: { ce1: 'NT', ce2: 'NT', ce3: 'BI', ce4: 'NT', ce5: 'SB' }, notes: 'Perfil NEAE: TEA (Modo Calma + pasos claros) | Muy constante', history: [58, 68, 76, 82] }
-      };
+      db['3'] = {};
+      demoRows.forEach(([name, hits, misses, points, grades, notes, history]) => {
+        db['3'][getStudentKey(name)] = { name, stats: { hits, misses, points, byCat: {} }, grades, notes, history };
+      });
       saveTeacherDB(db);
+      ClassRosterHub.load();
+      ClassRosterHub.data.classes['3A'] = { id: '3A', name: '3ºA (Ejemplo)', grade: 3, students: demoRows.map(r => r[0]) };
+      ClassRosterHub.data.activeId = '3A';
+      ClassRosterHub.save();
+      ClassRosterHub.refreshAllSelectors();
       teacherCurrentGrade = 3;
       renderTeacherPanel();
-      renderCimaDossier();
-      showToast('🧪 ¡Clase Demo 3ºA cargada con 6 alumnos, perfiles DUA y gráfica de 4 sesiones!', 'emerald');
+      showToast('🧪 ¡Clase Ejemplo 3ºA cargada con 10 alumnos/as completos y gráfica de evolución!', 'emerald');
     }
 
     // 7. Torneo de Aula Eliminatorio
@@ -8635,7 +8820,7 @@
 
         ctx.textAlign = 'center';
         ctx.fillStyle = '#34d399'; ctx.font = 'bold 20px Orbitron, sans-serif';
-        ctx.fillText('C.E.I.P. MUELLE DEL TINTO • PROYECTO CIMA ANDALUCÍA', c.width / 2, 95);
+        ctx.fillText('C.E.I.P. MUELLE DEL TINTO • TINTO LETRAS: ¡MISIÓN PRIMARIA!', c.width / 2, 95);
 
         ctx.fillStyle = '#fde047'; ctx.font = 'bold 54px Fredoka, sans-serif';
         ctx.fillText('DIPLOMA DE HONOR', c.width / 2, 175);
@@ -8861,7 +9046,112 @@
       });
       document.addEventListener('click', () => aulaDd && aulaDd.classList.add('hidden'));
 
+      // Gestor de Clases y Alumnado Completo (sincronizado en Portada, Soga, Ruleta, Torneo, Diplomas y Cuaderno)
+      ClassRosterHub.load();
+      ClassRosterHub.refreshAllSelectors();
+
+      const openClassRosterModal = () => {
+        ClassRosterHub.refreshAllSelectors();
+        ClassRosterHub.renderModal();
+        document.getElementById('classRosterModal').classList.remove('hidden');
+      };
+      ['menuBtnClasses', 'btnHomeOpenClasses', 'btnHomeOpenClassesMini', 'btnDuelManageClasses', 'btnTeacherOpenClasses', 'btnOpenClassesFromQR'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => {
+          document.getElementById('presentQRModal')?.classList.add('hidden');
+          openClassRosterModal();
+        });
+      });
+      document.getElementById('btnCloseClassRoster').addEventListener('click', () => document.getElementById('classRosterModal').classList.add('hidden'));
+      document.getElementById('crClassSelect').addEventListener('change', (e) => ClassRosterHub.setActive(e.target.value));
+      document.getElementById('btnCrCreateClass').addEventListener('click', () => {
+        ClassRosterHub.createClass(document.getElementById('crNewClassName').value, document.getElementById('crNewClassGrade').value);
+        document.getElementById('crNewClassName').value = '';
+      });
+      document.getElementById('btnCrDeleteClass').addEventListener('click', () => ClassRosterHub.deleteActiveClass());
+      document.getElementById('btnCrSaveList').addEventListener('click', () => {
+        ClassRosterHub.saveActiveStudentsFromText(document.getElementById('crStudentsTextarea').value);
+      });
+      document.getElementById('btnCrResetTurns').addEventListener('click', () => ClassRosterHub.resetTurns());
+      document.getElementById('btnCrLoadExample').addEventListener('click', () => {
+        document.getElementById('crStudentsTextarea').value = [
+          'Lucía García', 'Mateo Ruiz', 'Sofía Navarro', 'Hugo Romero', 'Martina Delgado',
+          'Leo Serrano', 'Valeria Moreno', 'Daniel Ortega', 'Paula Castro', 'Adrián Vargas'
+        ].join('\n');
+      });
+
+      // Selector de Clase/Alumno en Portada
+      document.getElementById('homeClassSelect').addEventListener('change', (e) => {
+        ClassRosterHub.setActive(e.target.value);
+        const cls = ClassRosterHub.getActiveClass();
+        if (cls && cls.grade) {
+          const gBtn = document.querySelector(`.grade-choice[data-grade="${cls.grade}"]`);
+          if (gBtn) gBtn.click();
+        }
+      });
+      document.getElementById('homeStudentSelect').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        state.p1.name = e.target.value;
+        document.getElementById('player1NameInput').value = e.target.value;
+        showToast(`👤 Jugador/a elegido/a: ${e.target.value}`, 'emerald');
+      });
+      document.getElementById('btnHomeRandomStudent').addEventListener('click', () => {
+        const picked = ClassRosterHub.pickRandomStudent(state.p1.name);
+        if (!picked) { showToast('Añade alumnos/as en «👥 Clases» primero.', 'orange'); return; }
+        state.p1.name = picked;
+        document.getElementById('player1NameInput').value = picked;
+        document.getElementById('homeStudentSelect').value = picked;
+        SoundFX.playTone('tick');
+        showToast(`🎲 ¡Turno de ${picked}!`, 'gold');
+      });
+
+      // Selector de Clase/Rivales y Avatar P2 en Soga de las Letras / Duelo Local
+      document.getElementById('duelClassSelect').addEventListener('change', (e) => ClassRosterHub.setActive(e.target.value));
+      document.getElementById('duelP1Select').addEventListener('change', (e) => {
+        if (e.target.value) document.getElementById('duelP1Input').value = e.target.value;
+      });
+      document.getElementById('duelP2Select').addEventListener('change', (e) => {
+        if (e.target.value) document.getElementById('duelP2Input').value = e.target.value;
+      });
+      document.getElementById('btnDuelRandomPair').addEventListener('click', () => {
+        const p1 = ClassRosterHub.pickRandomStudent('');
+        if (!p1) { showToast('Añade al menos 2 alumnos/as en «👥 Clases».', 'orange'); return; }
+        const p2 = ClassRosterHub.pickRandomStudent(p1);
+        if (!p2) { showToast('Necesitas al menos 2 alumnos/as en la clase.', 'orange'); return; }
+        document.getElementById('duelP1Input').value = p1;
+        document.getElementById('duelP2Input').value = p2;
+        document.getElementById('duelP1Select').value = p1;
+        document.getElementById('duelP2Select').value = p2;
+        SoundFX.playTone('tick');
+        showToast(`🎲 ¡Duelo sorteado: ${p1} vs ${p2}!`, 'gold');
+      });
+
+      // Selector visual de Avatar 3D para Jugador 2 en Soga / Duelo
+      const renderP2AvatarPicker = () => {
+        const wrap = document.getElementById('duelP2AvatarPicker');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        ANIME_PIRATE_AVATARS.forEach((svg, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-9 h-9 rounded-xl p-0.5 border-2 transition ${state.p2.avatar === idx ? 'border-[#fde047] bg-[#ff6f61]/30 scale-110' : 'border-white/20 bg-[#0b102c] opacity-80 hover:opacity-100'}`;
+          b.innerHTML = svg;
+          b.title = AVATAR_PROFILES[idx]?.name || `Avatar ${idx + 1}`;
+          b.addEventListener('click', () => {
+            state.p2.avatar = idx;
+            renderP2AvatarPicker();
+            SoundFX.playTone('tick');
+          });
+          wrap.appendChild(b);
+        });
+      };
+      renderP2AvatarPicker();
+
+      // Torneo de Aula (precarga automáticamente la clase activa completa)
       document.getElementById('menuBtnTournament').addEventListener('click', () => {
+        const ti = document.getElementById('tourneyInput');
+        const list = ClassRosterHub.getActiveStudents();
+        if (ti && !ti.value.trim() && list.length) ti.value = list.join(', ');
         document.getElementById('tournamentModal').classList.remove('hidden');
         TournamentHub.render();
       });
@@ -8869,16 +9159,26 @@
       document.getElementById('btnTourneyCreate').addEventListener('click', () => TournamentHub.create(document.getElementById('tourneyInput').value));
       document.getElementById('btnTourneyReset').addEventListener('click', () => { TournamentHub.data = null; TournamentHub.save(); TournamentHub.render(); });
       document.getElementById('btnTourneyLoadClass').addEventListener('click', () => {
-        const db = loadTeacherDB();
-        const list = Object.values(db[String(state.grade)] || db['3'] || {}).map(s => s.name);
-        if (!list.length) { showToast('No hay alumnos en este curso. Prueba «Cargar Clase Demo 3ºA».', 'orange'); return; }
+        let list = ClassRosterHub.getActiveStudents();
+        if (!list.length) {
+          const db = loadTeacherDB();
+          list = Object.values(db[String(state.grade)] || db['3'] || {}).map(s => s.name);
+        }
+        if (!list.length) { showToast('No hay alumnos en la clase activa. Ábrela en «👥 Mis Clases».', 'orange'); return; }
         document.getElementById('tourneyInput').value = list.join(', ');
+        showToast(`📥 ${list.length} alumnos/as cargados en el torneo.`, 'emerald');
       });
 
-      // Diplomas PNG
+      // Diplomas PNG (con selector rápido de alumnos de la clase)
       document.getElementById('menuBtnDiploma').addEventListener('click', () => {
+        ClassRosterHub.refreshAllSelectors();
         if (!document.getElementById('diplomaNameInput').value) document.getElementById('diplomaNameInput').value = state.p1.name;
         document.getElementById('diplomaModal').classList.remove('hidden');
+        DiplomaHub.draw();
+      });
+      document.getElementById('diplomaStudentSelect').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        document.getElementById('diplomaNameInput').value = e.target.value;
         DiplomaHub.draw();
       });
       document.getElementById('btnCloseDiploma').addEventListener('click', () => document.getElementById('diplomaModal').classList.add('hidden'));
@@ -8936,7 +9236,7 @@
         r.readAsText(file);
       });
 
-      // Presentación QR Offline + Clase Demo 3ºA
+      // Compartir con QR Offline + Clase de Ejemplo
       document.getElementById('menuBtnPresentQR').addEventListener('click', () => {
         const url = 'https://cmrteacher.github.io/tinto-letras-primaria/';
         document.getElementById('offlineQrSlot').innerHTML = OfflineQR.renderSVG(url);
@@ -8948,10 +9248,6 @@
         document.getElementById('presentQRModal').classList.add('hidden');
         openTeacherPanel();
         loadDemoClass3A();
-      });
-      document.getElementById('btnOpenCimaFromQR').addEventListener('click', () => {
-        document.getElementById('presentQRModal').classList.add('hidden');
-        document.getElementById('btnOpenCima').click();
       });
 
       // Escenarios de Huelva + Replay Intro
@@ -9001,8 +9297,16 @@
         saveTeacherDB(db);
         document.getElementById('bulkRosterTextarea').value = '';
         document.getElementById('bulkRosterDrawer').classList.add('hidden');
+        // Sincronizar también en Mis Clases para que aparezcan en Portada, Soga, Ruleta y Torneo
+        const activeCls = ClassRosterHub.getActiveClass();
+        if (activeCls) {
+          const merged = [...new Set([...activeCls.students, ...names])];
+          activeCls.students = merged;
+          ClassRosterHub.save();
+          ClassRosterHub.refreshAllSelectors();
+        }
         renderTeacherPanel();
-        showToast(`✅ ${added} alumnos/as añadidos a ${teacherCurrentGrade}º de Primaria.`, 'emerald');
+        showToast(`✅ ${added} alumnos/as añadidos a ${teacherCurrentGrade}º de Primaria y sincronizados en todos los juegos.`, 'emerald');
       });
 
       // Selector de 6 Avatares 3D 360° que saludan y cuentan chistes de Lengua al pinchar
@@ -9188,6 +9492,7 @@
         const name = getPlayerNameOrWarn();
         if (!name) return;
         state.p1.name = name;
+        ClassRosterHub.markPlayed(name);
         state.mode = 'solo';
         startBattle();
       });
@@ -9202,13 +9507,17 @@
         document.getElementById('localDuelConfigBox').classList.remove('hidden');
         document.getElementById('onlinePlayersArea').classList.add('hidden');
         document.getElementById('duelP1Input').value = state.p1.name;
+        ClassRosterHub.refreshAllSelectors();
+        renderP2AvatarPicker();
         switchView('viewLobby');
       });
 
       document.getElementById('btnLaunchSogaSimultaneous').addEventListener('click', () => {
         state.p1.name = document.getElementById('duelP1Input').value.trim() || 'Equipo 1';
         state.p2.name = document.getElementById('duelP2Input').value.trim() || 'Equipo 2';
-        state.p2.avatar = (state.p1.avatar + 1) % ANIME_PIRATE_AVATARS.length;
+        if (state.p2.avatar === state.p1.avatar) state.p2.avatar = (state.p1.avatar + 1) % ANIME_PIRATE_AVATARS.length;
+        ClassRosterHub.markPlayed(state.p1.name);
+        ClassRosterHub.markPlayed(state.p2.name);
         SogaGame.start();
       });
 
@@ -9228,23 +9537,7 @@
         btn.addEventListener('click', () => SogaGame.useWC(Number(btn.dataset.sp), btn.dataset.swc));
       });
 
-      // Dossier Proyecto Innovación Junta de Andalucía (Programa CIMA)
-      const openCimaDossier = () => {
-        stopAllTimers();
-        SogaGame.stop();
-        OnlinePresence.stop();
-        renderCimaDossier();
-        switchView('viewInnovation');
-      };
-      document.getElementById('btnOpenCima').addEventListener('click', openCimaDossier);
-      document.getElementById('btnHomeOpenCima').addEventListener('click', openCimaDossier);
-      document.getElementById('btnCimaBack').addEventListener('click', () => switchView('viewHome'));
-      document.getElementById('btnDownloadCimaTxt').addEventListener('click', downloadCimaSummaryMd);
-      document.getElementById('btnPrintCima').addEventListener('click', () => {
-        document.body.classList.add('printing-cima');
-        window.print();
-        setTimeout(() => document.body.classList.remove('printing-cima'), 800);
-      });
+      // (Memoria externa disponible en el repositorio, juego limpio para el aula)
 
       // Autoevaluación DUA / LOMLOE (CPSAA1) en pantalla final
       document.querySelectorAll('.meta-btn').forEach(btn => {
@@ -9276,7 +9569,9 @@
       document.getElementById('btnLaunchLocalBattle').addEventListener('click', () => {
         state.p1.name = document.getElementById('duelP1Input').value.trim() || 'Jugador 1';
         state.p2.name = document.getElementById('duelP2Input').value.trim() || 'Jugador 2';
-        state.p2.avatar = (state.p1.avatar + 1) % ANIME_PIRATE_AVATARS.length;
+        if (state.p2.avatar === state.p1.avatar) state.p2.avatar = (state.p1.avatar + 1) % ANIME_PIRATE_AVATARS.length;
+        ClassRosterHub.markPlayed(state.p1.name);
+        ClassRosterHub.markPlayed(state.p2.name);
         state.mode = 'local_battle';
         startBattle();
       });
@@ -9345,8 +9640,14 @@
           };
           saveTeacherDB(db);
           inp.value = '';
+          const activeCls = ClassRosterHub.getActiveClass();
+          if (activeCls && !activeCls.students.some(s => s.toLowerCase() === name.toLowerCase())) {
+            activeCls.students.push(name);
+            ClassRosterHub.save();
+            ClassRosterHub.refreshAllSelectors();
+          }
           renderTeacherPanel();
-          showToast(`✅ ${name} añadido/a a ${teacherCurrentGrade}º de Primaria.`, 'emerald');
+          showToast(`✅ ${name} añadido/a a ${teacherCurrentGrade}º de Primaria y a la clase activa.`, 'emerald');
         } else {
           showToast('Ese alumno/a ya existe en este curso.', 'cyan');
         }
@@ -9505,21 +9806,34 @@
       document.getElementById('btnPlayAgain').addEventListener('click', startBattle);
       document.getElementById('btnSummaryHome').addEventListener('click', () => switchView('viewHome'));
 
-      // Ruleta Pirata
-      const openWheel = () => {
-        document.getElementById('wheelModal').classList.remove('hidden');
+      // Ruleta de Aula (carga automáticamente TODOS los alumnos de la clase activa)
+      const loadActiveClassIntoWheel = () => {
+        const list = ClassRosterHub.getActiveStudents();
         const ta = document.getElementById('wheelTextArea');
-        if (!ta.value.trim()) ta.value = Wheel.names.join(', ');
+        if (list.length) {
+          ta.value = list.join(', ');
+        } else if (!ta.value.trim()) {
+          ta.value = Wheel.names.join(', ');
+        }
         Wheel.syncFromText();
+      };
+      const openWheel = () => {
+        ClassRosterHub.refreshAllSelectors();
+        document.getElementById('wheelModal').classList.remove('hidden');
+        loadActiveClassIntoWheel();
       };
       document.getElementById('btnOpenWheel').addEventListener('click', openWheel);
       document.getElementById('btnSummaryWheel').addEventListener('click', openWheel);
+      document.getElementById('wheelClassSelect').addEventListener('change', (e) => {
+        ClassRosterHub.setActive(e.target.value);
+        loadActiveClassIntoWheel();
+      });
       document.getElementById('btnCloseWheel').addEventListener('click', () => {
         document.getElementById('wheelModal').classList.add('hidden');
       });
       document.getElementById('wheelTextArea').addEventListener('input', () => Wheel.syncFromText());
       document.getElementById('btnSampleClass').addEventListener('click', () => {
-        document.getElementById('wheelTextArea').value = 'Lucas, Martina, Daniel, Lucía, Alejandro, Paula, Pablo, Elena';
+        document.getElementById('wheelTextArea').value = 'Lucía García, Mateo Ruiz, Sofía Navarro, Hugo Romero, Martina Delgado, Leo Serrano, Valeria Moreno, Daniel Ortega, Paula Castro, Adrián Vargas';
         Wheel.syncFromText();
       });
       document.getElementById('btnSpinWheel').addEventListener('click', () => Wheel.spin());
@@ -9529,19 +9843,24 @@
         document.getElementById('wheelPick2').textContent = '---';
         document.getElementById('wheelSpinHint').textContent = 'Elige P1';
       });
-      document.getElementById('btnConfirmWheelPair').addEventListener('click', () => {
+      const launchFromWheel = (asSoga) => {
         if (!Wheel.pick1 || !Wheel.pick2) {
           showToast('Gira la ruleta dos veces para elegir a los 2 duelistas.', 'orange');
           return;
         }
         state.p1.name = Wheel.pick1;
         state.p2.name = Wheel.pick2;
-        state.p2.avatar = (state.p1.avatar + 1) % ANIME_PIRATE_AVATARS.length;
+        if (state.p2.avatar === state.p1.avatar) state.p2.avatar = (state.p1.avatar + 1) % ANIME_PIRATE_AVATARS.length;
+        ClassRosterHub.markPlayed(Wheel.pick1);
+        ClassRosterHub.markPlayed(Wheel.pick2);
         state.mode = 'local_battle';
         document.getElementById('player1NameInput').value = Wheel.pick1;
         document.getElementById('wheelModal').classList.add('hidden');
-        SogaGame.start();
-      });
+        if (asSoga) SogaGame.start();
+        else startBattle();
+      };
+      document.getElementById('btnConfirmWheelPair').addEventListener('click', () => launchFromWheel(true));
+      document.getElementById('btnConfirmWheelDuel').addEventListener('click', () => launchFromWheel(false));
 
       document.getElementById('btnMicNames').addEventListener('click', () => {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;

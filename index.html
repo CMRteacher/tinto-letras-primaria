@@ -1187,6 +1187,11 @@
   <button type="button" id="btnExitImmersiveFS" class="fixed top-2 right-2 z-50 btn-cyber bg-[#071525]/92 text-[#fde68a] border border-[#f5cb68]/80 font-black text-xs px-3 py-1.5 rounded-full shadow-2xl items-center gap-1.5 backdrop-blur-md">
     <span>✕</span><span>Salir Pantalla Completa</span>
   </button>
+  <!-- Banner automático cuando se detecta una versión nueva del juego -->
+  <div id="updateAvailableBanner" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 bg-[#071525]/96 border-2 border-[#2dd4bf] text-white px-4 py-2.5 rounded-2xl shadow-2xl backdrop-blur-xl flex flex-wrap items-center justify-center gap-3 max-w-md w-[92%]">
+    <span id="updateBannerText" class="text-xs font-bold text-[#e2e8f0]">✨ ¡Hay una nueva versión con mejoras disponible!</span>
+    <button type="button" id="btnBannerApplyUpdate" class="btn-cyber bg-gradient-to-r from-[#2dd4bf] to-[#fde68a] text-[#071423] font-black text-xs px-3 py-1.5 rounded-xl">🔄 Actualizar ahora</button>
+  </div>
   <!-- INTRO CINEMATOGRÁFICA ANIMADA 100% OFFLINE (ESTILO SOGATIRA MATEMÁTICA) -->
   <div id="introCinemaOverlay" class="hidden fixed inset-0 z-50 bg-[#0b102c] flex flex-col items-center justify-center p-4 overflow-hidden" style="z-index: 90;">
     <canvas id="introCinemaCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
@@ -1283,7 +1288,11 @@
             <button type="button" id="menuBtnScenery" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#38bdf8] flex items-center justify-between gap-2"><span>🌅 Escenario Huelva:</span><span id="menuSceneryName" class="text-[#fde68a]">Muelle</span></button>
             <button type="button" id="menuBtnA11y" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#ddd6fe] flex items-center gap-2"><span>♿</span><span>Accesibilidad y Dificultad Adaptativa</span></button>
             <button type="button" id="menuBtnReplayIntro" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#cbd5e1] flex items-center gap-2"><span>🎬</span><span>Ver Intro Animada</span></button>
-            <button type="button" id="menuBtnForceUpdate" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#2dd4bf] flex items-center gap-2 border-t border-white/10 pt-2"><span>🔄</span><span>Actualizar a última versión</span></button>
+            <button type="button" id="menuBtnForceUpdate" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#2dd4bf] flex items-center justify-between gap-2 border-t border-white/10 pt-2"><span>🔄 Comprobar mejoras ahora</span><span class="text-[10px] text-[#94a3b8]">v16</span></button>
+            <label class="w-full px-3 py-1.5 rounded-xl hover:bg-white/5 text-[11px] font-bold text-[#cbd5e1] flex items-center justify-between gap-2 cursor-pointer" onclick="event.stopPropagation()">
+              <span>✨ Auto-actualizar al abrir</span>
+              <input type="checkbox" id="chkAutoReloadUpdates" checked class="w-4 h-4 accent-[#2dd4bf]" />
+            </label>
           </div>
         </div>
         <button type="button" id="btnOpenWheel" class="btn-cyber bg-[#2a2212] hover:bg-[#3f3318] text-[#fde68a] font-bold text-[11px] px-2.5 py-1 rounded-xl border border-[#f5cb68]/55 flex items-center gap-1">
@@ -9246,13 +9255,58 @@
             location.reload();
           }
         });
-        navigator.serviceWorker.register('./sw.js?v=15', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=16', { updateViaCache: 'none' })
           .then(reg => { try { reg.update(); } catch (e) {} })
           .catch(() => {});
       }
+
+      // Detector automático de mejoras (version.json) con casilla de auto-actualización
+      const APP_VERSION = 'v16';
+      const AUTO_UPD_KEY = 'tinto_auto_reload_updates_v16';
+      const chkAutoUpd = document.getElementById('chkAutoReloadUpdates');
+      const isAutoUpdateEnabled = () => localStorage.getItem(AUTO_UPD_KEY) !== '0';
+      if (chkAutoUpd) {
+        chkAutoUpd.checked = isAutoUpdateEnabled();
+        chkAutoUpd.addEventListener('change', () => {
+          try { localStorage.setItem(AUTO_UPD_KEY, chkAutoUpd.checked ? '1' : '0'); } catch (e) {}
+          showToast(chkAutoUpd.checked ? '✨ Auto-actualización activada: siempre cargarás la última versión.' : '🔔 Te avisaremos con un botón cuando haya mejoras.', 'cyan');
+        });
+      }
+      document.getElementById('btnBannerApplyUpdate')?.addEventListener('click', () => forceFreshAppReload(false));
+
+      const checkForAppUpdate = async (manual = false) => {
+        if (!location.protocol.startsWith('http')) return;
+        try {
+          const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const info = await res.json();
+          if (info && info.version && info.version !== APP_VERSION) {
+            if (isAutoUpdateEnabled()) {
+              const guardKey = `tinto_reloaded_to_${info.version}`;
+              if (!sessionStorage.getItem(guardKey)) {
+                sessionStorage.setItem(guardKey, '1');
+                showToast(`✨ ¡Nueva versión ${info.version} detectada! Actualizando automáticamente...`, 'emerald');
+                setTimeout(() => forceFreshAppReload(false), 900);
+                return;
+              }
+            }
+            const banner = document.getElementById('updateAvailableBanner');
+            const txt = document.getElementById('updateBannerText');
+            if (txt) txt.textContent = `✨ Nueva versión (${info.version}) disponible con mejoras`;
+            if (banner) banner.classList.remove('hidden');
+          } else if (manual) {
+            showToast(`✅ Ya tienes la última versión (${APP_VERSION}). Recargando caché...`, 'emerald');
+            setTimeout(() => forceFreshAppReload(false), 450);
+          }
+        } catch (e) {
+          if (manual) forceFreshAppReload(false);
+        }
+      };
+      setTimeout(() => checkForAppUpdate(false), 1800);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForAppUpdate(false); });
+
       document.getElementById('menuBtnForceUpdate')?.addEventListener('click', () => {
-        showToast('🔄 Limpiando caché y cargando la última versión...', 'cyan');
-        setTimeout(() => forceFreshAppReload(false), 350);
+        checkForAppUpdate(true);
       });
       const openInstallModal = () => document.getElementById('appInstallModal').classList.remove('hidden');
       document.getElementById('btnInstallApp').addEventListener('click', openInstallModal);

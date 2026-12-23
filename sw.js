@@ -1,10 +1,11 @@
-const CACHE_NAME = 'tinto-letras-v13';
+const CACHE_NAME = 'tinto-letras-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './music.m4a'
 ];
 
 self.addEventListener('install', (event) => {

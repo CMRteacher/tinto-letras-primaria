@@ -1288,7 +1288,7 @@
             <button type="button" id="menuBtnScenery" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#38bdf8] flex items-center justify-between gap-2"><span>🌅 Escenario Huelva:</span><span id="menuSceneryName" class="text-[#fde68a]">Muelle</span></button>
             <button type="button" id="menuBtnA11y" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#ddd6fe] flex items-center gap-2"><span>♿</span><span>Accesibilidad y Dificultad Adaptativa</span></button>
             <button type="button" id="menuBtnReplayIntro" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#cbd5e1] flex items-center gap-2"><span>🎬</span><span>Ver Intro Animada</span></button>
-            <button type="button" id="menuBtnForceUpdate" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#2dd4bf] flex items-center justify-between gap-2 border-t border-white/10 pt-2"><span>🔄 Comprobar mejoras ahora</span><span class="text-[10px] text-[#94a3b8]">v16</span></button>
+            <button type="button" id="menuBtnForceUpdate" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#2dd4bf] flex items-center justify-between gap-2 border-t border-white/10 pt-2"><span>🔄 Comprobar mejoras ahora</span><span class="text-[10px] text-[#94a3b8]">v17</span></button>
             <label class="w-full px-3 py-1.5 rounded-xl hover:bg-white/5 text-[11px] font-bold text-[#cbd5e1] flex items-center justify-between gap-2 cursor-pointer" onclick="event.stopPropagation()">
               <span>✨ Auto-actualizar al abrir</span>
               <input type="checkbox" id="chkAutoReloadUpdates" checked class="w-4 h-4 accent-[#2dd4bf]" />
@@ -2829,7 +2829,12 @@
         </a>
       </div>
     </div>
-      <p class="mt-1 text-[10px] text-[#64748b] font-semibold">🎵 Música abierta sin copyright: «Carefree» — Kevin MacLeod (incompetech.com, CC BY 4.0)</p>
+      <div class="mt-1.5 flex flex-wrap items-center justify-center gap-2 text-[10px] font-semibold text-[#94a3b8]">
+      <span id="webVisitsPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0d1f35] border border-[#2dd4bf]/45 text-[#2dd4bf] font-bold">
+        <span>👁️</span><span>Visitas a la web:</span><strong id="webVisitsCount" class="text-[#fde68a]">...</strong>
+      </span>
+      <span class="text-[#64748b]">🎵 Música abierta: «Carefree» — Kevin MacLeod (CC BY 4.0)</span>
+    </div>
   </footer>
 
   <script>
@@ -9229,7 +9234,7 @@
             localStorage.removeItem(TEACHER_STORAGE_KEY);
             localStorage.removeItem(LEGACY_TEACHER_STORAGE_KEY);
             Object.keys(localStorage).forEach(k => {
-              if (/^(tinto_|gran_linea_|neae_|profeperdia_)/i.test(k)) localStorage.removeItem(k);
+              if (/^(tinto_|gran_linea_|neae_|profeperdia_)/i.test(k) && k !== 'tinto_global_visits_cache') localStorage.removeItem(k);
             });
             sessionStorage.clear();
           }
@@ -9255,13 +9260,45 @@
             location.reload();
           }
         });
-        navigator.serviceWorker.register('./sw.js?v=16', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=17', { updateViaCache: 'none' })
           .then(reg => { try { reg.update(); } catch (e) {} })
           .catch(() => {});
       }
 
+      // Contador global persistente de visitas a la web (nunca se borra, funciona entre dispositivos)
+      (async () => {
+        const countEl = document.getElementById('webVisitsCount');
+        if (!countEl) return;
+        const CACHE_K = 'tinto_global_visits_cache';
+        const SESS_K = 'tinto_visit_counted_sess';
+        const showNum = (n) => {
+          const val = Number(n) || 1;
+          countEl.textContent = val.toLocaleString('es-ES');
+          try { localStorage.setItem(CACHE_K, String(val)); } catch (e) {}
+        };
+        const cached = Number(localStorage.getItem(CACHE_K) || '0');
+        if (cached > 0) countEl.textContent = cached.toLocaleString('es-ES');
+        if (!location.protocol.startsWith('http')) { showNum(cached || 1); return; }
+        try {
+          const already = sessionStorage.getItem(SESS_K) === '1';
+          const ep = already
+            ? 'https://api.counterapi.dev/v1/tinto-letras-primaria-cmr/visitas/'
+            : 'https://api.counterapi.dev/v1/tinto-letras-primaria-cmr/visitas/up';
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data?.count === 'number') {
+              if (!already) try { sessionStorage.setItem(SESS_K, '1'); } catch (e) {}
+              showNum(data.count);
+              return;
+            }
+          }
+        } catch (e) {}
+        showNum(cached ? (sessionStorage.getItem(SESS_K) === '1' ? cached : cached + 1) : 1);
+      })();
+
       // Detector automático de mejoras (version.json) con casilla de auto-actualización
-      const APP_VERSION = 'v16';
+      const APP_VERSION = 'v17';
       const AUTO_UPD_KEY = 'tinto_auto_reload_updates_v16';
       const chkAutoUpd = document.getElementById('chkAutoReloadUpdates');
       const isAutoUpdateEnabled = () => localStorage.getItem(AUTO_UPD_KEY) !== '0';

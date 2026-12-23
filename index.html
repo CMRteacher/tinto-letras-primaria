@@ -522,6 +522,62 @@
       animation: viewFadeIn 0.16s ease both;
     }
 
+    /* =========================================================================
+       AVATARES 3D 360° VOLUMÉTRICOS INTERACTIVOS (ARRASTRAR, DAR LA VUELTA Y MOVER)
+    ========================================================================= */
+    .avatar-3d-scene {
+      perspective: 620px;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    .avatar-3d-scene:active {
+      cursor: grabbing;
+    }
+    .avatar-3d-rotator {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+    }
+    .avatar-3d-rotator.smooth-turn {
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .avatar-3d-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .avatar-3d-front {
+      transform: translateZ(10px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(253, 224, 71, 0.75);
+    }
+    .avatar-3d-back {
+      transform: rotateY(180deg) translateZ(10px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(56, 189, 248, 0.8);
+    }
+    .avatar-3d-slice {
+      position: absolute;
+      inset: 2px;
+      border-radius: 1.05rem;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    @keyframes avatar3DJumpMove {
+      0%   { transform: translateY(0) scale(1); }
+      25%  { transform: translateY(-16px) scale(1.08) rotateZ(-6deg); }
+      50%  { transform: translateY(-4px) scale(1.04) rotateZ(6deg); }
+      75%  { transform: translateY(-14px) scale(1.07) rotateZ(-4deg); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .avatar-3d-bounce {
+      animation: avatar3DJumpMove 0.85s ease-in-out;
+    }
+
     /* Baile alegre 3D del Avatar Ganador en "¡MISIÓN CUMPLIDA!" */
     @keyframes avatarVictoryDance {
       0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
@@ -1179,15 +1235,26 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-3 bg-[#1a2254]/90 p-3 rounded-2xl border border-[#fbbf24]/45">
-              <div class="avatar-stage-3d shrink-0 flex flex-col items-center">
-                <button type="button" id="selectedAvatarDisplay" class="avatar-cube-3d avatar-idle-3d rounded-2xl cursor-pointer focus:outline-none" style="width:84px;height:84px;" title="¡Pínchame para girar 360° y escuchar un chiste!"></button>
-                <div class="w-14 h-2 rounded-full bg-[#38bdf8]/45 blur-[2px] -mt-1"></div>
+            <div class="flex flex-col sm:flex-row items-center gap-3 bg-[#1a2254]/90 p-3 rounded-2xl border border-[#fbbf24]/45">
+              <div class="shrink-0 flex flex-col items-center gap-1.5">
+                <div id="avatar3DScene" class="avatar-3d-scene p-1" title="Arrastra con el dedo o ratón para girar 360° en 3D">
+                  <div id="selectedAvatarDisplay" class="avatar-3d-rotator"></div>
+                </div>
+                <div class="w-16 h-2 rounded-full bg-[#38bdf8]/45 blur-[2px] -mt-1"></div>
+                <div class="flex items-center gap-1">
+                  <button type="button" id="btnAvatarRotLeft" class="btn-cyber px-2 py-0.5 rounded-lg bg-[#0d1230] border border-[#38bdf8]/50 text-[#38bdf8] font-black text-[11px]" title="Girar izquierda">◀</button>
+                  <button type="button" id="btnAvatarFlip180" class="btn-cyber px-2 py-0.5 rounded-lg bg-[#0d1230] border border-[#fde047]/60 text-[#fde047] font-black text-[10px]" title="Dar la vuelta 180°">🔄 180°</button>
+                  <button type="button" id="btnAvatarMove3D" class="btn-cyber px-2 py-0.5 rounded-lg bg-[#0d1230] border border-[#2dd4bf]/60 text-[#2dd4bf] font-black text-[10px]" title="Mover y saltar">🕺 Mover</button>
+                  <button type="button" id="btnAvatarRotRight" class="btn-cyber px-2 py-0.5 rounded-lg bg-[#0d1230] border border-[#38bdf8]/50 text-[#38bdf8] font-black text-[11px]" title="Girar derecha">▶</button>
+                </div>
               </div>
-              <div class="flex-1 min-w-0">
-                <span id="selectedAvatarName" class="font-pirate text-sm text-[#fde047] block mb-0.5">Lumi</span>
+              <div class="flex-1 min-w-0 text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-between gap-1 mb-1">
+                  <span id="selectedAvatarName" class="font-pirate text-sm text-[#fde047]">Lumi</span>
+                  <span class="text-[10px] font-black text-[#38bdf8] bg-[#38bdf8]/15 px-2 py-0.5 rounded-full">👆 Arrastra 360°</span>
+                </div>
                 <p id="avatarJokeBubble" class="text-xs font-bold text-[#f1f5f9] leading-snug bg-[#0d1230]/80 p-2 rounded-xl border border-white/10">
-                  ¡Pincha un personaje para verlo girar 360° y escuchar un chiste!
+                  ¡Arrástrame para darme la vuelta en 3D 360° o pínchame para escuchar un chiste!
                 </p>
               </div>
             </div>
@@ -1265,7 +1332,7 @@
                 <button type="button" data-cat="ortografia" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">✍️</span><span class="font-pirate text-sm">Ortografía</span></button>
                 <button type="button" data-cat="vocabulario" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">💎</span><span class="font-pirate text-sm">Vocabulario</span></button>
                 <button type="button" data-cat="comprension" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">📜</span><span class="font-pirate text-sm">Comprensión</span></button>
-                <button type="button" data-cat="velocidad" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">⚡</span><span class="font-pirate text-sm">Vel. 5,5s</span></button>
+                <button type="button" data-cat="velocidad" class="cat-choice btn-cyber px-2.5 py-2 rounded-xl border-2 text-center flex items-center justify-center gap-1.5"><span class="text-lg">⚡</span><span class="font-pirate text-xs sm:text-sm leading-tight">Velocidad Lectora</span></button>
               </div>
             </div>
 
@@ -1312,7 +1379,7 @@
               <span class="font-pirate text-xl text-white">📡 Sala Online</span>
               <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#38bdf8]/25 text-[#bae6fd] border border-[#38bdf8]">EN VIVO</span>
             </div>
-            <p class="text-xs text-[#cbd5e1] mt-1 font-semibold">Crea un código de sala y reta a tu clase desde otra tablet.</p>
+            <p class="text-xs text-[#cbd5e1] mt-1 font-semibold">Entra sin códigos: pon tu nombre y tu nivel, aparece en la sala de espera y reta a tu clase.</p>
             <div class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#fde047] text-[#0f1333] font-pirate text-base text-center font-bold">
               ENTRAR A LA SALA 🌐
             </div>
@@ -1412,55 +1479,48 @@
           </div>
         </div>
 
-        <!-- SALA ONLINE REAL ENTRE DISPOSITIVOS (CÓDIGO DE SALA + ENLACE + P2P EN VIVO) -->
+        <!-- SALA DE ESPERA ONLINE SIN CÓDIGOS (PON TU NOMBRE Y NIVEL Y APARECES EN VIVO) -->
         <div id="onlinePlayersArea" class="mt-5 space-y-4">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- Crear Sala (Anfitrión) -->
-            <div class="bg-[#0b1324] p-4 rounded-2xl border-2 border-[#00f59b]/60 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-pirate text-lg text-[#00f59b]">📡 1. Crear Sala Online de Clase</span>
-                <span id="roomStatusPill" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white/10 text-[#cbd5e1] border border-white/20">Sin sala activa</span>
-              </div>
-              <p class="text-xs font-bold text-[#cbd5e1]">
-                Crea una sala con código corto para que otro compañero/a se conecte desde su tablet, ordenador o móvil y os retéis en directo con comodines.
-              </p>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btnCreateOnlineRoom" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#00f59b] to-[#00e5ff] text-[#070b14] font-pirate text-base px-4 py-2.5 rounded-xl font-bold">
-                  🚀 Crear Código de Sala
-                </button>
-                <div id="roomCodeBox" class="hidden flex items-center gap-2 bg-[#070b14] px-3.5 py-2 rounded-xl border-2 border-[#ffd000]">
-                  <span class="text-[10px] font-cyber text-[#94a3b8]">CÓDIGO:</span>
-                  <span id="roomCodeText" class="font-cyber text-xl font-black text-[#ffd000] tracking-widest">---</span>
-                  <button type="button" id="btnCopyRoomLink" class="btn-cyber bg-[#ffd000] text-[#070b14] font-black text-xs px-2.5 py-1 rounded-lg" title="Copiar enlace directo a esta sala">
-                    📋 Enlace
-                  </button>
-                </div>
-              </div>
+          <div class="bg-[#0b1324] p-4 sm:p-5 rounded-2xl border-2 border-[#00f59b]/60 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pirate text-lg sm:text-xl text-[#00f59b]">📡 Sala de Espera Online (Sin Códigos)</span>
+              <span id="roomStatusPill" class="text-[11px] font-black px-3 py-1 rounded-full bg-[#00f59b]/20 text-[#00f59b] border border-[#00f59b]">🟢 Conectando a tu nivel...</span>
             </div>
-
-            <!-- Unirse a Sala existente -->
-            <div class="bg-[#0b1324] p-4 rounded-2xl border-2 border-[#ff6b00]/60 space-y-3">
-              <span class="font-pirate text-lg text-[#ff6b00] block">🎮 2. Unirse a la Sala de un Compañero/a</span>
-              <p class="text-xs font-bold text-[#cbd5e1]">
-                Escribe el código de sala que te muestre tu compañero/a o la pizarra digital y pulsa conectar para iniciar el reto online:
-              </p>
-              <div class="flex flex-wrap items-center gap-2">
-                <input id="joinRoomCodeInput" type="text" maxlength="10" placeholder="Ej: TIN482"
-                  class="flex-1 min-w-[140px] uppercase px-3.5 py-2.5 rounded-xl bg-[#070b14] border-2 border-[#ff6b00] text-white font-cyber font-black text-base tracking-widest focus:outline-none focus:ring-2 focus:ring-[#ffd000]" />
-                <button type="button" id="btnJoinOnlineRoom" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#ff6b00] to-[#ffd000] text-[#070b14] font-pirate text-base px-5 py-2.5 rounded-xl font-bold">
-                  ⚡ Conectar y Retar
+            <p class="text-xs sm:text-sm font-bold text-[#cbd5e1]">
+              ¡No necesitas ningún código! Escribe tu nombre, elige tu nivel de 1º a 6º y aparecerás automáticamente en la sala de espera junto a tus compañeros/as conectados en ese mismo nivel.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+              <div class="sm:col-span-5">
+                <label class="text-[11px] font-black text-[#38bdf8] uppercase block mb-1">Tu Nombre:</label>
+                <input id="lobbyPlayerNameInput" type="text" maxlength="40" placeholder="Escribe tu nombre..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border-2 border-[#38bdf8] text-white font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="text-[11px] font-black text-[#fde047] uppercase block mb-1">Tu Nivel / Curso:</label>
+                <select id="lobbyGradeSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#070b14] border-2 border-[#fde047] text-[#fde047] font-black text-sm">
+                  <option value="1">1º Primaria</option>
+                  <option value="2">2º Primaria</option>
+                  <option value="3">3º Primaria</option>
+                  <option value="4">4º Primaria</option>
+                  <option value="5">5º Primaria</option>
+                  <option value="6">6º Primaria</option>
+                </select>
+              </div>
+              <div class="sm:col-span-4">
+                <button type="button" id="btnEnterWaitingRoom" class="w-full btn-cyber btn-arcade-3d bg-gradient-to-r from-[#2dd4bf] via-[#38bdf8] to-[#fde047] text-[#070b14] font-pirate text-base px-4 py-2.5 rounded-xl font-bold">
+                  🚀 Entrar / Actualizar Sala
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Panel de Rival Online Conectado -->
+          <!-- Panel de Reto Online en Vivo -->
           <div id="livePeerConnectedBox" class="hidden bg-gradient-to-r from-[#064e3b]/80 to-[#0e2238]/90 p-4 rounded-2xl border-2 border-[#00f59b] flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <span class="text-3xl">🟢</span>
+              <span class="text-3xl">⚔️</span>
               <div>
-                <p id="livePeerNameText" class="font-pirate text-xl text-white">Rival conectado</p>
-                <p class="text-xs font-bold text-[#a7f3d0]">¡Conexión en tiempo real lista! Los marcadores y comodines (como Bomba de Humo) se sincronizan al instante.</p>
+                <p id="livePeerNameText" class="font-pirate text-xl text-white">Rival listo</p>
+                <p class="text-xs font-bold text-[#a7f3d0]">¡Conexión directa en tiempo real lista! Los puntos y comodines se sincronizan al instante.</p>
               </div>
             </div>
             <button type="button" id="btnStartLivePeerDuel" class="btn-cyber btn-arcade-3d bg-gradient-to-r from-[#ffd000] to-[#ff6b00] text-[#070b14] font-pirate text-lg px-6 py-2.5 rounded-2xl font-bold">
@@ -1468,10 +1528,11 @@
             </button>
           </div>
 
-          <div class="pt-2 border-t border-white/10">
-            <p class="text-sm font-bold text-[#94a3b8] mb-3">
-              También puedes retar con un clic a compañeros en el mismo navegador o entrenar contra un <strong class="text-[#ffd000]">Capitán IA</strong>:
-            </p>
+          <div class="pt-1 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="waitingRoomCountTitle" class="font-pirate text-lg text-[#fde047]">👥 En la Sala de Espera (1º Primaria)</h3>
+              <span class="text-xs font-bold text-[#94a3b8]">Pulsa «¡Retar!» sobre cualquier compañero/a o Capitán IA</span>
+            </div>
             <div id="onlinePlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
           </div>
         </div>
@@ -6701,15 +6762,18 @@
       start() {
         this.stop();
         if ('BroadcastChannel' in window) {
-          this.channel = new BroadcastChannel('tinto_letras_primaria');
+          this.channel = new BroadcastChannel('tinto_letras_primaria_v11');
           this.channel.onmessage = (ev) => {
             const msg = ev.data;
             if (!msg || msg.id === this.myId) return;
             if (msg.type === 'ping') {
-              this.peers[msg.id] = { ...msg, ts: Date.now() };
+              this.peers[msg.id] = { ...msg, ts: Date.now(), source: 'local' };
+              this.render();
+            } else if (msg.type === 'leave') {
+              delete this.peers[msg.id];
               this.render();
             } else if (msg.type === 'challenge' && msg.targetId === this.myId) {
-              showToast(`⚔️ ¡${msg.fromName} te ha retado! Iniciando duelo...`, 'gold');
+              showToast(`⚔️ ¡${msg.fromName} te ha retado desde la Sala de Espera!`, 'gold');
               state.p2.name = msg.fromName;
               state.p2.avatar = msg.fromAvatar || 1;
               state.mode = 'local_battle';
@@ -6719,6 +6783,7 @@
         }
         this.broadcastPing();
         this.interval = setInterval(() => this.broadcastPing(), 2500);
+        PeerRoom.joinGradeWaitingRoom(state.grade);
         this.render();
       },
 
@@ -6726,53 +6791,119 @@
         const payload = {
           type: 'ping',
           id: this.myId,
-          name: state.p1.name,
+          name: state.p1.name || 'Aventurero/a',
           avatar: state.p1.avatar,
           grade: state.grade,
           ts: Date.now()
         };
         if (this.channel) this.channel.postMessage(payload);
         try {
-          const store = JSON.parse(localStorage.getItem('aventura_lobby_2200') || '{}');
+          const store = JSON.parse(localStorage.getItem('tinto_waiting_room_v11') || '{}');
           store[this.myId] = payload;
           Object.keys(store).forEach(k => { if (Date.now() - store[k].ts > 12000) delete store[k]; });
-          localStorage.setItem('aventura_lobby_2200', JSON.stringify(store));
-          Object.values(store).forEach(p => { if (p.id !== this.myId) this.peers[p.id] = p; });
+          localStorage.setItem('tinto_waiting_room_v11', JSON.stringify(store));
+          Object.values(store).forEach(p => { if (p.id !== this.myId) this.peers[p.id] = { ...p, source: 'local' }; });
         } catch (e) {}
+        PeerRoom.syncMyProfile();
         this.render();
       },
 
       stop() {
+        if (this.channel) {
+          try { this.channel.postMessage({ type: 'leave', id: this.myId }); } catch (e) {}
+          this.channel.close();
+          this.channel = null;
+        }
         if (this.interval) { clearInterval(this.interval); this.interval = null; }
-        if (this.channel) { this.channel.close(); this.channel = null; }
+        PeerRoom.disconnect();
       },
 
       render() {
         const grid = document.getElementById('onlinePlayersGrid');
         if (!grid) return;
         const now = Date.now();
-        const activePeers = Object.values(this.peers).filter(p => p.grade === state.grade && (now - p.ts) < 12000);
+        const localPeers = Object.values(this.peers).filter(p => Number(p.grade) === Number(state.grade) && (now - p.ts) < 12000);
+        const remotePeers = Object.values(PeerRoom.lobbyRoster || {}).filter(p => p.id !== this.myId && Number(p.grade) === Number(state.grade));
+        // Unificar sin duplicados
+        const mergedMap = new Map();
+        [...localPeers, ...remotePeers].forEach(p => mergedMap.set(p.id, p));
+        const realPeers = Array.from(mergedMap.values());
 
-        const bots = [
-          { id: 'bot_nami', name: `Navegante Nami (${state.grade}º)`, avatar: 1, grade: state.grade, isBot: true },
-          { id: 'bot_zoro', name: `Espadachín Zoro (${state.grade}º)`, avatar: 2, grade: state.grade, isBot: true },
-          { id: 'bot_bonney', name: `Capitana Estrella (${state.grade}º)`, avatar: 3, grade: state.grade, isBot: true }
-        ];
+        const titleEl = document.getElementById('waitingRoomCountTitle');
+        if (titleEl) {
+          titleEl.textContent = `👥 En la Sala de Espera de ${state.grade}º Primaria (${realPeers.length + 1} conectados)`;
+        }
 
-        const list = [...activePeers, ...bots];
         grid.innerHTML = '';
 
-        list.forEach(peer => {
+        // 1. SIEMPRE MOSTRAR AL PROPIO ALUMNO EN LA SALA DE ESPERA ("TÚ • EN SALA")
+        const meCard = document.createElement('div');
+        meCard.className = 'bg-gradient-to-r from-[#064e3b]/80 to-[#121942] p-3.5 rounded-2xl border-2 border-[#2dd4bf] flex items-center justify-between gap-3 shadow-[0_0_18px_rgba(45,212,191,0.28)]';
+        meCard.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-xl border-2 border-[#fde047] overflow-hidden shrink-0">${ANIME_PIRATE_AVATARS[state.p1.avatar % ANIME_PIRATE_AVATARS.length]}</div>
+            <div class="truncate">
+              <p class="font-pirate text-base text-white truncate">${escapeHtml(state.p1.name || 'Aventurero/a')} <span class="text-[#fde047] text-xs">(Tú)</span></p>
+              <span class="text-[11px] font-black text-[#2dd4bf]">🟢 En sala • ${state.grade}º Primaria</span>
+            </div>
+          </div>
+          <span class="text-[10px] font-cyber font-black px-2.5 py-1 rounded-full bg-[#2dd4bf]/20 text-[#2dd4bf] border border-[#2dd4bf] shrink-0">LISTO/A</span>
+        `;
+        grid.appendChild(meCard);
+
+        // 2. COMPAÑEROS REALES CONECTADOS EN EL MISMO NIVEL (SIN CÓDIGOS)
+        realPeers.forEach(peer => {
           const card = document.createElement('div');
-          card.className = 'bg-[#0b1324] p-3.5 rounded-2xl border-2 border-[#00e5ff]/50 flex items-center justify-between gap-3';
+          card.className = 'bg-[#0b1324] p-3.5 rounded-2xl border-2 border-[#38bdf8] flex items-center justify-between gap-3';
           card.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-12 h-12 rounded-xl border border-[#ffd000] overflow-hidden shrink-0">${ANIME_PIRATE_AVATARS[peer.avatar % ANIME_PIRATE_AVATARS.length]}</div>
+              <div class="w-12 h-12 rounded-xl border border-[#fde047] overflow-hidden shrink-0">${ANIME_PIRATE_AVATARS[(peer.avatar || 1) % ANIME_PIRATE_AVATARS.length]}</div>
               <div class="truncate">
                 <p class="font-pirate text-base text-white truncate">${escapeHtml(peer.name)}</p>
-                <span class="text-[11px] font-black ${peer.isBot ? 'text-[#ff6b00]' : 'text-[#00f59b]'}">
-                  ${peer.isBot ? '🤖 Capitán IA Disponible' : '🟢 Conectado en vivo'}
-                </span>
+                <span class="text-[11px] font-black text-[#00f59b]">🟢 Compañero/a • ${peer.grade}º Primaria</span>
+              </div>
+            </div>
+            <button type="button" class="btn-cyber bg-gradient-to-r from-[#2dd4bf] to-[#fde047] text-[#070b14] font-pirate text-sm px-3.5 py-2 rounded-xl font-bold shrink-0">
+              ⚔️ ¡Retar!
+            </button>
+          `;
+          card.querySelector('button').addEventListener('click', () => {
+            if (peer.source === 'p2p') {
+              PeerRoom.challengeRemote(peer);
+            } else {
+              if (this.channel) {
+                this.channel.postMessage({
+                  type: 'challenge',
+                  id: this.myId,
+                  targetId: peer.id,
+                  fromName: state.p1.name,
+                  fromAvatar: state.p1.avatar
+                });
+              }
+              state.p2.name = peer.name;
+              state.p2.avatar = peer.avatar || 1;
+              state.mode = 'local_battle';
+              startBattle();
+            }
+          });
+          grid.appendChild(card);
+        });
+
+        // 3. CAPITANES IA DEL CURSO (siempre disponibles para practicar)
+        const bots = [
+          { id: 'bot_lumi', name: `Exploradora Nami (${state.grade}º)`, avatar: 1, grade: state.grade },
+          { id: 'bot_zoro', name: `Capitán Zoro (${state.grade}º)`, avatar: 2, grade: state.grade },
+          { id: 'bot_zara', name: `Astronauta Zara (${state.grade}º)`, avatar: 3, grade: state.grade }
+        ];
+        bots.forEach(bot => {
+          const card = document.createElement('div');
+          card.className = 'bg-[#0b1324]/85 p-3.5 rounded-2xl border border-white/20 flex items-center justify-between gap-3';
+          card.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl border border-[#ff6f61]/70 overflow-hidden shrink-0">${ANIME_PIRATE_AVATARS[bot.avatar % ANIME_PIRATE_AVATARS.length]}</div>
+              <div class="truncate">
+                <p class="font-pirate text-base text-white truncate">${escapeHtml(bot.name)}</p>
+                <span class="text-[11px] font-black text-[#fbbf24]">🤖 Rival IA de ${state.grade}º</span>
               </div>
             </div>
             <button type="button" class="btn-cyber bg-gradient-to-r from-[#ff6b00] to-[#ffd000] text-[#070b14] font-pirate text-sm px-3.5 py-2 rounded-xl font-bold shrink-0">
@@ -6780,17 +6911,8 @@
             </button>
           `;
           card.querySelector('button').addEventListener('click', () => {
-            if (!peer.isBot && this.channel) {
-              this.channel.postMessage({
-                type: 'challenge',
-                id: this.myId,
-                targetId: peer.id,
-                fromName: state.p1.name,
-                fromAvatar: state.p1.avatar
-              });
-            }
-            state.p2.name = peer.name;
-            state.p2.avatar = peer.avatar;
+            state.p2.name = bot.name;
+            state.p2.avatar = bot.avatar;
             state.mode = 'local_battle';
             startBattle();
           });
@@ -6800,124 +6922,136 @@
     };
 
     /* =========================================================================
-       6B. SALA ONLINE REAL ENTRE DISPOSITIVOS (WEBRTC PEERJS + CÓDIGO DE SALA)
+       6B. SALA DE ESPERA AUTOMÁTICA POR NIVEL (WEBRTC PEERJS SIN CÓDIGOS)
     ========================================================================= */
     const PeerRoom = {
       peer: null,
       conn: null,
-      roomCode: null,
-      isHost: false,
+      hubConns: {},
+      lobbyRoster: {},
+      isHub: false,
+      activeGrade: null,
       rivalName: null,
       rivalAvatar: 1,
 
-      generateCode() {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        let code = 'TIN';
-        for (let i = 0; i < 3; i++) code += chars[Math.floor(Math.random() * chars.length)];
-        return code;
-      },
-
-      setStatus(text, ok = false) {
+      setStatus(text, ok = true) {
         const pill = document.getElementById('roomStatusPill');
         if (!pill) return;
         pill.textContent = text;
         pill.className = ok
-          ? 'text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#00f59b]/20 text-[#00f59b] border border-[#00f59b]'
-          : 'text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#ffd000]/20 text-[#ffd000] border border-[#ffd000]';
+          ? 'text-[11px] font-black px-3 py-1 rounded-full bg-[#00f59b]/20 text-[#00f59b] border border-[#00f59b]'
+          : 'text-[11px] font-black px-3 py-1 rounded-full bg-[#ffd000]/20 text-[#ffd000] border border-[#ffd000]';
       },
 
       disconnect() {
+        Object.values(this.hubConns).forEach(c => { try { c.close(); } catch (e) {} });
+        this.hubConns = {};
         try { if (this.conn) this.conn.close(); } catch (e) {}
         try { if (this.peer) this.peer.destroy(); } catch (e) {}
         this.conn = null;
         this.peer = null;
-        this.rivalName = null;
+        this.isHub = false;
+        this.lobbyRoster = {};
         const box = document.getElementById('livePeerConnectedBox');
         if (box) box.classList.add('hidden');
       },
 
-      createRoom() {
-        if (typeof Peer === 'undefined') {
-          showToast('Sin conexión a internet para Sala P2P. Puedes usar Duelo en Cubierta o Capitanes IA.', 'orange');
-          return;
-        }
+      joinGradeWaitingRoom(grade) {
         this.disconnect();
-        this.isHost = true;
-        this.roomCode = this.generateCode();
-        const peerId = `tintoletras_${this.roomCode}`;
-        this.setStatus('Creando sala...');
+        this.activeGrade = Number(grade) || 1;
+        this.setStatus(`🟢 En Sala de Espera • ${this.activeGrade}º Primaria`, true);
+        if (typeof Peer === 'undefined') return;
 
+        const hubId = `tinto_muelle_lobby_g${this.activeGrade}_v11`;
         try {
-          this.peer = new Peer(peerId);
+          // Intentar abrir la Sala del Nivel como anfitrión automático; si ya existe, unirse sin código
+          this.peer = new Peer(hubId);
           this.peer.on('open', () => {
-            document.getElementById('roomCodeBox').classList.remove('hidden');
-            document.getElementById('roomCodeText').textContent = this.roomCode;
-            this.setStatus(`Sala ${this.roomCode} abierta`, true);
-            showToast(`📡 Sala ${this.roomCode} lista. Comparte el código con tu clase.`, 'emerald');
+            this.isHub = true;
+            this.lobbyRoster[OnlinePresence.myId] = {
+              id: OnlinePresence.myId, name: state.p1.name, avatar: state.p1.avatar, grade: this.activeGrade, source: 'p2p'
+            };
+            this.setStatus(`🟢 Sala Online de ${this.activeGrade}º activa (sin códigos)`, true);
+            OnlinePresence.render();
           });
-          this.peer.on('connection', (connection) => this.attachConn(connection));
-          this.peer.on('error', () => {
-            this.setStatus('Error de red P2P', false);
-            showToast('No se pudo conectar al servidor de salas. Comprueba internet.', 'orange');
+          this.peer.on('connection', (connection) => {
+            this.hubConns[connection.peer] = connection;
+            this.attachConn(connection, true);
           });
-        } catch (e) {
-          showToast('No se pudo iniciar la sala online.', 'orange');
-        }
+          this.peer.on('error', (err) => {
+            if (err && err.type === 'unavailable-id') {
+              // Ya hay una sala de este nivel abierta: conectarse automáticamente como invitado sin código
+              this.connectAsGuestToGradeHub(hubId);
+            }
+          });
+        } catch (e) {}
       },
 
-      joinRoom(rawCode) {
-        const clean = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (clean.length < 4) {
-          showToast('Escribe un código de sala válido (ej: TIN482).', 'orange');
-          return;
-        }
-        if (typeof Peer === 'undefined') {
-          showToast('Sin conexión a internet para unirte a la sala.', 'orange');
-          return;
-        }
-        this.disconnect();
-        this.isHost = false;
-        this.roomCode = clean;
-        this.setStatus(`Conectando a ${clean}...`);
-
+      connectAsGuestToGradeHub(hubId) {
+        try { if (this.peer) this.peer.destroy(); } catch (e) {}
+        this.isHub = false;
         try {
           this.peer = new Peer();
           this.peer.on('open', () => {
-            const connection = this.peer.connect(`tintoletras_${clean}`, { reliable: true });
-            this.attachConn(connection);
+            const c = this.peer.connect(hubId, { reliable: true });
+            this.conn = c;
+            this.attachConn(c, false);
           });
-          this.peer.on('error', () => {
-            this.setStatus('Sala no encontrada', false);
-            showToast(`No se encontró la sala ${clean}. Revisa el código.`, 'orange');
-          });
-        } catch (e) {
-          showToast('Error al unirte a la sala online.', 'orange');
+        } catch (e) {}
+      },
+
+      broadcastHubRoster() {
+        if (!this.isHub) return;
+        const list = Object.values(this.lobbyRoster);
+        Object.values(this.hubConns).forEach(c => {
+          try { if (c.open) c.send({ type: 'roster_update', list }); } catch (e) {}
+        });
+        OnlinePresence.render();
+      },
+
+      syncMyProfile() {
+        const me = { id: OnlinePresence.myId, name: state.p1.name, avatar: state.p1.avatar, grade: state.grade, source: 'p2p' };
+        if (this.isHub) {
+          this.lobbyRoster[OnlinePresence.myId] = me;
+          this.broadcastHubRoster();
+        } else if (this.conn && this.conn.open) {
+          this.send({ type: 'hello', ...me });
         }
       },
 
-      attachConn(connection) {
-        this.conn = connection;
+      attachConn(connection, onHub) {
         connection.on('open', () => {
-          this.send({ type: 'hello', name: state.p1.name, avatar: state.p1.avatar, grade: state.grade });
+          if (!onHub) {
+            this.setStatus(`🟢 Conectado/a a Sala de ${this.activeGrade}º (en vivo)`, true);
+            connection.send({ type: 'hello', id: OnlinePresence.myId, name: state.p1.name, avatar: state.p1.avatar, grade: state.grade });
+          }
         });
         connection.on('data', (msg) => {
           if (!msg || !msg.type) return;
           if (msg.type === 'hello') {
-            this.rivalName = msg.name || 'Compañero/a';
-            this.rivalAvatar = msg.avatar || 1;
-            document.getElementById('livePeerNameText').textContent = `Conectado/a con ${this.rivalName} (Sala ${this.roomCode})`;
-            document.getElementById('livePeerConnectedBox').classList.remove('hidden');
-            this.setStatus(`Conectado con ${this.rivalName}`, true);
-            showToast(`🟢 ¡${this.rivalName} se ha unido a tu Sala Online!`, 'emerald');
+            if (onHub) {
+              this.lobbyRoster[msg.id || connection.peer] = {
+                id: msg.id || connection.peer, peerId: connection.peer, name: msg.name || 'Compañero/a',
+                avatar: msg.avatar || 1, grade: msg.grade || this.activeGrade, source: 'p2p'
+              };
+              this.broadcastHubRoster();
+            }
+          } else if (msg.type === 'roster_update' && Array.isArray(msg.list)) {
+            this.lobbyRoster = {};
+            msg.list.forEach(p => { this.lobbyRoster[p.id] = { ...p, source: 'p2p' }; });
+            OnlinePresence.render();
           } else if (msg.type === 'start_duel') {
+            this.conn = connection;
+            this.rivalName = msg.hostName || 'Rival Online';
+            this.rivalAvatar = msg.hostAvatar || 1;
             state.grade = msg.grade || state.grade;
             state.category = msg.category || state.category;
             state.duration = msg.duration ?? state.duration;
-            state.p2.name = this.rivalName || msg.hostName || 'Rival Online';
+            state.p2.name = this.rivalName;
             state.p2.avatar = this.rivalAvatar;
             state.mode = 'online_p2p';
             startBattle();
-            showToast(`⚔️ ¡Reto Online iniciado contra ${state.p2.name}!`, 'gold');
+            showToast(`⚔️ ¡${state.p2.name} te ha retado en vivo!`, 'gold');
           } else if (msg.type === 'score_sync') {
             state.p2.score = msg.score || 0;
             if (typeof msg.steps === 'number') state.p2.steps = msg.steps;
@@ -6929,9 +7063,35 @@
           }
         });
         connection.on('close', () => {
-          this.setStatus('Rival desconectado', false);
-          document.getElementById('livePeerConnectedBox').classList.add('hidden');
+          if (onHub) {
+            delete this.hubConns[connection.peer];
+            Object.keys(this.lobbyRoster).forEach(k => {
+              if (this.lobbyRoster[k].peerId === connection.peer) delete this.lobbyRoster[k];
+            });
+            this.broadcastHubRoster();
+          }
         });
+      },
+
+      challengeRemote(peer) {
+        this.rivalName = peer.name;
+        this.rivalAvatar = peer.avatar || 1;
+        state.p2.name = peer.name;
+        state.p2.avatar = peer.avatar || 1;
+        state.mode = 'online_p2p';
+        const targetConn = this.isHub ? this.hubConns[peer.peerId] : this.conn;
+        if (targetConn && targetConn.open) {
+          this.conn = targetConn;
+          targetConn.send({
+            type: 'start_duel',
+            grade: state.grade,
+            category: state.category,
+            duration: state.duration,
+            hostName: state.p1.name,
+            hostAvatar: state.p1.avatar
+          });
+        }
+        startBattle();
       },
 
       send(payload) {
@@ -8984,7 +9144,7 @@
             location.reload();
           }
         });
-        navigator.serviceWorker.register('./sw.js?v=10', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=11', { updateViaCache: 'none' })
           .then(reg => { try { reg.update(); } catch (e) {} })
           .catch(() => {});
       }
@@ -9020,44 +9180,26 @@
         showToast('💾 ¡Juego offline descargado! Ábrelo en cualquier PC o tablet sin internet.', 'emerald');
       });
 
-      // Eventos de Sala Online P2P entre dispositivos
-      document.getElementById('btnCreateOnlineRoom').addEventListener('click', () => PeerRoom.createRoom());
-      document.getElementById('btnJoinOnlineRoom').addEventListener('click', () => {
-        PeerRoom.joinRoom(document.getElementById('joinRoomCodeInput').value);
-      });
-      document.getElementById('btnCopyRoomLink').addEventListener('click', () => {
-        if (!PeerRoom.roomCode) return;
-        const base = window.location.href.split('?')[0];
-        const link = `${base}?sala=${PeerRoom.roomCode}`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(link).then(() => showToast(`📋 Enlace de sala ${PeerRoom.roomCode} copiado.`, 'gold')).catch(() => {});
-        } else {
-          showToast(`Código de sala: ${PeerRoom.roomCode}`, 'gold');
-        }
-      });
-      document.getElementById('btnStartLivePeerDuel').addEventListener('click', () => {
-        state.p2.name = PeerRoom.rivalName || 'Rival Online';
-        state.p2.avatar = PeerRoom.rivalAvatar;
-        state.mode = 'online_p2p';
-        PeerRoom.send({
-          type: 'start_duel',
-          grade: state.grade,
-          category: state.category,
-          duration: state.duration,
-          hostName: state.p1.name
+      // Eventos de Sala de Espera Online (SIN CÓDIGOS: nombre + nivel)
+      const enterWaitingRoomWithInputs = () => {
+        const nameInp = document.getElementById('lobbyPlayerNameInput');
+        const gradeSel = document.getElementById('lobbyGradeSelect');
+        const cleanName = (nameInp?.value || state.p1.name || '').trim() || 'Aventurero/a';
+        const chosenGrade = Number(gradeSel?.value || state.grade) || 1;
+        state.p1.name = cleanName;
+        state.grade = chosenGrade;
+        document.getElementById('player1NameInput').value = cleanName;
+        document.querySelectorAll('.grade-choice').forEach(btn => {
+          if (Number(btn.dataset.grade) === chosenGrade) btn.click();
         });
-        startBattle();
-      });
-
-      // Si se abre mediante enlace de invitación (?sala=XXXXXX), rellenar código automáticamente
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const salaParam = params.get('sala');
-        if (salaParam) {
-          document.getElementById('joinRoomCodeInput').value = salaParam.toUpperCase();
-          showToast(`📡 Código de sala ${salaParam.toUpperCase()} listo. Escribe tu nombre y entra al Lobby Online.`, 'cyan');
-        }
-      } catch (e) {}
+        document.getElementById('lobbyBadge').textContent = `SALA DE ESPERA ONLINE • ${chosenGrade}º PRIMARIA`;
+        document.getElementById('lobbyTitle').textContent = `Sala de Espera de ${chosenGrade}º Primaria`;
+        OnlinePresence.start();
+        showToast(`🟢 ¡${cleanName} está en la Sala de Espera de ${chosenGrade}º Primaria!`, 'emerald');
+      };
+      document.getElementById('btnEnterWaitingRoom')?.addEventListener('click', enterWaitingRoomWithInputs);
+      document.getElementById('lobbyGradeSelect')?.addEventListener('change', enterWaitingRoomWithInputs);
+      document.getElementById('btnStartLivePeerDuel')?.addEventListener('click', () => startBattle());
       document.getElementById('denDenSvgSlot').innerHTML = SVG_DENDEN_CYBER;
 
       // Aplicar perfil NEAE, Accesibilidad, Escenario Huelva e Intro Cinema
@@ -9347,22 +9489,114 @@
         showToast(`✅ ${added} alumnos/as añadidos a ${teacherCurrentGrade}º de Primaria y sincronizados en todos los juegos.`, 'emerald');
       });
 
-      // Selector de 6 Avatares 3D 360° que saludan y cuentan chistes de Lengua al pinchar
+      // Selector de 6 Avatares 3D 360° VOLUMÉTRICOS (arrastrables, se mueven y dan la vuelta mostrando su espalda 3D)
+      const AVATAR_3D_BACKS = [
+        // 0: Lumi — Mochila Exploradora Ñ
+        { edge: '#0284c7', svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><radialGradient id="bk0" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect width="120" height="120" rx="22" fill="url(#bk0)"/><circle cx="60" cy="40" r="24" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><rect x="30" y="54" width="60" height="46" rx="14" fill="#f97316" stroke="#fde047" stroke-width="3"/><rect x="42" y="64" width="36" height="24" rx="8" fill="#0f172a"/><text x="60" y="82" text-anchor="middle" fill="#fde047" font-family="Fredoka,sans-serif" font-weight="900" font-size="18">Ñ</text><text x="60" y="112" text-anchor="middle" fill="#e0f2fe" font-family="Nunito,sans-serif" font-weight="900" font-size="10">LUMI • ESPALDA 3D</text></svg>` },
+        // 1: Tinto-Rex — Cresta y Cola de Dino
+        { edge: '#059669', svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><radialGradient id="bk1" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#064e3b"/></radialGradient></defs><rect width="120" height="120" rx="22" fill="url(#bk1)"/><path d="M52 16 L60 6 L68 16 L60 28 Z M52 34 L60 24 L68 34 L60 46 Z M52 52 L60 42 L68 52 L60 64 Z" fill="#fde047"/><ellipse cx="60" cy="70" rx="28" ry="26" fill="#10b981" stroke="#a7f3d0" stroke-width="3"/><path d="M60 88 Q82 96 96 82 Q82 106 56 98 Z" fill="#047857"/><text x="60" y="75" text-anchor="middle" fill="#064e3b" font-family="Fredoka,sans-serif" font-weight="900" font-size="14">REX</text><text x="60" y="112" text-anchor="middle" fill="#d1fae5" font-family="Nunito,sans-serif" font-weight="900" font-size="9.5">TINTO-REX • 3D</text></svg>` },
+        // 2: Kiko — Capa Heroica Coral
+        { edge: '#e11d48', svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><radialGradient id="bk2" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#4c0519"/></radialGradient></defs><rect width="120" height="120" rx="22" fill="url(#bk2)"/><path d="M26 42 Q60 26 94 42 L102 98 Q60 88 18 98 Z" fill="#f43f5e" stroke="#fde047" stroke-width="3"/><polygon points="60,50 65,64 80,64 68,72 72,86 60,77 48,86 52,72 40,64 55,64" fill="#fde047"/><text x="60" y="112" text-anchor="middle" fill="#ffe4e6" font-family="Nunito,sans-serif" font-weight="900" font-size="10">KIKO • CAPA 3D</text></svg>` },
+        // 3: Zara — Jetpack Espacial
+        { edge: '#7c3aed', svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><radialGradient id="bk3" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#1e1b4b"/></radialGradient></defs><rect width="120" height="120" rx="22" fill="url(#bk3)"/><rect x="30" y="34" width="22" height="50" rx="10" fill="#e2e8f0" stroke="#38bdf8" stroke-width="3"/><rect x="68" y="34" width="22" height="50" rx="10" fill="#e2e8f0" stroke="#38bdf8" stroke-width="3"/><rect x="46" y="48" width="28" height="22" rx="6" fill="#38bdf8"/><path d="M35 84 L41 100 L47 84 Z M73 84 L79 100 L85 84 Z" fill="#fb923c"/><text x="60" y="112" text-anchor="middle" fill="#ede9fe" font-family="Nunito,sans-serif" font-weight="900" font-size="9.5">ZARA • JETPACK</text></svg>` },
+        // 4: Bubo — Alas Sabias de Búho
+        { edge: '#d97706', svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><radialGradient id="bk4" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#451a03"/></radialGradient></defs><rect width="120" height="120" rx="22" fill="url(#bk4)"/><ellipse cx="38" cy="64" rx="20" ry="30" fill="#92400e" stroke="#fde047" stroke-width="3"/><ellipse cx="82" cy="64" rx="20" ry="30" fill="#92400e" stroke="#fde047" stroke-width="3"/><circle cx="60" cy="40" r="18" fill="#78350f"/><text x="60" y="70" text-anchor="middle" fill="#fde047" font-family="Fredoka,sans-serif" font-weight="900" font-size="16">📖</text><text x="60" y="112" text-anchor="middle" fill="#fef3c7" font-family="Nunito,sans-serif" font-weight="900" font-size="9.5">BUBO • ALAS 3D</text></svg>` },
+        // 5: Mochi — Mochila Mágica Kawaii
+        { edge: '#db2777', svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><radialGradient id="bk5" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#500724"/></radialGradient></defs><rect width="120" height="120" rx="22" fill="url(#bk5)"/><rect x="30" y="42" width="60" height="52" rx="18" fill="#fbcfe8" stroke="#ec4899" stroke-width="3"/><circle cx="46" cy="36" r="10" fill="#f9a8d4" stroke="#ec4899" stroke-width="2"/><circle cx="74" cy="36" r="10" fill="#f9a8d4" stroke="#ec4899" stroke-width="2"/><text x="60" y="74" text-anchor="middle" fill="#be185d" font-family="Fredoka,sans-serif" font-weight="900" font-size="22">★</text><text x="60" y="112" text-anchor="middle" fill="#fce7f3" font-family="Nunito,sans-serif" font-weight="900" font-size="9.5">MOCHI • 3D</text></svg>` }
+      ];
+
+      const Avatar3DStage = {
+        rotY: 0,
+        rotX: 0,
+        dragging: false,
+        moved: false,
+        startX: 0,
+        startY: 0,
+        apply(smooth = false) {
+          const el = document.getElementById('selectedAvatarDisplay');
+          if (!el) return;
+          el.classList.toggle('smooth-turn', smooth);
+          el.style.transform = `rotateX(${this.rotX}deg) rotateY(${this.rotY}deg)`;
+        },
+        renderModel(idx) {
+          const el = document.getElementById('selectedAvatarDisplay');
+          if (!el) return;
+          const back = AVATAR_3D_BACKS[idx % AVATAR_3D_BACKS.length];
+          el.innerHTML = `
+            <div class="avatar-3d-slice" style="background:${back.edge};transform:translateZ(-6px)"></div>
+            <div class="avatar-3d-slice" style="background:${back.edge};transform:translateZ(-2px)"></div>
+            <div class="avatar-3d-slice" style="background:${back.edge};transform:translateZ(2px)"></div>
+            <div class="avatar-3d-slice" style="background:${back.edge};transform:translateZ(6px)"></div>
+            <div class="avatar-3d-face avatar-3d-front">${ANIME_PIRATE_AVATARS[idx]}</div>
+            <div class="avatar-3d-face avatar-3d-back">${back.svg}</div>
+          `;
+          this.apply(false);
+        },
+        spinFull360() {
+          this.rotY += 360;
+          this.apply(true);
+        },
+        flip180() {
+          this.rotY += 180;
+          this.apply(true);
+        },
+        moveBounce() {
+          const scene = document.getElementById('avatar3DScene');
+          if (scene) {
+            scene.classList.remove('avatar-3d-bounce');
+            void scene.offsetWidth;
+            scene.classList.add('avatar-3d-bounce');
+          }
+          this.rotY += 360;
+          this.apply(true);
+        }
+      };
+
+      const scene3D = document.getElementById('avatar3DScene');
+      if (scene3D) {
+        scene3D.addEventListener('pointerdown', (e) => {
+          Avatar3DStage.dragging = true;
+          Avatar3DStage.moved = false;
+          Avatar3DStage.startX = e.clientX;
+          Avatar3DStage.startY = e.clientY;
+          try { scene3D.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        scene3D.addEventListener('pointermove', (e) => {
+          if (!Avatar3DStage.dragging) return;
+          const dx = e.clientX - Avatar3DStage.startX;
+          const dy = e.clientY - Avatar3DStage.startY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) Avatar3DStage.moved = true;
+          Avatar3DStage.rotY += dx * 1.4;
+          Avatar3DStage.rotX = Math.max(-28, Math.min(28, Avatar3DStage.rotX - dy * 0.6));
+          Avatar3DStage.startX = e.clientX;
+          Avatar3DStage.startY = e.clientY;
+          Avatar3DStage.apply(false);
+        });
+        const endDrag = () => {
+          if (!Avatar3DStage.dragging) return;
+          Avatar3DStage.dragging = false;
+          if (!Avatar3DStage.moved) triggerAvatar360Joke(state.p1.avatar, true);
+        };
+        scene3D.addEventListener('pointerup', endDrag);
+        scene3D.addEventListener('pointercancel', endDrag);
+      }
+
+      document.getElementById('btnAvatarRotLeft')?.addEventListener('click', () => { Avatar3DStage.rotY -= 60; Avatar3DStage.apply(true); SoundFX.playTone('tick'); });
+      document.getElementById('btnAvatarRotRight')?.addEventListener('click', () => { Avatar3DStage.rotY += 60; Avatar3DStage.apply(true); SoundFX.playTone('tick'); });
+      document.getElementById('btnAvatarFlip180')?.addEventListener('click', () => { Avatar3DStage.flip180(); SoundFX.playTone('tick'); });
+      document.getElementById('btnAvatarMove3D')?.addEventListener('click', () => { Avatar3DStage.moveBounce(); SoundFX.playTone('ok'); });
+
       const picker = document.getElementById('avatarPickerGrid');
       const avatarJokeCount = [0, 0, 0, 0, 0, 0];
       const triggerAvatar360Joke = (idx, speakIt = true) => {
-        const display = document.getElementById('selectedAvatarDisplay');
         const profile = AVATAR_PROFILES[idx % AVATAR_PROFILES.length];
         const joke = profile.jokes[avatarJokeCount[idx] % profile.jokes.length];
         avatarJokeCount[idx]++;
-        display.innerHTML = ANIME_PIRATE_AVATARS[idx];
+        Avatar3DStage.renderModel(idx);
         document.getElementById('selectedAvatarName').textContent = profile.name;
         document.getElementById('avatarJokeBubble').textContent = joke;
         if (!neaeConfig.calmMode) {
-          display.classList.remove('avatar-spin-360');
-          void display.offsetWidth;
-          display.classList.add('avatar-spin-360');
-          setTimeout(() => display.classList.remove('avatar-spin-360'), 980);
+          Avatar3DStage.spinFull360();
         }
         if (speakIt) SoundFX.speak(joke, false, idx);
       };
@@ -9386,10 +9620,7 @@
         });
         picker.appendChild(b);
       });
-      document.getElementById('selectedAvatarDisplay').addEventListener('click', () => {
-        triggerAvatar360Joke(state.p1.avatar, true);
-        SoundFX.playTone('tick');
-      });
+      // Tap/Arrastre 360° gestionado por Avatar3DStage en #avatar3DScene
       document.getElementById('btnSpinAvatar360').addEventListener('click', () => {
         triggerAvatar360Joke(state.p1.avatar, true);
         SoundFX.playTone('tick');
@@ -9615,12 +9846,13 @@
       });
 
       document.getElementById('btnOpenOnlineLobby').addEventListener('click', () => {
-        const name = getPlayerNameOrWarn();
-        if (!name) return;
-        state.p1.name = name;
+        const homeName = document.getElementById('player1NameInput').value.trim();
+        state.p1.name = homeName || state.p1.name || 'Aventurero/a';
         state.mode = 'online_lobby';
-        document.getElementById('lobbyBadge').textContent = `LOBBY ONLINE EN VIVO • ${state.grade}º PRIMARIA`;
-        document.getElementById('lobbyTitle').textContent = `Compañeros Conectados en ${state.grade}º`;
+        document.getElementById('lobbyPlayerNameInput').value = state.p1.name;
+        document.getElementById('lobbyGradeSelect').value = String(state.grade);
+        document.getElementById('lobbyBadge').textContent = `SALA DE ESPERA ONLINE • ${state.grade}º PRIMARIA`;
+        document.getElementById('lobbyTitle').textContent = `Sala de Espera de ${state.grade}º Primaria`;
         document.getElementById('localDuelConfigBox').classList.add('hidden');
         document.getElementById('onlinePlayersArea').classList.remove('hidden');
         switchView('viewLobby');

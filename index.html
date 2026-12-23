@@ -756,6 +756,29 @@
       transform: none !important;
     }
 
+    /* Modo Pantalla Completa Inmersivo (iPhone / iOS / navegadores sin API Fullscreen nativa) */
+    body.mobile-immersive-mode header,
+    body.mobile-immersive-mode footer {
+      display: none !important;
+    }
+    body.mobile-immersive-mode main {
+      max-width: 100vw !important;
+      padding: 6px !important;
+      min-height: 100dvh !important;
+      justify-content: flex-start !important;
+    }
+    body.mobile-immersive-mode #heroCard3D,
+    body.mobile-immersive-mode .glass-panel {
+      border-radius: 1rem !important;
+      padding: 0.75rem !important;
+    }
+    #btnExitImmersiveFS {
+      display: none;
+    }
+    body.mobile-immersive-mode #btnExitImmersiveFS {
+      display: inline-flex !important;
+    }
+
     /* Modo PDI / Tablet Pantalla Grande para Duelos en el Aula */
     body.pdi-duel-mode main { max-width: 96vw !important; }
     body.pdi-duel-mode #arenaQuestionTitle {
@@ -1160,6 +1183,10 @@
 <body class="flex flex-col min-h-[100dvh]">
   <!-- MÚSICA REAL ABIERTA SIN COPYRIGHT (Carefree - Kevin MacLeod, CC BY 4.0) -->
   <audio id="bgMusicAudio" src="./music.m4a" preload="metadata" loop></audio>
+  <!-- Botón flotante para salir de Pantalla Completa en móvil / iPhone -->
+  <button type="button" id="btnExitImmersiveFS" class="fixed top-2 right-2 z-50 btn-cyber bg-[#071525]/92 text-[#fde68a] border border-[#f5cb68]/80 font-black text-xs px-3 py-1.5 rounded-full shadow-2xl items-center gap-1.5 backdrop-blur-md">
+    <span>✕</span><span>Salir Pantalla Completa</span>
+  </button>
   <!-- INTRO CINEMATOGRÁFICA ANIMADA 100% OFFLINE (ESTILO SOGATIRA MATEMÁTICA) -->
   <div id="introCinemaOverlay" class="hidden fixed inset-0 z-50 bg-[#0b102c] flex flex-col items-center justify-center p-4 overflow-hidden" style="z-index: 90;">
     <canvas id="introCinemaCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
@@ -9101,32 +9128,78 @@
         showToast(`🗺️ Criterios actualizados: ${REGIONAL_FRAMEWORKS[teacherCurrentRegion].name}`, 'emerald');
       });
 
-      // Pantalla Completa (PDI / Tablets)
+      // Pantalla Completa Universal (PC, PDI, Android + Modo Inmersivo real para iPhone / iOS)
+      const setImmersiveFallback = (enable) => {
+        document.body.classList.toggle('mobile-immersive-mode', enable);
+        syncFsLabel();
+        if (enable) {
+          try { window.scrollTo({ top: 1, behavior: 'smooth' }); } catch (e) {}
+          const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+          showToast(
+            isIOS
+              ? '📱 Pantalla Completa activada (en iPhone puedes usar Compartir → Añadir a inicio para ocultar la barra).'
+              : '⛶ Modo Pantalla Completa activado.',
+            'emerald'
+          );
+        } else {
+          showToast('🗗 Vista normal restaurada.', 'cyan');
+        }
+      };
       const toggleFullscreen = () => {
         const doc = document;
         const el = doc.documentElement;
-        const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
-        if (!isFs) {
-          const req = el.requestFullscreen || el.webkitRequestFullscreen;
-          if (req) req.call(el).catch(() => showToast('Usa F11 o el botón del navegador para pantalla completa.', 'cyan'));
+        const isNativeFs = !!(doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement);
+        const isImmersive = document.body.classList.contains('mobile-immersive-mode');
+        if (isNativeFs) {
+          const ex = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+          if (ex) {
+            try {
+              const p = ex.call(doc);
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            } catch (e) {}
+          }
+          document.body.classList.remove('mobile-immersive-mode');
+          syncFsLabel();
+          return;
+        }
+        if (isImmersive) {
+          setImmersiveFallback(false);
+          return;
+        }
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req && doc.fullscreenEnabled !== false) {
+          try {
+            const p = req.call(el);
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => setImmersiveFallback(true));
+            } else {
+              // WebKit antiguo: si tras 250 ms no entró en nativo, activar inmersivo móvil
+              setTimeout(() => {
+                if (!(doc.fullscreenElement || doc.webkitFullscreenElement)) setImmersiveFallback(true);
+              }, 260);
+            }
+          } catch (e) {
+            setImmersiveFallback(true);
+          }
         } else {
-          const ex = doc.exitFullscreen || doc.webkitExitFullscreen;
-          if (ex) ex.call(doc).catch(() => {});
+          // iPhone Safari / iOS Chrome / WebViews sin Fullscreen API -> Modo Pantalla Completa Inmersivo real
+          setImmersiveFallback(true);
         }
       };
       const syncFsLabel = () => {
-        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || document.body.classList.contains('mobile-immersive-mode'));
         const lbl = document.getElementById('fsLabel');
         const ic = document.getElementById('fsIcon');
         if (lbl) lbl.textContent = isFs ? 'Salir Pantalla Completa' : 'Abrir Pantalla Completa';
-        if (ic) ic.textContent = isFs ? '🗗' : '⛶';
+        if (ic) ic.textContent = isFs ? '✕' : '⛶';
       };
       document.addEventListener('fullscreenchange', syncFsLabel);
       document.addEventListener('webkitfullscreenchange', syncFsLabel);
-      document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
+      document.getElementById('btnFullscreen')?.addEventListener('click', toggleFullscreen);
+      document.getElementById('btnExitImmersiveFS')?.addEventListener('click', () => setImmersiveFallback(false));
       document.getElementById('btnHeroFullscreen')?.addEventListener('click', toggleFullscreen);
-      document.getElementById('btnIntroEnterFS')?.addEventListener('click', () => { toggleFullscreen(); IntroCinema.close(true); });
-      document.getElementById('btnArenaFullscreen').addEventListener('click', toggleFullscreen);
+      document.getElementById('btnIntroEnterFS')?.addEventListener('click', () => { IntroCinema.close(true); toggleFullscreen(); });
+      document.getElementById('btnArenaFullscreen')?.addEventListener('click', toggleFullscreen);
 
       // Modo PDI / Tablet Pantalla Grande en Arena
       document.getElementById('btnTogglePdiMode').addEventListener('click', () => {
@@ -9173,7 +9246,7 @@
             location.reload();
           }
         });
-        navigator.serviceWorker.register('./sw.js?v=14', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=15', { updateViaCache: 'none' })
           .then(reg => { try { reg.update(); } catch (e) {} })
           .catch(() => {});
       }

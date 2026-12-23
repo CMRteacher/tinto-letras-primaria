@@ -34,17 +34,17 @@
   <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lexend:wght@400;600;700;800&family=Nunito:wght@600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --neon-orange: #ff6f61;
+      --neon-orange: #f97360;
       --neon-emerald: #2dd4bf;
       --neon-cyan: #38bdf8;
-      --neon-gold: #fbbf24;
+      --neon-gold: #f5cb68;
       --neon-magenta: #f472b6;
-      --space-bg: #111638;
-      --panel-bg: rgba(23, 29, 68, 0.86);
+      --space-bg: #071423;
+      --panel-bg: rgba(11, 25, 46, 0.84);
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
     }
@@ -53,25 +53,26 @@
 
     body {
       margin: 0;
-      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--space-bg);
       color: var(--text-main);
       overflow-x: hidden;
       min-height: 100vh;
+      letter-spacing: -0.005em;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Fondo Aurora 3D luminoso y armónico (más alegre y escolar) */
+    /* Fondo Atlántico Esmeralda y Oro Cálido (elegante, luminoso y armónico con el Muelle del Tinto) */
     .cyber-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.32) 0%, transparent 45%),
-        radial-gradient(circle at 86% 20%, rgba(244, 114, 182, 0.28) 0%, transparent 44%),
-        radial-gradient(circle at 50% 88%, rgba(45, 212, 191, 0.26) 0%, transparent 50%),
-        radial-gradient(circle at 75% 65%, rgba(251, 191, 36, 0.16) 0%, transparent 40%),
-        linear-gradient(155deg, #0f1333 0%, #1a2152 48%, #102a4c 100%);
+        radial-gradient(circle at 14% 18%, rgba(45, 212, 191, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(245, 203, 104, 0.20) 0%, transparent 44%),
+        radial-gradient(circle at 52% 88%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 82% 72%, rgba(244, 114, 182, 0.14) 0%, transparent 42%),
+        linear-gradient(155deg, #061221 0%, #0c2239 48%, #0a2a38 100%);
       transition: opacity 0.35s ease, filter 0.35s ease;
     }
 
@@ -99,8 +100,8 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(0, 229, 255, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 107, 0, 0.14) 1px, transparent 1px);
+        linear-gradient(to right, rgba(45, 212, 191, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 203, 104, 0.09) 1px, transparent 1px);
       background-size: 56px 56px;
       transform: perspective(520px) rotateX(66deg);
       transform-origin: center bottom;
@@ -288,7 +289,9 @@
       100% { background-position: 0% 50%; }
     }
     .victory-kinetic {
-      font-family: 'Fredoka', sans-serif;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.015em;
       background: linear-gradient(90deg, #fde047, #ff6f61, #f472b6, #38bdf8, #2dd4bf, #fde047);
       background-size: 280% auto;
       -webkit-background-clip: text;
@@ -523,59 +526,136 @@
     }
 
     /* =========================================================================
-       AVATARES 3D 360° VOLUMÉTRICOS INTERACTIVOS (ARRASTRAR, DAR LA VUELTA Y MOVER)
+       MUÑECOS 3D CON VIDA PROPIA DENTRO DE SU ESCENARIO (SIN BOTONES EXTERNOS)
     ========================================================================= */
     .avatar-3d-scene {
-      perspective: 620px;
+      perspective: 680px;
       touch-action: none;
       user-select: none;
       cursor: grab;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 1.5rem;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(56, 189, 248, 0.24) 0%, rgba(11, 25, 46, 0.92) 72%);
+      border: 1.5px solid rgba(245, 203, 104, 0.48);
+      box-shadow:
+        inset 0 0 26px rgba(45, 212, 191, 0.14),
+        0 14px 30px rgba(2, 8, 22, 0.52);
     }
     .avatar-3d-scene:active {
       cursor: grabbing;
     }
     .avatar-3d-rotator {
       position: relative;
-      width: 96px;
-      height: 96px;
+      width: 102px;
+      height: 102px;
       transform-style: preserve-3d;
-      transition: transform 0.12s ease-out;
+      transition: transform 0.14s ease-out;
     }
     .avatar-3d-rotator.smooth-turn {
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes livingDollIdle {
+      0%, 100% { transform: translateY(0px) rotateY(-10deg) rotateX(3deg) scale(1); }
+      30%      { transform: translateY(-5px) rotateY(8deg) rotateX(-2deg) scale(1.025); }
+      65%      { transform: translateY(-2px) rotateY(-6deg) rotateX(4deg) scale(1.01); }
+    }
+    .avatar-3d-living {
+      animation: livingDollIdle 4.4s ease-in-out infinite;
     }
     .avatar-3d-face {
       position: absolute;
       inset: 0;
-      border-radius: 1.15rem;
+      border-radius: 1.25rem;
       overflow: hidden;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
     .avatar-3d-front {
       transform: translateZ(10px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(253, 224, 71, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(245, 203, 104, 0.75);
     }
     .avatar-3d-back {
       transform: rotateY(180deg) translateZ(10px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(45, 212, 191, 0.8);
     }
     .avatar-3d-slice {
       position: absolute;
       inset: 2px;
-      border-radius: 1.05rem;
+      border-radius: 1.15rem;
       pointer-events: none;
       opacity: 0.92;
     }
+    /* Anatomía animada dentro de los muñecos SVG (respiración, parpadeo, orejas/alas, destellos) */
+    @keyframes dollBreathe {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50%      { transform: translateY(-2.4px) scale(1.015, 0.99); }
+    }
+    @keyframes dollHeadTilt {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      35%      { transform: rotate(-3.2deg) translateY(-1.8px); }
+      70%      { transform: rotate(3.2deg) translateY(-1px); }
+    }
+    @keyframes dollEyeBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.08); }
+    }
+    @keyframes dollEarWiggle {
+      0%, 84%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(-7deg); }
+      93% { transform: rotate(6deg); }
+    }
+    @keyframes dollSparkleTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.8); }
+      50%      { opacity: 1; transform: scale(1.25); }
+    }
+    .av-live-body {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: dollBreathe 2.8s ease-in-out infinite;
+    }
+    .av-live-head {
+      transform-box: fill-box;
+      transform-origin: center 75%;
+      animation: dollHeadTilt 4.2s ease-in-out infinite;
+    }
+    .av-live-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dollEyeBlink 4.6s ease-in-out infinite;
+    }
+    .av-live-ears {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: dollEarWiggle 5.2s ease-in-out infinite;
+    }
+    .av-live-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dollSparkleTwinkle 2.2s ease-in-out infinite;
+    }
     @keyframes avatar3DJumpMove {
       0%   { transform: translateY(0) scale(1); }
-      25%  { transform: translateY(-16px) scale(1.08) rotateZ(-6deg); }
-      50%  { transform: translateY(-4px) scale(1.04) rotateZ(6deg); }
-      75%  { transform: translateY(-14px) scale(1.07) rotateZ(-4deg); }
+      28%  { transform: translateY(-15px) scale(1.08) rotateZ(-5deg); }
+      55%  { transform: translateY(-3px) scale(1.03) rotateZ(5deg); }
+      78%  { transform: translateY(-11px) scale(1.06) rotateZ(-3deg); }
       100% { transform: translateY(0) scale(1); }
     }
     .avatar-3d-bounce {
       animation: avatar3DJumpMove 0.85s ease-in-out;
+    }
+    body.calm-mode .avatar-3d-living,
+    body.calm-mode .av-live-body,
+    body.calm-mode .av-live-head,
+    body.calm-mode .av-live-blink,
+    body.calm-mode .av-live-ears,
+    body.calm-mode .av-live-sparkle {
+      animation: none !important;
     }
 
     /* Baile alegre 3D del Avatar Ganador en "¡MISIÓN CUMPLIDA!" */
@@ -642,38 +722,36 @@
     }
 
     .title-3d {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      line-height: 1.06;
-      background: linear-gradient(180deg, #fff7cc 0%, #ffd000 38%, #ff6b00 82%, #ff2a85 100%);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      background: linear-gradient(125deg, #fffdf4 0%, #fde68a 30%, #f59e0b 65%, #2dd4bf 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter:
-        drop-shadow(0 2px 0 #7c2d12)
-        drop-shadow(0 4px 0 #581c0c)
-        drop-shadow(0 6px 0 #3b0d06)
-        drop-shadow(0 8px 0 #1f0502)
-        drop-shadow(0 0 22px rgba(255, 107, 0, 0.72))
-        drop-shadow(0 0 40px rgba(0, 229, 255, 0.4));
-      animation: float3DTitle 4.4s ease-in-out infinite;
+        drop-shadow(0 4px 0 rgba(7, 20, 35, 0.85))
+        drop-shadow(0 10px 22px rgba(2, 8, 22, 0.55))
+        drop-shadow(0 0 26px rgba(245, 203, 104, 0.34));
+      animation: float3DTitle 4.8s ease-in-out infinite;
       transform-style: preserve-3d;
     }
 
     @keyframes float3DTitle {
-      0%, 100% { transform: rotateX(7deg) rotateY(-3deg) translateY(0px) scale(1); }
-      50% { transform: rotateX(-4deg) rotateY(3deg) translateY(-6px) scale(1.018); }
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.012); }
     }
 
-    /* Paneles Glassmorphism con contraste mejorado */
+    /* Paneles Glassmorphism refinados con luz sutil esmeralda y oro */
     .glass-panel {
       background: var(--panel-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 2px solid rgba(0, 229, 255, 0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(148, 226, 213, 0.30);
       box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.55),
-        inset 0 0 24px rgba(0, 229, 255, 0.07);
+        0 20px 52px rgba(2, 10, 24, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        inset 0 0 28px rgba(45, 212, 191, 0.05);
       transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
 
@@ -775,8 +853,8 @@
       animation: visualRingWarn 0.7s ease 2;
     }
 
-    .font-cyber { font-family: 'Orbitron', sans-serif; }
-    .font-pirate { font-family: 'Fredoka', sans-serif; }
+    .font-cyber { font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.04em; }
+    .font-pirate { font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: -0.01em; }
 
     /* Palabras clave resaltadas para TDAH */
     .tdah-kw {
@@ -1056,7 +1134,7 @@
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <!-- CABECERA 100% EQUILIBRADA: FILA 1 SIMÉTRICA (PROFE IZQ • TÍTULO CENTRO • COLE DER) + FILA 2 CONTROLES -->
-  <header class="sticky top-0 z-40 bg-[#101538]/94 backdrop-blur-md border-b-2 border-[#38bdf8]/45 px-3 py-2 sm:px-5 shadow-[0_8px_30px_rgba(15,23,60,0.65)]">
+  <header class="sticky top-0 z-40 bg-[#071525]/92 backdrop-blur-xl border-b border-[#f5cb68]/30 px-3 py-2 sm:px-5 shadow-[0_10px_34px_rgba(2,8,20,0.58)]">
     <div class="max-w-7xl mx-auto space-y-2">
 
       <!-- FILA 1: ALINEACIÓN PERFECTA DE LOS DOS LOGOS EN LOS EXTREMOS -->
@@ -1204,55 +1282,45 @@
           <!-- IZQUIERDA: PASO 1 — NOMBRE Y AVATAR 3D 360° -->
           <div class="lg:col-span-5 bg-[#121942]/88 p-4 rounded-2xl border-2 border-[#38bdf8]/40 flex flex-col justify-between space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <label for="player1NameInput" class="font-pirate text-lg text-[#38bdf8]">
-                1. Tu Nombre y Avatar 3D:
+              <label for="player1NameInput" class="font-pirate text-lg text-[#f5cb68]">
+                1. Tu Nombre y Compañero 3D:
               </label>
-              <button type="button" id="btnSpinAvatar360" class="btn-cyber text-[11px] font-black px-2.5 py-1 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/50">
-                🔄 360° y Chiste
-              </button>
+              <span class="text-[11px] font-bold text-[#94a3b8]">Toca o gira tu muñeco ✨</span>
             </div>
 
             <input id="player1NameInput" type="text" maxlength="40" placeholder="Escribe tu nombre o elige de tu clase..."
-              class="w-full px-4 py-2.5 rounded-xl bg-[#0d1230] border-2 border-[#ff6f61] text-white font-extrabold text-base focus:outline-none focus:ring-4 focus:ring-[#ff6f61]/35 placeholder-[#94a3b8]" />
+              class="w-full px-4 py-2.5 rounded-xl bg-[#071423] border-2 border-[#2dd4bf]/65 text-white font-bold text-base focus:outline-none focus:ring-4 focus:ring-[#2dd4bf]/25 placeholder-[#94a3b8]" />
 
             <!-- Selector rápido de Clase y Alumno/a (todos los nombres completos) -->
-            <div id="homeClassPickerBar" class="bg-[#0d1230]/85 p-2.5 rounded-xl border border-[#2dd4bf]/40 space-y-2">
+            <div id="homeClassPickerBar" class="bg-[#071423]/85 p-2.5 rounded-xl border border-[#f5cb68]/25 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <select id="homeClassSelect" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#121942] border border-[#2dd4bf]/60 text-[#2dd4bf] font-black text-xs"></select>
-                <button type="button" id="btnHomeOpenClassesMini" class="btn-cyber shrink-0 px-2.5 py-1.5 rounded-lg bg-[#2dd4bf]/20 hover:bg-[#2dd4bf]/35 text-[#2dd4bf] border border-[#2dd4bf]/60 font-black text-[11px]" title="Añadir o editar clases y listas completas">
+                <select id="homeClassSelect" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#0d1f35] border border-[#2dd4bf]/50 text-[#2dd4bf] font-bold text-xs"></select>
+                <button type="button" id="btnHomeOpenClassesMini" class="btn-cyber shrink-0 px-2.5 py-1.5 rounded-lg bg-[#2dd4bf]/15 hover:bg-[#2dd4bf]/30 text-[#2dd4bf] border border-[#2dd4bf]/50 font-bold text-[11px]" title="Añadir o editar clases y listas completas">
                   👥 Clases
                 </button>
               </div>
               <div class="flex items-center gap-1.5">
-                <select id="homeStudentSelect" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#121942] border border-white/25 text-white font-bold text-xs">
+                <select id="homeStudentSelect" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#0d1f35] border border-white/20 text-white font-semibold text-xs">
                   <option value="">— Elegir alumno/a de la clase —</option>
                 </select>
-                <button type="button" id="btnHomeRandomStudent" class="btn-cyber shrink-0 px-2.5 py-1.5 rounded-lg bg-[#fde047]/20 hover:bg-[#fde047]/35 text-[#fde047] border border-[#fde047]/60 font-black text-[11px]" title="Elegir un alumno/a al azar sin repetir turno">
+                <button type="button" id="btnHomeRandomStudent" class="btn-cyber shrink-0 px-2.5 py-1.5 rounded-lg bg-[#f5cb68]/15 hover:bg-[#f5cb68]/30 text-[#f5cb68] border border-[#f5cb68]/50 font-bold text-[11px]" title="Elegir un alumno/a al azar sin repetir turno">
                   🎲 Al azar
                 </button>
               </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center gap-3 bg-[#1a2254]/90 p-3 rounded-2xl border border-[#fbbf24]/45">
-              <div class="shrink-0 flex flex-col items-center gap-1.5">
-                <div id="avatar3DScene" class="avatar-3d-scene p-1" title="Arrastra con el dedo o ratón para girar 360° en 3D">
-                  <div id="selectedAvatarDisplay" class="avatar-3d-rotator"></div>
+            <!-- ESCENARIO DEL MUÑECO 3D VIVO (SIN BOTONES EXTERNOS: RESPIRA, PARPADEA, SALUDA Y GIRA AL TOCAR/ARRASTRAR) -->
+            <div class="flex items-center gap-3.5 bg-[#0a1a2e]/90 p-3.5 rounded-2xl border border-[#f5cb68]/35">
+              <div class="shrink-0 flex flex-col items-center">
+                <div id="avatar3DScene" class="avatar-3d-scene" title="¡Tócame para que salte y cuente un chiste, o arrástrame para girarme 360°!">
+                  <div id="selectedAvatarDisplay" class="avatar-3d-rotator avatar-3d-living"></div>
                 </div>
-                <div class="w-16 h-2 rounded-full bg-[#38bdf8]/45 blur-[2px] -mt-1"></div>
-                <div class="flex items-center gap-1">
-                  <button type="button" id="btnAvatarRotLeft" class="btn-cyber px-2 py-0.5 rounded-lg bg-[#0d1230] border border-[#38bdf8]/50 text-[#38bdf8] font-black text-[11px]" title="Girar izquierda">◀</button>
-                  <button type="button" id="btnAvatarFlip180" class="btn-cyber px-2 py-0.5 rounded-lg bg-[#0d1230] border border-[#fde047]/60 text-[#fde047] font-black text-[10px]" title="Dar la vuelta 180°">🔄 180°</button>
-                  <button type="button" id="btnAvatarMove3D" class="btn-cyber px-2 py-0.5 rounded-lg bg-[#0d1230] border border-[#2dd4bf]/60 text-[#2dd4bf] font-black text-[10px]" title="Mover y saltar">🕺 Mover</button>
-                  <button type="button" id="btnAvatarRotRight" class="btn-cyber px-2 py-0.5 rounded-lg bg-[#0d1230] border border-[#38bdf8]/50 text-[#38bdf8] font-black text-[11px]" title="Girar derecha">▶</button>
-                </div>
+                <div class="w-20 h-2 rounded-full bg-[#2dd4bf]/35 blur-[3px] -mt-1"></div>
               </div>
-              <div class="flex-1 min-w-0 text-center sm:text-left">
-                <div class="flex items-center justify-center sm:justify-between gap-1 mb-1">
-                  <span id="selectedAvatarName" class="font-pirate text-sm text-[#fde047]">Lumi</span>
-                  <span class="text-[10px] font-black text-[#38bdf8] bg-[#38bdf8]/15 px-2 py-0.5 rounded-full">👆 Arrastra 360°</span>
-                </div>
-                <p id="avatarJokeBubble" class="text-xs font-bold text-[#f1f5f9] leading-snug bg-[#0d1230]/80 p-2 rounded-xl border border-white/10">
-                  ¡Arrástrame para darme la vuelta en 3D 360° o pínchame para escuchar un chiste!
+              <div class="flex-1 min-w-0">
+                <span id="selectedAvatarName" class="font-pirate text-base text-[#f5cb68] block mb-1">Lumi</span>
+                <p id="avatarJokeBubble" class="text-xs font-semibold text-[#e2e8f0] leading-relaxed bg-[#071423]/85 p-2.5 rounded-xl border border-white/10">
+                  ¡Hola! Tócame para saltar y contarte un chiste, o arrástrame para darme la vuelta.
                 </p>
               </div>
             </div>
@@ -2819,168 +2887,189 @@
     ];
 
     const ANIME_PIRATE_AVATARS = [
-      // 0: Lumi — Exploradora 3D Estelar (Cian/Oro)
+      // 0: Lumi — Muñeca Exploradora 3D Viva (respira, parpadea, saluda y brillan sus gafas)
       `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
         <defs>
-          <radialGradient id="bg3d0" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="60%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
-          <radialGradient id="skin3d0" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#fff1e6"/><stop offset="70%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
-          <linearGradient id="suit3d0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f59b"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+          <radialGradient id="bg3d0" cx="35%" cy="22%" r="78%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0369a1"/><stop offset="100%" stop-color="#071423"/></radialGradient>
+          <radialGradient id="skin3d0" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#fff4eb"/><stop offset="70%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
+          <linearGradient id="suit3d0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
         </defs>
-        <rect width="120" height="120" rx="26" fill="url(#bg3d0)"/>
-        <ellipse cx="38" cy="22" rx="28" ry="12" fill="#ffffff" opacity="0.16"/>
-        <!-- Cuerpo 3D -->
-        <path d="M26 118 C30 86, 90 86, 94 118 Z" fill="url(#suit3d0)" stroke="#ffffff" stroke-width="2.5"/>
-        <circle cx="60" cy="102" r="9" fill="#ffd000" stroke="#0f172a" stroke-width="2"/>
-        <text x="60" y="106" text-anchor="middle" fill="#0f172a" font-family="Fredoka,sans-serif" font-weight="700" font-size="11">Ñ</text>
-        <!-- Mano saludando -->
-        <g class="av-hand-wave"><circle cx="96" cy="84" r="10" fill="url(#skin3d0)" stroke="#0f172a" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="12">👋</text></g>
-        <!-- Cabello 3D voluminoso -->
-        <ellipse cx="60" cy="54" rx="34" ry="33" fill="#4c1d95"/>
-        <circle cx="30" cy="52" r="12" fill="#7c3aed"/>
-        <circle cx="90" cy="52" r="12" fill="#7c3aed"/>
-        <!-- Rostro 3D glossy -->
-        <circle cx="60" cy="58" r="26" fill="url(#skin3d0)"/>
-        <path d="M35 50 C42 28, 82 28, 86 50 C76 38, 48 38, 35 50 Z" fill="#6d28d9"/>
-        <!-- Gafas holográficas en la frente -->
-        <rect x="38" y="31" width="44" height="13" rx="6.5" fill="#0f172a" stroke="#ffd000" stroke-width="2.5"/>
-        <rect x="43" y="34" width="14" height="7" rx="3.5" fill="#00e5ff"/>
-        <rect x="63" y="34" width="14" height="7" rx="3.5" fill="#00f59b"/>
-        <!-- Ojos brillantes 3D -->
-        <ellipse cx="49" cy="59" rx="5.5" ry="6.5" fill="#1e1b4b"/><circle cx="47" cy="56.5" r="2.3" fill="#ffffff"/><circle cx="51" cy="61" r="1.2" fill="#38bdf8"/>
-        <ellipse cx="71" cy="59" rx="5.5" ry="6.5" fill="#1e1b4b"/><circle cx="69" cy="56.5" r="2.3" fill="#ffffff"/><circle cx="73" cy="61" r="1.2" fill="#38bdf8"/>
-        <ellipse cx="41" cy="66" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65"/>
-        <ellipse cx="79" cy="66" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65"/>
-        <path d="M51 70 Q60 79 69 70" stroke="#9a3412" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <rect width="120" height="120" rx="24" fill="url(#bg3d0)"/>
+        <circle class="av-live-sparkle" cx="20" cy="24" r="3" fill="#fde68a"/>
+        <circle class="av-live-sparkle" cx="100" cy="20" r="2.2" fill="#ffffff" style="animation-delay:0.8s"/>
+        <g class="av-live-body">
+          <path d="M26 118 C30 86, 90 86, 94 118 Z" fill="url(#suit3d0)" stroke="#e0f2fe" stroke-width="2.2"/>
+          <circle cx="60" cy="102" r="9.5" fill="#f5cb68" stroke="#071423" stroke-width="2"/>
+          <text x="60" y="106" text-anchor="middle" fill="#071423" font-family="Outfit,sans-serif" font-weight="900" font-size="11">Ñ</text>
+          <g class="av-hand-wave"><ellipse cx="95" cy="84" rx="9" ry="10" fill="url(#skin3d0)" stroke="#071423" stroke-width="2"/><circle cx="95" cy="82" r="2.5" fill="#fb7185" opacity="0.45"/></g>
+        </g>
+        <g class="av-live-head">
+          <g class="av-live-ears"><circle cx="29" cy="52" r="12" fill="#7c3aed"/><circle cx="91" cy="52" r="12" fill="#7c3aed"/></g>
+          <ellipse cx="60" cy="54" rx="33" ry="32" fill="#4c1d95"/>
+          <circle cx="60" cy="58" r="25.5" fill="url(#skin3d0)"/>
+          <path d="M35 50 C42 28, 82 28, 86 50 C76 38, 48 38, 35 50 Z" fill="#6d28d9"/>
+          <rect x="38" y="30" width="44" height="13" rx="6.5" fill="#071423" stroke="#f5cb68" stroke-width="2.2"/>
+          <rect x="43" y="33" width="14" height="7" rx="3.5" fill="#38bdf8"/>
+          <rect x="63" y="33" width="14" height="7" rx="3.5" fill="#2dd4bf"/>
+          <g class="av-live-blink">
+            <ellipse cx="49" cy="59" rx="5.4" ry="6.5" fill="#1e1b4b"/><circle cx="47" cy="56.5" r="2.3" fill="#ffffff"/><circle cx="51" cy="61" r="1.2" fill="#38bdf8"/>
+            <ellipse cx="71" cy="59" rx="5.4" ry="6.5" fill="#1e1b4b"/><circle cx="69" cy="56.5" r="2.3" fill="#ffffff"/><circle cx="73" cy="61" r="1.2" fill="#38bdf8"/>
+          </g>
+          <ellipse cx="41" cy="66" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65"/>
+          <ellipse cx="79" cy="66" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65"/>
+          <path d="M51 70 Q60 79 69 70" stroke="#9a3412" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
       </svg>`,
 
-      // 1: Tinto-Rex — Dino Lector 3D Esmeralda
+      // 1: Tinto-Rex — Muñeco Dino Lector 3D Vivo
       `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
         <defs>
-          <radialGradient id="bg3d1" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#34d399"/><stop offset="60%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/></radialGradient>
-          <radialGradient id="dino3d" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></radialGradient>
+          <radialGradient id="bg3d1" cx="35%" cy="22%" r="78%"><stop offset="0%" stop-color="#34d399"/><stop offset="58%" stop-color="#047857"/><stop offset="100%" stop-color="#052e23"/></radialGradient>
+          <radialGradient id="dino3d" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></radialGradient>
         </defs>
-        <rect width="120" height="120" rx="26" fill="url(#bg3d1)"/>
-        <ellipse cx="38" cy="20" rx="26" ry="11" fill="#ffffff" opacity="0.16"/>
-        <!-- Púas dorsales doradas -->
-        <polygon points="52,20 60,10 68,20" fill="#ffd000"/>
-        <polygon points="36,28 40,17 48,25" fill="#ff6b00"/>
-        <polygon points="72,25 80,17 84,28" fill="#ff6b00"/>
-        <!-- Capa heroica roja -->
-        <path d="M24 118 C28 84, 92 84, 96 118 Z" fill="#ef4444" stroke="#ffd000" stroke-width="2.5"/>
-        <ellipse cx="60" cy="102" rx="18" ry="14" fill="#fef3c7"/>
-        <!-- Mano dino saludando -->
-        <g class="av-hand-wave"><circle cx="96" cy="84" r="10" fill="url(#dino3d)" stroke="#064e3b" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="12">📖</text></g>
-        <!-- Cabeza Dino 3D -->
-        <rect x="28" y="26" width="64" height="58" rx="28" fill="url(#dino3d)" stroke="#d1fae5" stroke-width="2"/>
-        <!-- Gafas doradas de lectura -->
-        <circle cx="47" cy="53" r="11" fill="#ffffff" fill-opacity="0.28" stroke="#ffd000" stroke-width="3.5"/>
-        <circle cx="73" cy="53" r="11" fill="#ffffff" fill-opacity="0.28" stroke="#ffd000" stroke-width="3.5"/>
-        <line x1="58" y1="53" x2="62" y2="53" stroke="#ffd000" stroke-width="3.5"/>
-        <circle cx="47" cy="53" r="5" fill="#0f172a"/><circle cx="45.5" cy="51" r="2" fill="#ffffff"/>
-        <circle cx="73" cy="53" r="5" fill="#0f172a"/><circle cx="71.5" cy="51" r="2" fill="#ffffff"/>
-        <!-- Sonrisa simpática con dientecito -->
-        <path d="M44 68 Q60 79 76 68" stroke="#064e3b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <polygon points="52,72 56,77 60,73" fill="#ffffff"/>
+        <rect width="120" height="120" rx="24" fill="url(#bg3d1)"/>
+        <circle class="av-live-sparkle" cx="22" cy="24" r="2.6" fill="#fde68a"/>
+        <g class="av-live-body">
+          <path d="M24 118 C28 84, 92 84, 96 118 Z" fill="#e11d48" stroke="#f5cb68" stroke-width="2.2"/>
+          <ellipse cx="60" cy="102" rx="18" ry="14" fill="#fef3c7"/>
+          <g class="av-hand-wave"><ellipse cx="96" cy="84" rx="9" ry="10" fill="url(#dino3d)" stroke="#052e23" stroke-width="2"/></g>
+        </g>
+        <g class="av-live-head">
+          <g class="av-live-ears">
+            <polygon points="52,20 60,9 68,20" fill="#f5cb68"/>
+            <polygon points="36,28 40,16 48,25" fill="#f97360"/>
+            <polygon points="72,25 80,16 84,28" fill="#f97360"/>
+          </g>
+          <rect x="28" y="26" width="64" height="58" rx="28" fill="url(#dino3d)" stroke="#d1fae5" stroke-width="2"/>
+          <circle cx="47" cy="53" r="11" fill="#ffffff" fill-opacity="0.25" stroke="#f5cb68" stroke-width="3.2"/>
+          <circle cx="73" cy="53" r="11" fill="#ffffff" fill-opacity="0.25" stroke="#f5cb68" stroke-width="3.2"/>
+          <line x1="58" y1="53" x2="62" y2="53" stroke="#f5cb68" stroke-width="3.2"/>
+          <g class="av-live-blink">
+            <circle cx="47" cy="53" r="5" fill="#071423"/><circle cx="45.5" cy="51" r="2" fill="#ffffff"/>
+            <circle cx="73" cy="53" r="5" fill="#071423"/><circle cx="71.5" cy="51" r="2" fill="#ffffff"/>
+          </g>
+          <path d="M44 68 Q60 79 76 68" stroke="#052e23" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <polygon points="52,72 56,77 60,73" fill="#ffffff"/>
+        </g>
       </svg>`,
 
-      // 2: Kiko — Astro-Gato Espacial 3D
+      // 2: Kiko — Muñeco Astro-Gato 3D Vivo
       `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
         <defs>
-          <radialGradient id="bg3d2" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#818cf8"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
-          <radialGradient id="cat3d" cx="40%" cy="30%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></radialGradient>
+          <radialGradient id="bg3d2" cx="35%" cy="22%" r="78%"><stop offset="0%" stop-color="#818cf8"/><stop offset="55%" stop-color="#3730a3"/><stop offset="100%" stop-color="#071423"/></radialGradient>
+          <radialGradient id="cat3d" cx="40%" cy="28%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></radialGradient>
         </defs>
-        <rect width="120" height="120" rx="26" fill="url(#bg3d2)"/>
-        <circle cx="24" cy="24" r="3" fill="#ffd000"/><circle cx="96" cy="22" r="2.5" fill="#00e5ff"/>
-        <!-- Traje espacial -->
-        <path d="M24 118 C28 84, 92 84, 96 118 Z" fill="#f8fafc" stroke="#00e5ff" stroke-width="3"/>
-        <rect x="46" y="96" width="28" height="14" rx="5" fill="#0f172a" stroke="#00f59b" stroke-width="2"/>
-        <circle cx="55" cy="103" r="3" fill="#ff2a85"/><circle cx="65" cy="103" r="3" fill="#00f59b"/>
-        <!-- Casco burbuja 3D -->
-        <circle cx="60" cy="56" r="36" fill="#00e5ff" fill-opacity="0.18" stroke="#bae6fd" stroke-width="3.5"/>
-        <!-- Orejas gatito -->
-        <polygon points="36,44 38,22 54,34" fill="url(#cat3d)"/><polygon points="40,40 41,28 50,35" fill="#fda4af"/>
-        <polygon points="84,44 82,22 66,34" fill="url(#cat3d)"/><polygon points="80,40 79,28 70,35" fill="#fda4af"/>
-        <!-- Cara gatito 3D -->
-        <ellipse cx="60" cy="59" rx="25" ry="22" fill="url(#cat3d)"/>
-        <circle cx="50" cy="57" r="5" fill="#0f172a"/><circle cx="48.5" cy="55" r="2" fill="#ffffff"/>
-        <circle cx="70" cy="57" r="5" fill="#0f172a"/><circle cx="68.5" cy="55" r="2" fill="#ffffff"/>
-        <polygon points="57,63 63,63 60,67" fill="#fb7185"/>
-        <path d="M53 69 Q60 74 67 69" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <!-- Patita saludando -->
-        <g class="av-hand-wave"><circle cx="98" cy="84" r="10" fill="#ffffff" stroke="#00e5ff" stroke-width="2"/><text x="98" y="88" text-anchor="middle" font-size="12">🚀</text></g>
+        <rect width="120" height="120" rx="24" fill="url(#bg3d2)"/>
+        <circle class="av-live-sparkle" cx="22" cy="22" r="2.8" fill="#f5cb68"/>
+        <circle class="av-live-sparkle" cx="98" cy="22" r="2.4" fill="#38bdf8" style="animation-delay:1s"/>
+        <g class="av-live-body">
+          <path d="M24 118 C28 84, 92 84, 96 118 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.8"/>
+          <rect x="46" y="96" width="28" height="14" rx="5" fill="#071423" stroke="#2dd4bf" stroke-width="2"/>
+          <circle cx="55" cy="103" r="3" fill="#f472b6"/><circle cx="65" cy="103" r="3" fill="#2dd4bf"/>
+          <g class="av-hand-wave"><ellipse cx="97" cy="84" rx="9" ry="10" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/></g>
+        </g>
+        <g class="av-live-head">
+          <circle cx="60" cy="56" r="36" fill="#38bdf8" fill-opacity="0.16" stroke="#bae6fd" stroke-width="3"/>
+          <g class="av-live-ears">
+            <polygon points="36,44 38,21 54,34" fill="url(#cat3d)"/><polygon points="40,40 41,28 50,35" fill="#fda4af"/>
+            <polygon points="84,44 82,21 66,34" fill="url(#cat3d)"/><polygon points="80,40 79,28 70,35" fill="#fda4af"/>
+          </g>
+          <ellipse cx="60" cy="59" rx="25" ry="22" fill="url(#cat3d)"/>
+          <g class="av-live-blink">
+            <circle cx="50" cy="57" r="5" fill="#071423"/><circle cx="48.5" cy="55" r="2" fill="#ffffff"/>
+            <circle cx="70" cy="57" r="5" fill="#071423"/><circle cx="68.5" cy="55" r="2" fill="#ffffff"/>
+          </g>
+          <polygon points="57,63 63,63 60,67" fill="#fb7185"/>
+          <path d="M53 69 Q60 74 67 69" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
       </svg>`,
 
-      // 3: Zara — Maga de las Tildes 3D
+      // 3: Zara — Muñeca Maga de las Tildes 3D Viva
       `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
         <defs>
-          <radialGradient id="bg3d3" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#a21caf"/><stop offset="100%" stop-color="#2e1065"/></radialGradient>
-          <radialGradient id="skin3d3" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#fff1e6"/><stop offset="70%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
+          <radialGradient id="bg3d3" cx="35%" cy="22%" r="78%"><stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#9d174d"/><stop offset="100%" stop-color="#2e1065"/></radialGradient>
+          <radialGradient id="skin3d3" cx="38%" cy="30%" r="65%"><stop offset="0%" stop-color="#fff4eb"/><stop offset="70%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
         </defs>
-        <rect width="120" height="120" rx="26" fill="url(#bg3d3)"/>
-        <path d="M24 118 C28 86, 92 86, 96 118 Z" fill="#581c87" stroke="#ffd000" stroke-width="2.5"/>
-        <!-- Cabeza y cabello brillante -->
-        <circle cx="60" cy="64" r="28" fill="#1e1b4b"/>
-        <circle cx="60" cy="64" r="23" fill="url(#skin3d3)"/>
-        <!-- Sombrero mágico 3D con estrella y tilde -->
-        <ellipse cx="60" cy="42" rx="38" ry="9" fill="#3b0764" stroke="#ffd000" stroke-width="2.5"/>
-        <path d="M36 42 L60 8 L84 42 Z" fill="#6b21a8" stroke="#ffd000" stroke-width="2.5"/>
-        <text x="60" y="34" text-anchor="middle" fill="#ffd000" font-size="16">★</text>
-        <!-- Ojos brillantes -->
-        <ellipse cx="50" cy="64" rx="5" ry="6" fill="#3b0764"/><circle cx="48.5" cy="62" r="2" fill="#ffffff"/>
-        <ellipse cx="70" cy="64" rx="5" ry="6" fill="#3b0764"/><circle cx="68.5" cy="62" r="2" fill="#ffffff"/>
-        <path d="M52 75 Q60 82 68 75" stroke="#9d174d" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <!-- Varita mágica saludando -->
-        <g class="av-hand-wave"><circle cx="96" cy="84" r="10" fill="#ffd000" stroke="#ffffff" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="13">✨</text></g>
+        <rect width="120" height="120" rx="24" fill="url(#bg3d3)"/>
+        <circle class="av-live-sparkle" cx="22" cy="26" r="2.8" fill="#fde68a"/>
+        <circle class="av-live-sparkle" cx="98" cy="28" r="2.4" fill="#ffffff" style="animation-delay:0.9s"/>
+        <g class="av-live-body">
+          <path d="M24 118 C28 86, 92 86, 96 118 Z" fill="#581c87" stroke="#f5cb68" stroke-width="2.2"/>
+          <g class="av-hand-wave"><circle cx="96" cy="84" r="9.5" fill="#f5cb68" stroke="#ffffff" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="11">★</text></g>
+        </g>
+        <g class="av-live-head">
+          <circle cx="60" cy="64" r="28" fill="#1e1b4b"/>
+          <circle cx="60" cy="64" r="23" fill="url(#skin3d3)"/>
+          <g class="av-live-ears">
+            <ellipse cx="60" cy="42" rx="38" ry="9" fill="#3b0764" stroke="#f5cb68" stroke-width="2.2"/>
+            <path d="M36 42 L60 8 L84 42 Z" fill="#6b21a8" stroke="#f5cb68" stroke-width="2.2"/>
+            <text x="60" y="34" text-anchor="middle" fill="#fde68a" font-size="15">★</text>
+          </g>
+          <g class="av-live-blink">
+            <ellipse cx="50" cy="64" rx="5" ry="6" fill="#3b0764"/><circle cx="48.5" cy="62" r="2" fill="#ffffff"/>
+            <ellipse cx="70" cy="64" rx="5" ry="6" fill="#3b0764"/><circle cx="68.5" cy="62" r="2" fill="#ffffff"/>
+          </g>
+          <path d="M52 75 Q60 82 68 75" stroke="#9d174d" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        </g>
       </svg>`,
 
-      // 4: Bubo — Búho Sabio 3D Dorado
+      // 4: Bubo — Muñeco Búho Sabio 3D Vivo
       `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
         <defs>
-          <radialGradient id="bg3d4" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/></radialGradient>
+          <radialGradient id="bg3d4" cx="35%" cy="22%" r="78%"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#b45309"/><stop offset="100%" stop-color="#3b1605"/></radialGradient>
           <radialGradient id="owl3d" cx="40%" cy="28%" r="70%"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></radialGradient>
         </defs>
-        <rect width="120" height="120" rx="26" fill="url(#bg3d4)"/>
-        <!-- Cuerpo búho 3D -->
-        <ellipse cx="60" cy="72" rx="34" ry="38" fill="url(#owl3d)" stroke="#fef3c7" stroke-width="2.5"/>
-        <ellipse cx="60" cy="88" rx="21" ry="20" fill="#fef3c7"/>
-        <!-- Plumas oreja -->
-        <polygon points="32,42 26,22 46,34" fill="#b45309"/>
-        <polygon points="88,42 94,22 74,34" fill="#b45309"/>
-        <!-- Auriculares neón -->
-        <rect x="20" y="48" width="9" height="22" rx="4.5" fill="#00e5ff" stroke="#0f172a" stroke-width="2"/>
-        <rect x="91" y="48" width="9" height="22" rx="4.5" fill="#00e5ff" stroke="#0f172a" stroke-width="2"/>
-        <!-- Ojos grandes 3D -->
-        <circle cx="47" cy="54" r="13" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
-        <circle cx="73" cy="54" r="13" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
-        <circle cx="48" cy="54" r="6.5" fill="#0f172a"/><circle cx="46" cy="51.5" r="2.5" fill="#ffffff"/>
-        <circle cx="72" cy="54" r="6.5" fill="#0f172a"/><circle cx="70" cy="51.5" r="2.5" fill="#ffffff"/>
-        <!-- Pico dorado -->
-        <polygon points="55,63 65,63 60,72" fill="#ff6b00" stroke="#78350f" stroke-width="1.5"/>
-        <g class="av-hand-wave"><circle cx="96" cy="88" r="10" fill="#00f59b" stroke="#0f172a" stroke-width="2"/><text x="96" y="92" text-anchor="middle" font-size="12">🦉</text></g>
+        <rect width="120" height="120" rx="24" fill="url(#bg3d4)"/>
+        <circle class="av-live-sparkle" cx="22" cy="22" r="2.5" fill="#ffffff"/>
+        <g class="av-live-body">
+          <ellipse cx="60" cy="72" rx="34" ry="38" fill="url(#owl3d)" stroke="#fef3c7" stroke-width="2.2"/>
+          <ellipse cx="60" cy="88" rx="21" ry="20" fill="#fef3c7"/>
+          <g class="av-hand-wave"><ellipse cx="95" cy="82" rx="9" ry="14" fill="#b45309" stroke="#fde68a" stroke-width="2"/></g>
+        </g>
+        <g class="av-live-head">
+          <g class="av-live-ears">
+            <polygon points="32,42 26,21 46,34" fill="#b45309"/>
+            <polygon points="88,42 94,21 74,34" fill="#b45309"/>
+          </g>
+          <rect x="20" y="48" width="9" height="22" rx="4.5" fill="#2dd4bf" stroke="#071423" stroke-width="2"/>
+          <rect x="91" y="48" width="9" height="22" rx="4.5" fill="#2dd4bf" stroke="#071423" stroke-width="2"/>
+          <circle cx="47" cy="54" r="13" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
+          <circle cx="73" cy="54" r="13" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
+          <g class="av-live-blink">
+            <circle cx="48" cy="54" r="6.5" fill="#071423"/><circle cx="46" cy="51.5" r="2.5" fill="#ffffff"/>
+            <circle cx="72" cy="54" r="6.5" fill="#071423"/><circle cx="70" cy="51.5" r="2.5" fill="#ffffff"/>
+          </g>
+          <polygon points="55,63 65,63 60,72" fill="#f97360" stroke="#78350f" stroke-width="1.5"/>
+        </g>
       </svg>`,
 
-      // 5: Mochi — Zorrito Veloz 3D Plasma
+      // 5: Mochi — Muñeco Zorrito Veloz 3D Vivo
       `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
         <defs>
-          <radialGradient id="bg3d5" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#fb923c"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/></radialGradient>
-          <radialGradient id="fox3d" cx="38%" cy="30%" r="70%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="55%" stop-color="#ff6b00"/><stop offset="100%" stop-color="#9a3412"/></radialGradient>
+          <radialGradient id="bg3d5" cx="35%" cy="22%" r="78%"><stop offset="0%" stop-color="#fb923c"/><stop offset="55%" stop-color="#c2410c"/><stop offset="100%" stop-color="#3a1206"/></radialGradient>
+          <radialGradient id="fox3d" cx="38%" cy="28%" r="70%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="55%" stop-color="#f97316"/><stop offset="100%" stop-color="#9a3412"/></radialGradient>
         </defs>
-        <rect width="120" height="120" rx="26" fill="url(#bg3d5)"/>
-        <!-- Bufanda esmeralda -->
-        <path d="M26 118 C30 86, 90 86, 94 118 Z" fill="#0f172a" stroke="#00f59b" stroke-width="2.5"/>
-        <rect x="34" y="82" width="52" height="14" rx="7" fill="#00f59b" stroke="#064e3b" stroke-width="2"/>
-        <!-- Orejas zorrito -->
-        <polygon points="30,52 26,18 54,36" fill="url(#fox3d)"/><polygon points="33,44 31,26 48,37" fill="#fef3c7"/>
-        <polygon points="90,52 94,18 66,36" fill="url(#fox3d)"/><polygon points="87,44 89,26 72,37" fill="#fef3c7"/>
-        <!-- Cabeza zorrito 3D -->
-        <ellipse cx="60" cy="58" rx="29" ry="25" fill="url(#fox3d)"/>
-        <path d="M32 62 Q46 58 60 76 Q74 58 88 62 Q82 82 60 84 Q38 82 32 62 Z" fill="#fffbeb"/>
-        <!-- Ojos brillantes -->
-        <ellipse cx="48" cy="55" rx="5.2" ry="6" fill="#0f172a"/><circle cx="46.5" cy="53" r="2.2" fill="#ffffff"/>
-        <ellipse cx="72" cy="55" rx="5.2" ry="6" fill="#0f172a"/><circle cx="70.5" cy="53" r="2.2" fill="#ffffff"/>
-        <ellipse cx="60" cy="66" rx="4.5" ry="3.2" fill="#0f172a"/>
-        <path d="M52 72 Q60 77 68 72" stroke="#7c2d12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        <g class="av-hand-wave"><circle cx="96" cy="84" r="10" fill="#ffd000" stroke="#7c2d12" stroke-width="2"/><text x="96" y="88" text-anchor="middle" font-size="12">⚡</text></g>
+        <rect width="120" height="120" rx="24" fill="url(#bg3d5)"/>
+        <circle class="av-live-sparkle" cx="20" cy="22" r="2.6" fill="#fde68a"/>
+        <g class="av-live-body">
+          <path d="M26 118 C30 86, 90 86, 94 118 Z" fill="#071423" stroke="#2dd4bf" stroke-width="2.2"/>
+          <rect x="34" y="82" width="52" height="14" rx="7" fill="#2dd4bf" stroke="#064e3b" stroke-width="2"/>
+          <g class="av-hand-wave"><ellipse cx="96" cy="84" rx="9" ry="10" fill="url(#fox3d)" stroke="#7c2d12" stroke-width="2"/></g>
+        </g>
+        <g class="av-live-head">
+          <g class="av-live-ears">
+            <polygon points="30,52 25,17 54,36" fill="url(#fox3d)"/><polygon points="33,44 31,26 48,37" fill="#fef3c7"/>
+            <polygon points="90,52 95,17 66,36" fill="url(#fox3d)"/><polygon points="87,44 89,26 72,37" fill="#fef3c7"/>
+          </g>
+          <ellipse cx="60" cy="58" rx="29" ry="25" fill="url(#fox3d)"/>
+          <path d="M32 62 Q46 58 60 76 Q74 58 88 62 Q82 82 60 84 Q38 82 32 62 Z" fill="#fffbeb"/>
+          <g class="av-live-blink">
+            <ellipse cx="48" cy="55" rx="5.2" ry="6" fill="#071423"/><circle cx="46.5" cy="53" r="2.2" fill="#ffffff"/>
+            <ellipse cx="72" cy="55" rx="5.2" ry="6" fill="#071423"/><circle cx="70.5" cy="53" r="2.2" fill="#ffffff"/>
+          </g>
+          <ellipse cx="60" cy="66" rx="4.5" ry="3.2" fill="#071423"/>
+          <path d="M52 72 Q60 77 68 72" stroke="#7c2d12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </g>
       </svg>`
     ];
 
@@ -9142,7 +9231,7 @@
             location.reload();
           }
         });
-        navigator.serviceWorker.register('./sw.js?v=12', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=13', { updateViaCache: 'none' })
           .then(reg => { try { reg.update(); } catch (e) {} })
           .catch(() => {});
       }
@@ -9551,8 +9640,28 @@
       };
 
       const scene3D = document.getElementById('avatar3DScene');
+      let resumeIdleTimer = null;
+      const pauseLivingIdle = () => {
+        const el = document.getElementById('selectedAvatarDisplay');
+        if (el) el.classList.remove('avatar-3d-living');
+        if (resumeIdleTimer) clearTimeout(resumeIdleTimer);
+      };
+      const scheduleLivingIdle = () => {
+        if (resumeIdleTimer) clearTimeout(resumeIdleTimer);
+        resumeIdleTimer = setTimeout(() => {
+          const el = document.getElementById('selectedAvatarDisplay');
+          if (el && !Avatar3DStage.dragging) {
+            Avatar3DStage.rotY = Math.round(Avatar3DStage.rotY / 360) * 360;
+            Avatar3DStage.rotX = 0;
+            el.style.transform = '';
+            el.classList.add('avatar-3d-living');
+          }
+        }, 2800);
+      };
+
       if (scene3D) {
         scene3D.addEventListener('pointerdown', (e) => {
+          pauseLivingIdle();
           Avatar3DStage.dragging = true;
           Avatar3DStage.moved = false;
           Avatar3DStage.startX = e.clientX;
@@ -9564,8 +9673,8 @@
           const dx = e.clientX - Avatar3DStage.startX;
           const dy = e.clientY - Avatar3DStage.startY;
           if (Math.abs(dx) > 3 || Math.abs(dy) > 3) Avatar3DStage.moved = true;
-          Avatar3DStage.rotY += dx * 1.4;
-          Avatar3DStage.rotX = Math.max(-28, Math.min(28, Avatar3DStage.rotX - dy * 0.6));
+          Avatar3DStage.rotY += dx * 1.45;
+          Avatar3DStage.rotX = Math.max(-26, Math.min(26, Avatar3DStage.rotX - dy * 0.6));
           Avatar3DStage.startX = e.clientX;
           Avatar3DStage.startY = e.clientY;
           Avatar3DStage.apply(false);
@@ -9573,16 +9682,15 @@
         const endDrag = () => {
           if (!Avatar3DStage.dragging) return;
           Avatar3DStage.dragging = false;
-          if (!Avatar3DStage.moved) triggerAvatar360Joke(state.p1.avatar, true);
+          if (!Avatar3DStage.moved) {
+            triggerAvatar360Joke(state.p1.avatar, true);
+            SoundFX.playTone('ok');
+          }
+          scheduleLivingIdle();
         };
         scene3D.addEventListener('pointerup', endDrag);
         scene3D.addEventListener('pointercancel', endDrag);
       }
-
-      document.getElementById('btnAvatarRotLeft')?.addEventListener('click', () => { Avatar3DStage.rotY -= 60; Avatar3DStage.apply(true); SoundFX.playTone('tick'); });
-      document.getElementById('btnAvatarRotRight')?.addEventListener('click', () => { Avatar3DStage.rotY += 60; Avatar3DStage.apply(true); SoundFX.playTone('tick'); });
-      document.getElementById('btnAvatarFlip180')?.addEventListener('click', () => { Avatar3DStage.flip180(); SoundFX.playTone('tick'); });
-      document.getElementById('btnAvatarMove3D')?.addEventListener('click', () => { Avatar3DStage.moveBounce(); SoundFX.playTone('ok'); });
 
       const picker = document.getElementById('avatarPickerGrid');
       const avatarJokeCount = [0, 0, 0, 0, 0, 0];
@@ -9594,7 +9702,9 @@
         document.getElementById('selectedAvatarName').textContent = profile.name;
         document.getElementById('avatarJokeBubble').textContent = joke;
         if (!neaeConfig.calmMode) {
-          Avatar3DStage.spinFull360();
+          pauseLivingIdle();
+          Avatar3DStage.moveBounce();
+          scheduleLivingIdle();
         }
         if (speakIt) SoundFX.speak(joke, false, idx);
       };
@@ -9602,8 +9712,8 @@
         triggerAvatar360Joke(state.p1.avatar, speakJoke);
         picker.querySelectorAll('button').forEach((b, idx) => {
           b.className = idx === state.p1.avatar
-            ? 'btn-cyber rounded-2xl overflow-hidden border-2 border-[#ffd000] scale-108 shadow-[0_0_16px_#ffd000] bg-[#172544] p-0.5 transition'
-            : 'btn-cyber rounded-2xl overflow-hidden border border-white/25 opacity-80 hover:opacity-100 hover:scale-105 bg-[#070b14] p-0.5 transition';
+            ? 'btn-cyber rounded-2xl overflow-hidden border-2 border-[#f5cb68] scale-108 shadow-[0_0_16px_rgba(245,203,104,0.6)] bg-[#0c2239] p-0.5 transition'
+            : 'btn-cyber rounded-2xl overflow-hidden border border-white/20 opacity-80 hover:opacity-100 hover:scale-105 bg-[#071423] p-0.5 transition';
         });
       };
       ANIME_PIRATE_AVATARS.forEach((svg, idx) => {
@@ -9617,11 +9727,6 @@
           SoundFX.playTone('tick');
         });
         picker.appendChild(b);
-      });
-      // Tap/Arrastre 360° gestionado por Avatar3DStage en #avatar3DScene
-      document.getElementById('btnSpinAvatar360').addEventListener('click', () => {
-        triggerAvatar360Joke(state.p1.avatar, true);
-        SoundFX.playTone('tick');
       });
       updateSelectedAvatar(false);
 

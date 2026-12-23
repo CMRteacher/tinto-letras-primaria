@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tinto-letras-v12';
+const CACHE_NAME = 'tinto-letras-v13';
 const CORE_ASSETS = [
   './',
   './index.html',

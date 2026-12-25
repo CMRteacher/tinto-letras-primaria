@@ -1288,7 +1288,7 @@
             <button type="button" id="menuBtnScenery" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#38bdf8] flex items-center justify-between gap-2"><span>🌅 Escenario Huelva:</span><span id="menuSceneryName" class="text-[#fde68a]">Muelle</span></button>
             <button type="button" id="menuBtnA11y" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#ddd6fe] flex items-center gap-2"><span>♿</span><span>Accesibilidad y Dificultad Adaptativa</span></button>
             <button type="button" id="menuBtnReplayIntro" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#cbd5e1] flex items-center gap-2"><span>🎬</span><span>Ver Intro Animada</span></button>
-            <button type="button" id="menuBtnForceUpdate" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#2dd4bf] flex items-center justify-between gap-2 border-t border-white/10 pt-2"><span>🔄 Comprobar mejoras ahora</span><span class="text-[10px] text-[#94a3b8]">v17</span></button>
+            <button type="button" id="menuBtnForceUpdate" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-[#2dd4bf] flex items-center justify-between gap-2 border-t border-white/10 pt-2"><span>🔄 Comprobar mejoras ahora</span><span class="text-[10px] text-[#94a3b8]">v18</span></button>
             <label class="w-full px-3 py-1.5 rounded-xl hover:bg-white/5 text-[11px] font-bold text-[#cbd5e1] flex items-center justify-between gap-2 cursor-pointer" onclick="event.stopPropagation()">
               <span>✨ Auto-actualizar al abrir</span>
               <input type="checkbox" id="chkAutoReloadUpdates" checked class="w-4 h-4 accent-[#2dd4bf]" />
@@ -2835,6 +2835,9 @@
       </span>
       <span class="text-[#64748b]">🎵 Música abierta: «Carefree» — Kevin MacLeod (CC BY 4.0)</span>
     </div>
+    <p class="mt-2 text-xs font-extrabold text-[#fde68a]/90 tracking-wide">
+      © 2026 @profeperdIA by Cris Méndez • C.E.I.P. Muelle del Tinto
+    </p>
   </footer>
 
   <script>
@@ -9260,7 +9263,7 @@
             location.reload();
           }
         });
-        navigator.serviceWorker.register('./sw.js?v=17', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=18', { updateViaCache: 'none' })
           .then(reg => { try { reg.update(); } catch (e) {} })
           .catch(() => {});
       }
@@ -9298,7 +9301,7 @@
       })();
 
       // Detector automático de mejoras (version.json) con casilla de auto-actualización
-      const APP_VERSION = 'v17';
+      const APP_VERSION = 'v18';
       const AUTO_UPD_KEY = 'tinto_auto_reload_updates_v16';
       const chkAutoUpd = document.getElementById('chkAutoReloadUpdates');
       const isAutoUpdateEnabled = () => localStorage.getItem(AUTO_UPD_KEY) !== '0';
